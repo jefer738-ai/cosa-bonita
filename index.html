@@ -126,6 +126,55 @@
   .pedir:active{filter:brightness(.93)}
   .pedir.sin-numero{background:var(--borde);color:var(--suave);pointer-events:none}
   .letra-chica{font-size:12px;color:var(--suave);margin:0}
+
+  /* --- EL BUSCADOR Y LAS FILAS POR CATEGORIA (2026-11-30) ---------------------
+     Antes era una sola rejilla con las 242 piezas seguidas y habia que bajar
+     muchisimo. Ahora cada categoria es una tira que se desliza a los lados, con
+     su «Ver todo» para abrirla en rejilla, y arriba un buscador. */
+  .buscador{position:relative;margin:0 0 16px}
+  .buscador input{width:100%;background:var(--sup);color:var(--texto);border:1.5px solid var(--borde);
+                  border-radius:30px;padding:13px 46px 13px 18px;font:inherit;font-size:16px}
+  .buscador input:focus{outline:none;border-color:var(--terracota)}
+  .buscador input::-webkit-search-cancel-button{display:none}
+  #q-borrar{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:30px;height:30px;
+            border:0;border-radius:50%;background:var(--borde);color:var(--texto);font-size:19px;
+            line-height:1;cursor:pointer}
+
+  .cuantos{font-family:Inter;font-size:11.5px;font-weight:500;color:var(--suave);
+           border:1px solid var(--borde);border-radius:20px;padding:1px 7px}
+  .filtros button[aria-pressed="true"] .cuantos{border-color:#ffffff55;color:inherit;opacity:.8}
+
+  #catalogo{padding-bottom:26px}
+  .grupo-cat{margin:0 0 32px;scroll-margin-top:78px}
+  .grupo-cat[hidden]{display:none}
+  .cat-cabeza{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .cat-cabeza h2{font-size:20px;display:flex;align-items:center;gap:9px}
+  .cat-botones{margin-left:auto;display:flex;gap:7px;align-items:center}
+  .flecha{width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:var(--sup);
+          color:var(--texto);font-size:19px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .flecha:disabled{opacity:.28;cursor:default}
+  .ver-todo{background:none;border:1px solid var(--borde);color:var(--texto);border-radius:30px;
+            padding:7px 15px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .ver-todo[aria-pressed="true"]{background:var(--grafito);color:var(--hueso);border-color:var(--grafito)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-tema="claro"]) .ver-todo[aria-pressed="true"]{background:var(--hueso);color:var(--grafito)}
+  }
+  :root[data-tema="oscuro"] .ver-todo[aria-pressed="true"]{background:var(--hueso);color:var(--grafito)}
+
+  /* La tira: se desliza con el dedo, y cada tarjeta se engancha al borde. */
+  .tira[data-modo="carrusel"]{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;
+       scroll-behavior:smooth;padding:3px 2px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tira[data-modo="carrusel"] > .pieza{flex:0 0 250px;scroll-snap-align:start}
+  .tira[data-modo="rejilla"]{display:grid;gap:20px;padding:3px 2px 14px;
+       grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  @media (max-width:700px){
+    .tira[data-modo="carrusel"] > .pieza{flex-basis:74%}
+    .flecha{display:none}
+    .cat-cabeza h2{font-size:18px}
+    .grupo-cat{margin-bottom:26px}
+  }
+  .nada{color:var(--suave);padding:6px 0 30px;margin:0}
+  .nada[hidden]{display:none}
 </style></head>
 <body>
 <header><div class="envoltura barra">
@@ -138,633 +187,33 @@
     <h1>Animalitos tejidos, llaveros y detalles para la casa</h1>
   </section>
 
+  <div class="buscador">
+    <input id="q" type="search" placeholder="Buscar: oso, llavero, cocina, navidad..."
+           autocomplete="off" spellcheck="false" aria-label="Buscar en la tienda">
+    <button type="button" id="q-borrar" aria-label="Borrar la búsqueda" hidden>&times;</button>
+  </div>
+
+  <!-- Los chips ya no esconden nada: LLEVAN a su categoria. Con una fila por
+       categoria, esconder las demas era dar dos veces el mismo servicio. -->
   <nav class="filtros" id="filtros">
-    <button data-f="*" aria-pressed="true">Todo (243)</button>
-    <button data-f="Animalitos tejidos" aria-pressed="false">Animalitos tejidos</button><button data-f="Baño" aria-pressed="false">Baño</button><button data-f="Cables" aria-pressed="false">Cables</button><button data-f="Cocina" aria-pressed="false">Cocina</button><button data-f="Cuadros de pared" aria-pressed="false">Cuadros de pared</button><button data-f="Decoracion" aria-pressed="false">Decoracion</button><button data-f="Entrada" aria-pressed="false">Entrada</button><button data-f="Escritorio" aria-pressed="false">Escritorio</button><button data-f="Orden en casa" aria-pressed="false">Orden en casa</button><button data-f="Organización" aria-pressed="false">Organización</button><button data-f="Otros" aria-pressed="false">Otros</button><button data-f="Plantas" aria-pressed="false">Plantas</button>
+    <button data-f="*" aria-pressed="true">Todo <span class="cuantos">243</span></button>
+    <button data-f="Animalitos tejidos" aria-pressed="false">Animalitos tejidos <span class="cuantos">102</span></button><button data-f="Entrada" aria-pressed="false">Entrada <span class="cuantos">6</span></button><button data-f="Cocina" aria-pressed="false">Cocina <span class="cuantos">5</span></button><button data-f="Escritorio" aria-pressed="false">Escritorio <span class="cuantos">5</span></button><button data-f="Cables" aria-pressed="false">Cables <span class="cuantos">4</span></button><button data-f="Decoracion" aria-pressed="false">Decoracion <span class="cuantos">4</span></button><button data-f="Baño" aria-pressed="false">Baño <span class="cuantos">3</span></button><button data-f="Orden en casa" aria-pressed="false">Orden en casa <span class="cuantos">3</span></button><button data-f="Plantas" aria-pressed="false">Plantas <span class="cuantos">2</span></button><button data-f="Cuadros de pared" aria-pressed="false">Cuadros de pared <span class="cuantos">1</span></button><button data-f="Organización" aria-pressed="false">Organización <span class="cuantos">1</span></button><button data-f="Otros" aria-pressed="false">Otros <span class="cuantos">1</span></button>
   </nav>
 
-  <div class="rejilla" id="rejilla">
-    <article class="pieza" data-cat="Cables" data-id="portector-cable-ondulado" tabindex="0">
-      <div class="foto">
-        <img src="fotos/portector-cable-ondulado.png" alt="Rizo" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cables</div>
-        <h3>Rizo</h3>
-        <div class="subt">Protector para el cable del celular</div>
-        
-        <p class="desc">El cable del cargador se parte siempre por el mismo sitio: justo donde entra al conector. Rizo lo abraza ahi y reparte el doblez, asi que deja de quebrarse.</p>
-        <div class="precio">$3.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
+  <p class="nada" id="nada" hidden></p>
+
+  <div id="catalogo">
+    <section class="grupo-cat" data-cat="Animalitos tejidos" data-abierto="no" data-total="102" id="cat-animalitos-tejidos">
+      <div class="cat-cabeza">
+        <h2>Animalitos tejidos <span class="cuantos">102</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Animalitos tejidos">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Animalitos tejidos">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
         </div>
-        <div class="autor">Diseño de HHW</div>
       </div>
-    </article>
-    <article class="pieza" data-cat="Entrada" data-id="cadena-llavero" tabindex="0">
-      <div class="foto">
-        <img src="fotos/cadena-llavero.png" alt="Eslabon" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Entrada</div>
-        <h3>Eslabon</h3>
-        <div class="subt">Cadena para las llaves</div>
-        
-        <p class="desc">Una cadena impresa de una sola pieza, sin uniones ni soldadura. Sale de la maquina ya armada y moviendose.</p>
-        <div class="precio">$3.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de M3x</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cables" data-id="protector-cable-estrella" tabindex="0">
-      <div class="foto">
-        <img src="fotos/protector-cable-estrella.png" alt="Estrella" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cables</div>
-        <h3>Estrella</h3>
-        <div class="subt">Protector de cable con forma</div>
-        
-        <p class="desc">Lo mismo que Rizo, pero con una estrella en la punta. Sirve para cuidar el cable y, de paso, para saber cual de todos es el tuyo.</p>
-        <div class="precio">$7.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de Marieta</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Entrada" data-id="colgador-bloqueo-automatico" tabindex="0">
-      <div class="foto">
-        <img src="fotos/colgador-bloqueo-automatico.png" alt="Muelle" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Entrada</div>
-        <h3>Muelle</h3>
-        <div class="subt">Colgador que se traba solo</div>
-        
-        <p class="desc">Se cuelga la bufanda o el bolso y el gancho se cierra con el peso. Entre mas cargado, mas firme queda.</p>
-        <div class="precio">$7.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Entrada" data-id="colgador-con-tornillo" tabindex="0">
-      <div class="foto">
-        <img src="fotos/colgador-con-tornillo.png" alt="Firme" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Entrada</div>
-        <h3>Firme</h3>
-        <div class="subt">Colgador de pared atornillado</div>
-        
-        <p class="desc">El mismo colgador, pero sujeto con tornillo para lo que pesa de verdad: abrigos, toallas, el morral lleno.</p>
-        <div class="precio">$7.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cables" data-id="protector-cable-nube" tabindex="0">
-      <div class="foto">
-        <img src="fotos/protector-cable-nube.png" alt="Nube" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cables</div>
-        <h3>Nube</h3>
-        <div class="subt">Protector de cable con forma</div>
-        
-        <p class="desc">Protege la parte del cable que siempre se rompe y le pone cara. Cada quien reconoce el suyo de lejos.</p>
-        <div class="precio">$4.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de Marieta</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Baño" data-id="exprimidor-de-crema" tabindex="0">
-      <div class="foto">
-        <img src="fotos/exprimidor-de-crema.png" alt="Rodillo" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Baño</div>
-        <h3>Rodillo</h3>
-        <div class="subt">Exprimidor de tubos</div>
-        
-        <p class="desc">Enrolla el tubo de crema dental o de crema de manos y lo deja apretado. Sale hasta lo ultimo, que es justo lo que siempre se bota.</p>
-        <div class="precio">$5.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Escritorio" data-id="soporte-celular-ondulado" tabindex="0">
-      <div class="foto">
-        <img src="fotos/soporte-celular-ondulado.png" alt="Onda" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Escritorio</div>
-        <h3>Onda</h3>
-        <div class="subt">Soporte para el celular</div>
-        
-        <p class="desc">Deja el celular de pie y a la altura de los ojos. Sirve de lado para ver video y de frente para las videollamadas.</p>
-        <div class="precio">$6.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Orden en casa" data-id="carreta-cinta-metrica" tabindex="0">
-      <div class="foto">
-        <img src="fotos/carreta-cinta-metrica.png" alt="Vuelta" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Orden en casa</div>
-        <h3>Vuelta</h3>
-        <div class="subt">Cinta metrica de costura, enrollable</div>
-        
-        <p class="desc">La cinta de medir que se enreda en el cajon, aqui entra sola a su carrete. Hay de 150 y de 300 cm.</p>
-        <div class="precio">$6.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Entrada" data-id="llavero-3-en-1" tabindex="0">
-      <div class="foto">
-        <img src="fotos/llavero-3-en-1.png" alt="Trio" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Entrada</div>
-        <h3>Trio</h3>
-        <div class="subt">Llavero que ademas sostiene y abre</div>
-        
-        <p class="desc">Va en las llaves, se abre y sostiene el celular, y de paso destapa latas. Tres cosas en algo del tamaño de una llave.</p>
-        <div class="precio">$6.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Entrada" data-id="holder-tarjetero" tabindex="0">
-      <div class="foto">
-        <img src="fotos/holder-tarjetero.png" alt="Cartera" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Entrada</div>
-        <h3>Cartera</h3>
-        <div class="subt">Tarjetero de bolsillo</div>
-        
-        <p class="desc">Las tarjetas salen en abanico con el pulgar, una a una. Ocupa menos que una billetera y no se desarma en el bolsillo.</p>
-        <div class="precio">$8.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de morething</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cables" data-id="organizador-cable-usb" tabindex="0">
-      <div class="foto">
-        <img src="fotos/organizador-cable-usb.png" alt="Carrete" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cables</div>
-        <h3>Carrete</h3>
-        <div class="subt">Organizador de cables</div>
-        
-        <p class="desc">Cada cable enrollado en su aro y la punta a la vista. Se acabo sacar un nudo de tres cables para usar uno.</p>
-        <div class="precio">$9.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de FauFrames</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Decoracion" data-id="plato-burbujeante" tabindex="0">
-      <div class="foto">
-        <img src="fotos/plato-burbujeante.png" alt="Burbujas" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Decoracion</div>
-        <h3>Burbujas</h3>
-        <div class="subt">Bandejita para lo pequeño</div>
-        
-        <p class="desc">Para los aretes, los anillos y el reloj cuando te los quitas. Borde de burbujas para que nada se ruede.</p>
-        <div class="precio">$9.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de LextZip</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Decoracion" data-id="bandeja-ovalada" tabindex="0">
-      <div class="foto">
-        <img src="fotos/bandeja-ovalada.png" alt="Ovalo" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Decoracion</div>
-        <h3>Ovalo</h3>
-        <div class="subt">Bandeja acanalada</div>
-        
-        <p class="desc">Lo que llevas en los bolsillos acaba siempre regado por la casa. En una bandeja esta todo junto y se ve ordenado.</p>
-        <div class="precio">$13.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de The Simple Haus</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Baño" data-id="porta-esponja" tabindex="0">
-      <div class="foto">
-        <img src="fotos/porta-esponja.png" alt="Escurre" loading="lazy">
-        <div class="mas">2 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Baño</div>
-        <h3>Escurre</h3>
-        <div class="subt">Jabonera con desague</div>
-        
-        <p class="desc">El jabon y la esponja escurren por las ranuras y el agua sale por un canal. Nada de esa pasta blanda del fondo.</p>
-        <div class="precio">$14.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de Kong 3D</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Decoracion" data-id="reno-crochet" tabindex="0">
-      <div class="foto">
-        <img src="fotos/reno-crochet.png" alt="Reno" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Decoracion</div>
-        <h3>Reno</h3>
-        <div class="subt">Reno tejido, impreso</div>
-        
-        <p class="desc">Parece tejido a crochet, pero sale entero de la impresora. Para la mesa de diciembre o para regalar.</p>
-        <div class="precio">$21.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de LetHimPrint</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Escritorio" data-id="portacable-oreo" tabindex="0">
-      <div class="foto">
-        <img src="fotos/portacable-oreo.png" alt="Galleta" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Escritorio</div>
-        <h3>Galleta</h3>
-        <div class="subt">Soporte de cables para el escritorio</div>
-        
-        <p class="desc">Tres galletas sostienen las puntas de los cables al borde de la mesa. Cuando sueltas el cargador, no se cae detras del escritorio.</p>
-        <div class="precio">$15.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Decoracion" data-id="bandeja-japandi" tabindex="0">
-      <div class="foto">
-        <img src="fotos/bandeja-japandi.png" alt="Calma" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Decoracion</div>
-        <h3>Calma</h3>
-        <div class="subt">Bandeja de lineas finas</div>
-        
-        <p class="desc">Bandeja de estilo japandi: lineas rectas, nada de adornos. Queda bien con llaves encima o con una vela sola.</p>
-        <div class="precio">$18.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de SabreDesign</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Orden en casa" data-id="trampa-moscas" tabindex="0">
-      <div class="foto">
-        <img src="fotos/trampa-moscas.png" alt="Trampa" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Orden en casa</div>
-        <h3>Trampa</h3>
-        <div class="subt">Trampa para moscas y zancudos</div>
-        
-        <p class="desc">Se le pone fruta o vinagre dentro, entran y no encuentran la salida. Tres tamaños segun el bicho.</p>
-        <div class="precio">$19.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de KRAMPLAUZIS</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Orden en casa" data-id="caja-pilas-aa" tabindex="0">
-      <div class="foto">
-        <img src="fotos/caja-pilas-aa.png" alt="Reserva" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Orden en casa</div>
-        <h3>Reserva</h3>
-        <div class="subt">Caja para pilas AA y AAA</div>
-        
-        <p class="desc">Las pilas sueltas en el cajon nunca se sabe si sirven. Aqui van paradas, se ven todas y la caja cierra.</p>
-        <div class="precio">$22.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de TheCADKing</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Entrada" data-id="llavero-soporte" tabindex="0">
-      <div class="foto">
-        <img src="fotos/llavero-soporte-2.webp" alt="Bolsillo" loading="lazy">
-        <div class="mas">2 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Entrada</div>
-        <h3>Bolsillo</h3>
-        <div class="subt">Llavero que es atril</div>
-        
-        <p class="desc">Va en las llaves y, cuando hace falta, se abre y sostiene el celular. Sale de la maquina ya armado, y de paso abre latas.</p>
-        <div class="precio">$24.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de <a href="https://makerworld.com" target="_blank" rel="noopener">mgm86 (soporte) · M3x (cadena)</a></div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cocina" data-id="organizador-tapas" tabindex="0">
-      <div class="foto">
-        <img src="fotos/organizador-tapas.png" alt="Abanico" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cocina</div>
-        <h3>Abanico</h3>
-        <div class="subt">Organizador de tapas de olla</div>
-        
-        <p class="desc">Las tapas paradas en fila dentro del gabinete. Se ve cual es cual y no hay que sacar tres para llegar a la de abajo.</p>
-        <div class="precio">$27.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de NanoStrata</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cocina" data-id="auto-lavador" tabindex="0">
-      <div class="foto">
-        <img src="fotos/auto-lavador.png" alt="Remolino" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cocina</div>
-        <h3>Remolino</h3>
-        <div class="subt">Lavador de frutas y verduras</div>
-        
-        <p class="desc">El chorro del grifo lo hace girar y la fruta se lava dando vueltas sola. Despues escurre en el mismo recipiente.</p>
-        <div class="precio">$28.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Escritorio" data-id="soporte-portatil" tabindex="0">
-      <div class="foto">
-        <img src="fotos/soporte-portatil-2.png" alt="Ola" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Escritorio</div>
-        <h3>Ola</h3>
-        <div class="subt">Soporte para el portatil</div>
-        
-        <p class="desc">Dos olas donde el portatil se queda de pie, de canto, y deja de comerse el escritorio. En los valles tambien caben la tablet, el celular o un cuaderno.</p>
-        <div class="precio">$37.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de <a href="https://makerworld.com/en/models/3057744-wave-parametric-device-stand-1-4-slots" target="_blank" rel="noopener">jorm</a></div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Escritorio" data-id="organizador-libros" tabindex="0">
-      <div class="foto">
-        <img src="fotos/organizador-libros.png" alt="Lomo" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Escritorio</div>
-        <h3>Lomo</h3>
-        <div class="subt">Sujetalibros ondulado</div>
-        
-        <p class="desc">Una onda que sujeta los libros por los dos lados. Tres alturas: para libretas, para libros y para los grandes.</p>
-        <div class="precio">$38.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de Merilno3D</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Plantas" data-id="florero-escandinavo" tabindex="0">
-      <div class="foto">
-        <img src="fotos/florero-escandinavo.png" alt="Tallo" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Plantas</div>
-        <h3>Tallo</h3>
-        <div class="subt">Florero acanalado</div>
-        
-        <p class="desc">Las lineas verticales lo hacen ver mas alto de lo que es. Aguanta flores secas sin agua y flores frescas con un frasco dentro.</p>
-        <div class="precio">$40.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de OskarEmde</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Plantas" data-id="maceta-mini-8-6" tabindex="0">
-      <div class="foto">
-        <img src="fotos/maceta-mini-8-6.png" alt="Brote" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Plantas</div>
-        <h3>Brote</h3>
-        <div class="subt">Macetas pequeñas</div>
-        
-        <p class="desc">Del tamaño justo para las suculentas y los esquejes que estan echando raiz. Con plato para que no moje el mueble.</p>
-        <div class="precio">$41.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de Dekora.3D</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Escritorio" data-id="caja-organizadora" tabindex="0">
-      <div class="foto">
-        <img src="fotos/caja-organizadora.png" alt="Casillero" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Escritorio</div>
-        <h3>Casillero</h3>
-        <div class="subt">Organizador de escritorio</div>
-        
-        <p class="desc">Compartimentos de varios tamaños para marcadores, lapices y todo lo que no cabe en el portalapices. Se apoyan unos con otros.</p>
-        <div class="precio">$42.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de windko 3D</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cocina" data-id="dispensador-huevos" tabindex="0">
-      <div class="foto">
-        <img src="fotos/dispensador-huevos-2.webp" alt="Rodadero" loading="lazy">
-        <div class="mas">2 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cocina</div>
-        <h3>Rodadero</h3>
-        <div class="subt">Dispensador de huevos</div>
-        
-        <p class="desc">Trece huevos en la encimera, siempre a la mano. Se cargan por arriba y bajan rodando solos, asi siempre sale primero el mas viejo.</p>
-        <div class="precio">$53.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de <a href="https://makerworld.com/models/1454966" target="_blank" rel="noopener">Harry (@imlostau)</a></div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Baño" data-id="dsipensador-toallas" tabindex="0">
-      <div class="foto">
-        <img src="fotos/dsipensador-toallas.png" alt="Dispensa" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Baño</div>
-        <h3>Dispensa</h3>
-        <div class="subt">Dispensadores de pared</div>
-        
-        <p class="desc">Para las bolsas del mercado, los pañuelos y los copitos. Van pegados a la pared o dentro del mueble, y se saca de a uno.</p>
-        <div class="precio">$62.500</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Cocina" data-id="soporte-toallas-cocina" tabindex="0">
-      <div class="foto">
-        <img src="fotos/soporte-toallas-cocina.png" alt="Rollo" loading="lazy">
-        <div class="mas">3 fotos</div>
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cocina</div>
-        <h3>Rollo</h3>
-        <div class="subt">Portarrollos de cocina</div>
-        
-        <p class="desc">El rollo de toallas queda de pie y se corta con una mano: la base pesa lo suficiente para no irse detras del papel.</p>
-        <div class="precio">$80.000</div>
-        
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de Kien Designs</div>
-      </div>
-    </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-abeja-tejida" tabindex="0">
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-abeja-tejida" data-buscar="abeja tejida abeja tejida · llavero animalito tejido con argollita para las llaves normal llavero una abeja regordeta que parece recien salida de un ovillo. queda bien en la repisa de la cocina, al lado de la miel. una abeja regordeta que parece recien salida de un ovillo. queda bien en la repisa de la cocina, al lado de la miel. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-abeja-tejida.webp" alt="Abeja tejida" loading="lazy">
         
@@ -784,7 +233,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2216866" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-arana-articulada-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-arana-articulada-tejida" data-buscar="arana articulada tejida arana articulada tejida · llavero animalito tejido con argollita para las llaves normal llavero arana de patas articuladas: sale de la impresora ya moviendose, sin armar nada. da menos susto que las de verdad y camina igual de raro. arana de patas articuladas: sale de la impresora ya moviendose, sin armar nada. da menos susto que las de verdad y camina igual de raro. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-arana-articulada-tejida.webp" alt="Araña articulada tejida" loading="lazy">
         
@@ -804,7 +253,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1900222" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ardilla-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ardilla-tejido" data-buscar="ardilla tejido ardilla tejido · llavero animalito tejido con argollita para las llaves normal llavero con la colita levantada y cara de estar tramando algo. las ardillas siempre estan tramando algo. con la colita levantada y cara de estar tramando algo. las ardillas siempre estan tramando algo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-ardilla-tejido.webp" alt="Ardilla tejido" loading="lazy">
         
@@ -824,7 +273,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1115047" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-axolote-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-axolote-articulado-tejido" data-buscar="axolote articulado tejido axolote articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero el ajolote con sus branquias de plumita, y encima articulado: se retuerce entre los dedos como si nadara. el ajolote con sus branquias de plumita, y encima articulado: se retuerce entre los dedos como si nadara. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-axolote-articulado-tejido.webp" alt="Axolote Articulado Tejido" loading="lazy">
         
@@ -844,7 +293,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1923531" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-axolotl-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-axolotl-tejido" data-buscar="axolotl tejido axolotl tejido · llavero animalito tejido con argollita para las llaves normal llavero ese bicho mexicano que sonrie siempre y nunca crece. en punto queda todavia mas blandito de lo que ya parece. ese bicho mexicano que sonrie siempre y nunca crece. en punto queda todavia mas blandito de lo que ya parece. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-axolotl-tejido.webp" alt="Axolotl tejido" loading="lazy">
         
@@ -864,7 +313,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1262519" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ballena-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ballena-tejida" data-buscar="ballena tejida ballena tejida · llavero animalito tejido con argollita para las llaves normal llavero una ballena gorda y feliz, de las que caben en la mano. sin mar, pero con toda la calma. una ballena gorda y feliz, de las que caben en la mano. sin mar, pero con toda la calma. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-ballena-tejida.webp" alt="Ballena tejida" loading="lazy">
         
@@ -884,7 +333,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1374179" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-burro-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-burro-tejido" data-buscar="burro tejido burro tejido · llavero animalito tejido con argollita para las llaves normal llavero orejas largas, mirada paciente. un burrito de los de toda la vida, tejido. orejas largas, mirada paciente. un burrito de los de toda la vida, tejido. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-burro-tejido.webp" alt="Burro Tejido" loading="lazy">
         
@@ -904,7 +353,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2474104" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caballo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caballo-tejido" data-buscar="caballo tejido caballo tejido · llavero animalito tejido con argollita para las llaves normal llavero de pie y bien plantado, con la crin marcada punto por punto. de pie y bien plantado, con la crin marcada punto por punto. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-caballo-tejido.webp" alt="Caballo tejido" loading="lazy">
         
@@ -924,7 +373,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1549806" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cabra-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cabra-tejida" data-buscar="cabra tejida cabra tejida · llavero animalito tejido con argollita para las llaves normal llavero cabrita con sus cuernitos, tan tranquila como terca. cabrita con sus cuernitos, tan tranquila como terca. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-cabra-tejida.webp" alt="Cabra Tejida" loading="lazy">
         
@@ -944,7 +393,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1735679" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cangrejo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cangrejo-tejido" data-buscar="cangrejo tejido cangrejo tejido · llavero animalito tejido con argollita para las llaves normal llavero pinzas arriba, cara de pocos amigos. un cangrejo de bolsillo para el escritorio. pinzas arriba, cara de pocos amigos. un cangrejo de bolsillo para el escritorio. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-cangrejo-tejido.webp" alt="Cangrejo tejido" loading="lazy">
         
@@ -964,7 +413,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2880087" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-canguro-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-canguro-tejido" data-buscar="canguro tejido canguro tejido · llavero animalito tejido con argollita para las llaves normal llavero canguro con la bolsa marcada en el tejido. sentado, como esperando el bus. canguro con la bolsa marcada en el tejido. sentado, como esperando el bus. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-canguro-tejido.webp" alt="Canguro tejido" loading="lazy">
         
@@ -984,7 +433,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1428851" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-capibara-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-capibara-articulado-tejido" data-buscar="capibara articulado tejido capibara articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero el capibara mas zen del internet, ahora articulado. imposible ponerlo nervioso. el capibara mas zen del internet, ahora articulado. imposible ponerlo nervioso. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-capibara-articulado-tejido.webp" alt="Capibara Articulado Tejido" loading="lazy">
         
@@ -1004,7 +453,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1690296" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-capibara-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-capibara-tejido" data-buscar="capibara tejido capibara tejido · llavero animalito tejido con argollita para las llaves normal llavero la calma hecha animal. un capibara sentado, mirando al infinito. la calma hecha animal. un capibara sentado, mirando al infinito. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-capibara-tejido.webp" alt="Capibara tejido" loading="lazy">
         
@@ -1024,7 +473,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2491045" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caracol-calabaza-de-halloween-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caracol-calabaza-de-halloween-tejido" data-buscar="caracol calabaza de halloween tejido caracol calabaza de halloween tejido · llavero animalito tejido con argollita para las llaves normal llavero un caracol que en vez de concha lleva una calabaza. para octubre, o para quien le guste halloween todo el ano. un caracol que en vez de concha lleva una calabaza. para octubre, o para quien le guste halloween todo el ano. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-caracol-calabaza-de-halloween-tejido.webp" alt="Caracol Calabaza de Halloween Tejido" loading="lazy">
         
@@ -1044,7 +493,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1793688" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caracol-de-san-valentin-tejido-a-ganchillo" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caracol-de-san-valentin-tejido-a-ganchillo" data-buscar="caracol de san valentin tejido a ganchillo caracol de san valentin tejido a ganchillo · llavero animalito tejido con argollita para las llaves normal llavero caracol con un corazon a la espalda: va lento, pero llega. caracol con un corazon a la espalda: va lento, pero llega. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-caracol-de-san-valentin-tejido-a-ganchillo.webp" alt="Caracol de San Valentín tejido a ganchillo" loading="lazy">
         
@@ -1064,7 +513,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2244400" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cerdo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cerdo-tejido" data-buscar="cerdo tejido cerdo tejido · llavero animalito tejido con argollita para las llaves normal llavero cerdito rosado de orejas caidas y cola en resorte. de los que dan ganas de apretar. cerdito rosado de orejas caidas y cola en resorte. de los que dan ganas de apretar. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-cerdo-tejido.webp" alt="Cerdo tejido" loading="lazy">
         
@@ -1084,7 +533,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1080185" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cocodrilo-articulado-de-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cocodrilo-articulado-de-tejido" data-buscar="cocodrilo articulado de tejido cocodrilo articulado de tejido · llavero animalito tejido con argollita para las llaves normal llavero cocodrilo que se dobla entero, escama por escama. abre la boca y todo. cocodrilo que se dobla entero, escama por escama. abre la boca y todo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-cocodrilo-articulado-de-tejido.webp" alt="Cocodrilo Articulado de Tejido" loading="lazy">
         
@@ -1104,7 +553,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1608221" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-tejido" data-buscar="elefante tejido elefante tejido · llavero animalito tejido con argollita para las llaves normal llavero orejas enormes, trompa levantada y esa cara de elefante bebe que mira todo por primera vez. orejas enormes, trompa levantada y esa cara de elefante bebe que mira todo por primera vez. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-elefante-tejido.webp" alt="Elefante tejido" loading="lazy">
         
@@ -1124,7 +573,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1060702" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cocodrilo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cocodrilo-tejido" data-buscar="cocodrilo tejido cocodrilo tejido · llavero animalito tejido con argollita para las llaves normal llavero chato, largo y sonriente. un cocodrilo que no muerde. chato, largo y sonriente. un cocodrilo que no muerde. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-cocodrilo-tejido.webp" alt="Cocodrilo tejido" loading="lazy">
         
@@ -1144,7 +593,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1096909" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-serpiente-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-serpiente-tejido" data-buscar="serpiente tejido serpiente tejido · llavero animalito tejido con argollita para las llaves normal llavero serpiente enroscada sobre si misma. en punto pierde todo lo inquietante. serpiente enroscada sobre si misma. en punto pierde todo lo inquietante. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-serpiente-tejido.webp" alt="Serpiente tejido" loading="lazy">
         
@@ -1164,7 +613,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1040315" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejillo-de-indias-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejillo-de-indias-tejido" data-buscar="conejillo de indias tejido conejillo de indias tejido · llavero animalito tejido con argollita para las llaves normal llavero una bolita con patas y cara de hambre. asi es un cuy, y asi quedo. una bolita con patas y cara de hambre. asi es un cuy, y asi quedo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejillo-de-indias-tejido.webp" alt="Conejillo de Indias tejido" loading="lazy">
         
@@ -1184,7 +633,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1284087" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-articulado-tejido" data-buscar="conejo articulado tejido conejo articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero conejo con las orejas y las patas moviles: se le puede cambiar la pose cada dia. conejo con las orejas y las patas moviles: se le puede cambiar la pose cada dia. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejo-articulado-tejido.webp" alt="Conejo Articulado Tejido" loading="lazy">
         
@@ -1204,7 +653,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2427705" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-de-pascua-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-de-pascua-tejido" data-buscar="conejo de pascua tejido conejo de pascua tejido · llavero animalito tejido con argollita para las llaves normal llavero el conejo de pascua clasico, con las orejas bien paradas. el conejo de pascua clasico, con las orejas bien paradas. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejo-de-pascua-tejido.webp" alt="Conejo de Pascua tejido" loading="lazy">
         
@@ -1224,7 +673,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/992786" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-con-corazon-pascua" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-con-corazon-pascua" data-buscar="conejo tejido con corazon - pascua conejo tejido con corazon - pascua · llavero animalito tejido con argollita para las llaves normal llavero un conejo que trae un corazon entre las patas. no hace falta decir mas. un conejo que trae un corazon entre las patas. no hace falta decir mas. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejo-tejido-con-corazon-pascua.webp" alt="Conejo tejido con corazón - Pascua" loading="lazy">
         
@@ -1244,7 +693,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2517145" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-con-huevo-de-pascua" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-con-huevo-de-pascua" data-buscar="conejo tejido con huevo de pascua conejo tejido con huevo de pascua · llavero animalito tejido con argollita para las llaves normal llavero conejo abrazado a su huevo, como si no lo fuera a soltar. conejo abrazado a su huevo, como si no lo fuera a soltar. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejo-tejido-con-huevo-de-pascua.webp" alt="Conejo Tejido con Huevo de Pascua" loading="lazy">
         
@@ -1264,27 +713,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2509337" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Cuadros de pared" data-id="pieza-cuadros-flores-1-juego" tabindex="0">
-      <div class="foto">
-        <img src="fotos/pieza-cuadros-flores-1-juego.webp" alt="Cuadros Flores · juego de 4" loading="lazy">
-        
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Cuadros de pared</div>
-        <h3>Cuadros Flores · juego de 4</h3>
-        <div class="subt">Para colgar en la pared</div>
-        <div class="medidas">los 4 diseños</div>
-        <p class="desc">Los 4 cuadros, uno de cada diseño. Colgados en fila llenan una pared entera y se nota que son del mismo juego.</p>
-        <div class="precio">$35.000</div>
-        <div class="versiones"><button type="button" class="ver on" data-id="pieza-cuadros-flores-1-juego" data-precio="$35.000">Juego de 4</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-1" data-precio="$11.000">Diseño 1</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-2" data-precio="$9.500">Diseño 2</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-3" data-precio="$12.000">Diseño 3</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-4" data-precio="$10.500">Diseño 4</button></div>
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        
-      </div>
-    </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-con-zanahoria-pascua" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-con-zanahoria-pascua" data-buscar="conejo tejido con zanahoria - pascua conejo tejido con zanahoria - pascua · llavero animalito tejido con argollita para las llaves normal llavero con su zanahoria, por supuesto. lo primero que uno le dibuja a un conejo. con su zanahoria, por supuesto. lo primero que uno le dibuja a un conejo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejo-tejido-con-zanahoria-pascua.webp" alt="Conejo tejido con zanahoria - Pascua" loading="lazy">
         
@@ -1304,7 +733,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2579958" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-pascua" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-conejo-tejido-pascua" data-buscar="conejo tejido - pascua conejo tejido - pascua · llavero animalito tejido con argollita para las llaves normal llavero conejito sentado, de los que se regalan en abril y se quedan todo el ano. conejito sentado, de los que se regalan en abril y se quedan todo el ano. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-conejo-tejido-pascua.webp" alt="Conejo tejido - Pascua" loading="lazy">
         
@@ -1324,7 +753,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2550143" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-delfin-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-delfin-tejido" data-buscar="delfin tejido delfin tejido · llavero animalito tejido con argollita para las llaves normal llavero un delfin en pleno salto, congelado en punto de crochet. un delfin en pleno salto, congelado en punto de crochet. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-delfin-tejido.webp" alt="Delfín tejido" loading="lazy">
         
@@ -1344,7 +773,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1227326" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dinosaurio-estegosaurio-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dinosaurio-estegosaurio-tejido" data-buscar="dinosaurio estegosaurio tejido dinosaurio estegosaurio tejido · llavero animalito tejido con argollita para las llaves normal llavero las placas de la espalda salen una por una en el tejido. un estegosaurio chiquito y manso. las placas de la espalda salen una por una en el tejido. un estegosaurio chiquito y manso. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-dinosaurio-estegosaurio-tejido.webp" alt="Dinosaurio Estegosaurio Tejido" loading="lazy">
         
@@ -1364,7 +793,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2193319" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dinosaurio-t-rex-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dinosaurio-t-rex-tejido" data-buscar="dinosaurio t-rex tejido dinosaurio t-rex tejido · llavero animalito tejido con argollita para las llaves normal llavero el rey de los dinosaurios, con sus bracitos ridiculos y todo. imposible tomarselo en serio. el rey de los dinosaurios, con sus bracitos ridiculos y todo. imposible tomarselo en serio. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-dinosaurio-t-rex-tejido.webp" alt="Dinosaurio T-Rex tejido" loading="lazy">
         
@@ -1384,7 +813,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1660186" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dinosaurio-triceratops-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dinosaurio-triceratops-tejido" data-buscar="dinosaurio triceratops tejido dinosaurio triceratops tejido · llavero animalito tejido con argollita para las llaves normal llavero tres cuernos y un collar enorme. el triceratops siempre fue el mas elegante. tres cuernos y un collar enorme. el triceratops siempre fue el mas elegante. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-dinosaurio-triceratops-tejido.webp" alt="Dinosaurio Triceratops Tejido" loading="lazy">
         
@@ -1404,7 +833,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1448999" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dragon-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-dragon-tejido" data-buscar="dragon tejido dragon tejido · llavero animalito tejido con argollita para las llaves normal llavero un dragon de peluche sin peluche: alas, cresta y cara de bueno. un dragon de peluche sin peluche: alas, cresta y cara de bueno. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-dragon-tejido.webp" alt="Dragón tejido" loading="lazy">
         
@@ -1424,7 +853,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1319468" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-articulado-tejido-flexible-para-llavero" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-articulado-tejido-flexible-para-llavero" data-buscar="elefante articulado tejido flexible para llavero elefante articulado tejido flexible para llavero · llavero con argollita para las llaves con argollita para las llaves normal llavero elefante articulado pensado para las llaves: se dobla, cuelga y aguanta el bolsillo. elefante articulado pensado para las llaves: se dobla, cuelga y aguanta el bolsillo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-elefante-articulado-tejido-flexible-para-llavero.webp" alt="Elefante articulado tejido flexible para llavero" loading="lazy">
         
@@ -1444,7 +873,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1419327" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-tejido-soplando-corazon-dia-de-san-valentin" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-tejido-soplando-corazon-dia-de-san-valentin" data-buscar="elefante tejido soplando corazon - dia de san valentin elefante tejido soplando corazon - dia de san valentin · llavero animalito tejido con argollita para las llaves normal llavero un elefante soplando un corazon con la trompa. para el 14 de febrero o para cualquier dia que haga falta. un elefante soplando un corazon con la trompa. para el 14 de febrero o para cualquier dia que haga falta. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-elefante-tejido-soplando-corazon-dia-de-san-valentin.webp" alt="Elefante tejido soplando corazón - Día de San Valentín" loading="lazy">
         
@@ -1464,7 +893,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2363413" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-erizo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-erizo-tejido" data-buscar="erizo tejido erizo tejido · llavero animalito tejido con argollita para las llaves normal llavero las puas salen tejidas, asi que pincha cero. un erizo que si se puede abrazar. las puas salen tejidas, asi que pincha cero. un erizo que si se puede abrazar. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-erizo-tejido.webp" alt="Erizo Tejido" loading="lazy">
         
@@ -1484,7 +913,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2661730" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-fantasma-de-gato-tejido-de-halloween" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-fantasma-de-gato-tejido-de-halloween" data-buscar="fantasma de gato tejido de halloween fantasma de gato tejido de halloween · llavero animalito tejido con argollita para las llaves normal llavero un gato disfrazado de fantasma. o un fantasma con orejas de gato, segun se mire. un gato disfrazado de fantasma. o un fantasma con orejas de gato, segun se mire. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-fantasma-de-gato-tejido-de-halloween.webp" alt="Fantasma de gato tejido de Halloween" loading="lazy">
         
@@ -1504,7 +933,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1750644" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-flamenco-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-flamenco-tejido" data-buscar="flamenco tejido flamenco tejido · llavero animalito tejido con argollita para las llaves normal llavero de una pata, el cuello en s y toda la actitud. un flamenco tejido. de una pata, el cuello en s y toda la actitud. un flamenco tejido. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-flamenco-tejido.webp" alt="Flamenco Tejido" loading="lazy">
         
@@ -1524,7 +953,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1950089" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-foca-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-foca-tejido" data-buscar="foca tejido foca tejido · llavero animalito tejido con argollita para las llaves normal llavero foquita de ojos negros y aletas cortas, tumbada como si estuviera al sol. foquita de ojos negros y aletas cortas, tumbada como si estuviera al sol. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-foca-tejido.webp" alt="Foca tejido" loading="lazy">
         
@@ -1544,7 +973,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1108485" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ganso-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ganso-tejido" data-buscar="ganso tejido ganso tejido · llavero animalito tejido con argollita para las llaves normal llavero el ganso: blanco, erguido y con cara de que esto es territorio suyo. el ganso: blanco, erguido y con cara de que esto es territorio suyo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-ganso-tejido.webp" alt="Ganso Tejido" loading="lazy">
         
@@ -1564,7 +993,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2990447" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-articulado-tejido" data-buscar="gato articulado tejido gato articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero gato con articulaciones: cola, patas y cabeza se mueven. tan indiferente como el original. gato con articulaciones: cola, patas y cabeza se mueven. tan indiferente como el original. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-gato-articulado-tejido.webp" alt="Gato articulado tejido" loading="lazy">
         
@@ -1584,7 +1013,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1397464" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido" data-buscar="gato tejido gato tejido · llavero animalito tejido con argollita para las llaves normal llavero sentado, con la cola enroscada en las patas. un gato en punto, ni mas ni menos. sentado, con la cola enroscada en las patas. un gato en punto, ni mas ni menos. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-gato-tejido.webp" alt="Gato tejido" loading="lazy">
         
@@ -1604,7 +1033,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1085872" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido-con-corazon-dia-de-san-valentin" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido-con-corazon-dia-de-san-valentin" data-buscar="gato tejido con corazon - dia de san valentin gato tejido con corazon - dia de san valentin · llavero animalito tejido con argollita para las llaves normal llavero un gato que sostiene un corazon y hace como que no le importa. un gato que sostiene un corazon y hace como que no le importa. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-gato-tejido-con-corazon-dia-de-san-valentin.webp" alt="Gato tejido con Corazón - Día de San Valentín" loading="lazy">
         
@@ -1624,7 +1053,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2286979" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido-con-gorro-de-papa-noel-navidad" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido-con-gorro-de-papa-noel-navidad" data-buscar="gato tejido con gorro de papa noel - navidad gato tejido con gorro de papa noel - navidad · llavero animalito tejido con argollita para las llaves normal llavero gato con gorro de navidad, resignado a la foto familiar. gato con gorro de navidad, resignado a la foto familiar. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-gato-tejido-con-gorro-de-papa-noel-navidad.webp" alt="Gato tejido con Gorro de Papá Noel - Navidad" loading="lazy">
         
@@ -1644,7 +1073,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2040289" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido-en-calabaza-halloween" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-gato-tejido-en-calabaza-halloween" data-buscar="gato tejido en calabaza - halloween gato tejido en calabaza - halloween · llavero animalito tejido con argollita para las llaves normal llavero un gato asomado dentro de una calabaza. mitad adorno de halloween, mitad gato siendo gato. un gato asomado dentro de una calabaza. mitad adorno de halloween, mitad gato siendo gato. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-gato-tejido-en-calabaza-halloween.webp" alt="Gato Tejido en Calabaza - Halloween" loading="lazy">
         
@@ -1664,7 +1093,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/3392737" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-hamster-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-hamster-tejido" data-buscar="hamster tejido hamster tejido · llavero animalito tejido con argollita para las llaves normal llavero una bolita con cachetes. hamster tejido, tamano de palma. una bolita con cachetes. hamster tejido, tamano de palma. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-hamster-tejido.webp" alt="Hámster tejido" loading="lazy">
         
@@ -1684,7 +1113,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1075593" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-hipopotamo-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-hipopotamo-articulado-tejido" data-buscar="hipopotamo articulado tejido hipopotamo articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero hipopotamo articulado: pesado, lento y simpatico, igual que debe ser. hipopotamo articulado: pesado, lento y simpatico, igual que debe ser. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-hipopotamo-articulado-tejido.webp" alt="Hipopótamo articulado tejido" loading="lazy">
         
@@ -1704,7 +1133,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1566886" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-hipopotamo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-hipopotamo-tejido" data-buscar="hipopotamo tejido hipopotamo tejido · llavero animalito tejido con argollita para las llaves normal llavero boca grande, patas cortas. un hipopotamo que no cabe en el agua pero si en la mano. boca grande, patas cortas. un hipopotamo que no cabe en el agua pero si en la mano. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-hipopotamo-tejido.webp" alt="Hipopótamo tejido" loading="lazy">
         
@@ -1724,7 +1153,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1008415" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-jirafa-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-jirafa-tejida" data-buscar="jirafa tejida jirafa tejida · llavero animalito tejido con argollita para las llaves normal llavero cuello largo, manchas tejidas y cara de no entender nada. una jirafa de repisa. cuello largo, manchas tejidas y cara de no entender nada. una jirafa de repisa. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-jirafa-tejida.webp" alt="Jirafa tejida" loading="lazy">
         
@@ -1744,7 +1173,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1157708" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-koala-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-koala-tejido" data-buscar="koala tejido koala tejido · llavero animalito tejido con argollita para las llaves normal llavero orejas peludas y nariz grande, agarrado a nada en particular. un koala en punto. orejas peludas y nariz grande, agarrado a nada en particular. un koala en punto. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-koala-tejido.webp" alt="Koala tejido" loading="lazy">
         
@@ -1764,7 +1193,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1015437" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-leon-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-leon-tejido" data-buscar="leon tejido leon tejido · llavero animalito tejido con argollita para las llaves normal llavero la melena sale tejida vuelta por vuelta: es lo mejor que tiene. la melena sale tejida vuelta por vuelta: es lo mejor que tiene. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-leon-tejido.webp" alt="León tejido" loading="lazy">
         
@@ -1784,7 +1213,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1544164" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-llama-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-llama-tejida" data-buscar="llama tejida llama tejida · llavero animalito tejido con argollita para las llaves normal llavero llama de cuello largo y mirada altiva, lista para escupirle a alguien. llama de cuello largo y mirada altiva, lista para escupirle a alguien. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-llama-tejida.webp" alt="Llama tejida" loading="lazy">
         
@@ -1804,7 +1233,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1239794" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-llavero-flexible-de-cerdo-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-llavero-flexible-de-cerdo-articulado-tejido" data-buscar="llavero flexible de cerdo articulado tejido llavero flexible de cerdo articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero cerdito articulado para las llaves: se dobla, se retuerce y vuelve a su sitio. cerdito articulado para las llaves: se dobla, se retuerce y vuelve a su sitio. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-llavero-flexible-de-cerdo-articulado-tejido.webp" alt="Llavero flexible de cerdo articulado tejido" loading="lazy">
         
@@ -1824,7 +1253,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1377643" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-lobo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-lobo-tejido" data-buscar="lobo tejido lobo tejido · llavero animalito tejido con argollita para las llaves normal llavero un lobo sentado, serio, con las orejas en punta. el primo elegante del perro. un lobo sentado, serio, con las orejas en punta. el primo elegante del perro. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-lobo-tejido.webp" alt="Lobo tejido" loading="lazy">
         
@@ -1844,7 +1273,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1492010" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-loro-guacamayo-escarlata-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-loro-guacamayo-escarlata-tejido" data-buscar="loro guacamayo escarlata tejido loro guacamayo escarlata tejido · llavero animalito tejido con argollita para las llaves normal llavero guacamaya con la cola larguisima. si la imprimes en colores, se roba la repisa. guacamaya con la cola larguisima. si la imprimes en colores, se roba la repisa. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-loro-guacamayo-escarlata-tejido.webp" alt="Loro Guacamayo Escarlata Tejido" loading="lazy">
         
@@ -1864,7 +1293,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2138973" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-loro-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-loro-tejido" data-buscar="loro tejido loro tejido · llavero animalito tejido con argollita para las llaves normal llavero loro de pico curvo y pose erguida, esperando que alguien le hable. loro de pico curvo y pose erguida, esperando que alguien le hable. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-loro-tejido.webp" alt="Loro tejido" loading="lazy">
         
@@ -1884,7 +1313,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1187250" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-mapache-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-mapache-tejido" data-buscar="mapache tejido mapache tejido · llavero animalito tejido con argollita para las llaves normal llavero con su antifaz y sus manitas. un mapache que no te va a revolver la basura. con su antifaz y sus manitas. un mapache que no te va a revolver la basura. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-mapache-tejido.webp" alt="Mapache tejido" loading="lazy">
         
@@ -1904,7 +1333,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1580245" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-mariquita-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-mariquita-tejida" data-buscar="mariquita tejida mariquita tejida · llavero animalito tejido con argollita para las llaves normal llavero mariquita de lunares, chiquita y redonda. de las que traen suerte. mariquita de lunares, chiquita y redonda. de las que traen suerte. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-mariquita-tejida.webp" alt="Mariquita tejida" loading="lazy">
         
@@ -1924,7 +1353,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2442310" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-mono-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-mono-tejido" data-buscar="mono tejido mono tejido · llavero animalito tejido con argollita para las llaves normal llavero carita clara, orejas grandes y esa expresion de estar a punto de hacer una travesura. carita clara, orejas grandes y esa expresion de estar a punto de hacer una travesura. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-mono-tejido.webp" alt="Mono tejido" loading="lazy">
         
@@ -1944,7 +1373,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1355756" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-murcielago-de-halloween-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-murcielago-de-halloween-tejido" data-buscar="murcielago de halloween tejido murcielago de halloween tejido · llavero animalito tejido con argollita para las llaves normal llavero murcielago con las alas abiertas y cara de bueno. halloween sin susto. murcielago con las alas abiertas y cara de bueno. halloween sin susto. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-murcielago-de-halloween-tejido.webp" alt="Murciélago de Halloween tejido" loading="lazy">
         
@@ -1964,7 +1393,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1757860" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-nutria-articulada-tejida-con-corazon" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-nutria-articulada-tejida-con-corazon" data-buscar="nutria articulada tejida con corazon nutria articulada tejida con corazon · llavero animalito tejido con argollita para las llaves normal llavero nutria articulada abrazada a un corazon. las nutrias de verdad se dan la mano para no separarse; esta va mas directa. nutria articulada abrazada a un corazon. las nutrias de verdad se dan la mano para no separarse; esta va mas directa. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-nutria-articulada-tejida-con-corazon.webp" alt="Nutria articulada tejida con corazón" loading="lazy">
         
@@ -1984,7 +1413,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2388221" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-narval-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-narval-tejido" data-buscar="narval tejido narval tejido · llavero animalito tejido con argollita para las llaves normal llavero el unicornio del mar, con su cuerno y todo. existe de verdad, aunque no lo parezca. el unicornio del mar, con su cuerno y todo. existe de verdad, aunque no lo parezca. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-narval-tejido.webp" alt="Narval tejido" loading="lazy">
         
@@ -2004,7 +1433,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1622690" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-nutria-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-nutria-tejido" data-buscar="nutria tejido nutria tejido · llavero animalito tejido con argollita para las llaves normal llavero panza arriba, como flotando. asi pasan el dia las nutrias. panza arriba, como flotando. asi pasan el dia las nutrias. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-nutria-tejido.webp" alt="Nutria tejido" loading="lazy">
         
@@ -2024,7 +1453,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2729331" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ornitorrinco-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ornitorrinco-tejido" data-buscar="ornitorrinco tejido ornitorrinco tejido · llavero animalito tejido con argollita para las llaves normal llavero pico de pato, cuerpo de topo, cola de castor. el animal mas improbable que existe, tejido. pico de pato, cuerpo de topo, cola de castor. el animal mas improbable que existe, tejido. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-ornitorrinco-tejido.webp" alt="Ornitorrinco tejido" loading="lazy">
         
@@ -2044,7 +1473,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1305306" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-osito-tejido-para-el-dia-de-san-valentin" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-osito-tejido-para-el-dia-de-san-valentin" data-buscar="osito tejido para el dia de san valentin osito tejido para el dia de san valentin · llavero animalito tejido con argollita para las llaves normal llavero un osito con un corazon entre los brazos. el regalo de siempre, para decir lo de siempre. un osito con un corazon entre los brazos. el regalo de siempre, para decir lo de siempre. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-osito-tejido-para-el-dia-de-san-valentin.webp" alt="Osito tejido para el día de San Valentín" loading="lazy">
         
@@ -2064,7 +1493,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1005519" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oso-polar-bebe-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oso-polar-bebe-tejido" data-buscar="oso polar bebe tejido oso polar bebe tejido · llavero animalito tejido con argollita para las llaves normal llavero cria de oso polar: todo cabeza y patas, como deben ser los bebes. cria de oso polar: todo cabeza y patas, como deben ser los bebes. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-oso-polar-bebe-tejido.webp" alt="Oso Polar Bebé tejido" loading="lazy">
         
@@ -2084,7 +1513,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2069471" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oso-polar-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oso-polar-tejido" data-buscar="oso polar tejido oso polar tejido · llavero animalito tejido con argollita para las llaves normal llavero oso polar sentado, blanco y macizo. en punto se ve mas abrigado todavia. oso polar sentado, blanco y macizo. en punto se ve mas abrigado todavia. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-oso-polar-tejido.webp" alt="Oso polar tejido" loading="lazy">
         
@@ -2104,7 +1533,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1067674" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad" data-buscar="oso polar tejido con gorro de papa noel - navidad oso polar tejido con gorro de papa noel - navidad · llavero animalito tejido con argollita para las llaves normal llavero oso polar con gorro de navidad. combinacion obvia y, aun asi, imposible de resistir. oso polar con gorro de navidad. combinacion obvia y, aun asi, imposible de resistir. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad.webp" alt="Oso polar tejido con gorro de Papá Noel - Navidad" loading="lazy">
         
@@ -2124,7 +1553,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1999190" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oveja-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-oveja-tejida" data-buscar="oveja tejida oveja tejida · llavero animalito tejido con argollita para las llaves normal llavero toda la lana tejida punto a punto: ahi es donde mejor se ve la textura. toda la lana tejida punto a punto: ahi es donde mejor se ve la textura. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-oveja-tejida.webp" alt="Oveja Tejida" loading="lazy">
         
@@ -2144,7 +1573,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2172989" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pajaro-cardenal-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pajaro-cardenal-tejido" data-buscar="pajaro cardenal tejido pajaro cardenal tejido · llavero animalito tejido con argollita para las llaves normal llavero un cardenal con su cresta. en rojo queda espectacular. un cardenal con su cresta. en rojo queda espectacular. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pajaro-cardenal-tejido.webp" alt="Pájaro Cardenal Tejido" loading="lazy">
         
@@ -2164,7 +1593,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2150444" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-panda-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-panda-tejido" data-buscar="panda tejido panda tejido · llavero animalito tejido con argollita para las llaves normal llavero panda sentado, con sus manchas en los ojos. el animal mas facil de querer. panda sentado, con sus manchas en los ojos. el animal mas facil de querer. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-panda-tejido.webp" alt="Panda tejido" loading="lazy">
         
@@ -2184,7 +1613,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1382855" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pato-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pato-tejido" data-buscar="pato tejido pato tejido · llavero animalito tejido con argollita para las llaves normal llavero pato de pie, pico adelante. clasico y sin complicaciones. pato de pie, pico adelante. clasico y sin complicaciones. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pato-tejido.webp" alt="Pato tejido" loading="lazy">
         
@@ -2204,7 +1633,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1017964" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pavo-de-ganchillo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pavo-de-ganchillo-tejido" data-buscar="pavo de ganchillo pavo de ganchillo · llavero animalito tejido con argollita para las llaves normal llavero la cola abierta en abanico, tejida pluma por pluma. un pavo bien pagado de si mismo. la cola abierta en abanico, tejida pluma por pluma. un pavo bien pagado de si mismo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pavo-de-ganchillo-tejido.webp" alt="Pavo de Ganchillo" loading="lazy">
         
@@ -2224,7 +1653,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1958026" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-articulado-de-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-articulado-de-tejido" data-buscar="perro articulado de tejido perro articulado de tejido · llavero animalito tejido con argollita para las llaves normal llavero perro articulado: se sienta, se para, se tuerce. sale ya armado de la impresora. perro articulado: se sienta, se para, se tuerce. sale ya armado de la impresora. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-articulado-de-tejido.webp" alt="Perro Articulado de Tejido" loading="lazy">
         
@@ -2244,7 +1673,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1517934" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-bichon-frise-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-bichon-frise-tejido" data-buscar="perro bichon frise tejido perro bichon frise tejido · llavero animalito tejido con argollita para las llaves normal llavero todo rizos. un bichon frise es, basicamente, una nube con patas. todo rizos. un bichon frise es, basicamente, una nube con patas. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-bichon-frise-tejido.webp" alt="Perro Bichón Frisé Tejido" loading="lazy">
         
@@ -2264,7 +1693,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/3104762" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-bulldog-frances-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-bulldog-frances-tejido" data-buscar="perro bulldog frances tejido perro bulldog frances tejido · llavero animalito tejido con argollita para las llaves normal llavero orejas de murcielago y cara de almohada. el bulldog frances, tejido. orejas de murcielago y cara de almohada. el bulldog frances, tejido. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-bulldog-frances-tejido.webp" alt="Perro Bulldog Francés Tejido" loading="lazy">
         
@@ -2284,7 +1713,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2833463" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-corgi-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-corgi-tejido" data-buscar="perro corgi tejido perro corgi tejido · llavero animalito tejido con argollita para las llaves normal llavero patas cortas, cola redonda, actitud enorme. un corgi es un corgi. patas cortas, cola redonda, actitud enorme. un corgi es un corgi. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-corgi-tejido.webp" alt="Perro Corgi Tejido" loading="lazy">
         
@@ -2304,7 +1733,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/3072674" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-fantasma-de-halloween-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-fantasma-de-halloween-tejido" data-buscar="perro fantasma de halloween tejido perro fantasma de halloween tejido · llavero animalito tejido con argollita para las llaves normal llavero un perrito bajo una sabana de fantasma. se le ven las orejas. un perrito bajo una sabana de fantasma. se le ven las orejas. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-fantasma-de-halloween-tejido.webp" alt="Perro Fantasma de Halloween Tejido" loading="lazy">
         
@@ -2324,7 +1753,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1778778" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-tejido" data-buscar="perro tejido perro tejido · llavero animalito tejido con argollita para las llaves normal llavero el perro de siempre, sentado y esperando. tejido de la nariz a la cola. el perro de siempre, sentado y esperando. tejido de la nariz a la cola. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-tejido.webp" alt="Perro tejido" loading="lazy">
         
@@ -2344,7 +1773,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1102628" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-tejido-con-corazon-dia-de-san-valentin" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-tejido-con-corazon-dia-de-san-valentin" data-buscar="perro tejido con corazon - dia de san valentin perro tejido con corazon - dia de san valentin · llavero animalito tejido con argollita para las llaves normal llavero un perro que trae un corazon en la boca, que es como los perros dicen las cosas. un perro que trae un corazon en la boca, que es como los perros dicen las cosas. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-tejido-con-corazon-dia-de-san-valentin.webp" alt="Perro tejido con Corazón - Día de San Valentín" loading="lazy">
         
@@ -2364,7 +1793,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2310607" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-tejido-con-gorro-de-papa-noel-navidad" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-perro-tejido-con-gorro-de-papa-noel-navidad" data-buscar="perro tejido con gorro de papa noel - navidad perro tejido con gorro de papa noel - navidad · llavero animalito tejido con argollita para las llaves normal llavero perrito con gorro de navidad, feliz como solo ellos saben estarlo. perrito con gorro de navidad, feliz como solo ellos saben estarlo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-perro-tejido-con-gorro-de-papa-noel-navidad.webp" alt="Perro tejido con Gorro de Papá Noel - Navidad" loading="lazy">
         
@@ -2384,7 +1813,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2083719" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pez-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pez-tejido" data-buscar="pez tejido pez tejido · llavero animalito tejido con argollita para las llaves normal llavero pez de aletas abiertas y escamas tejidas. para la repisa del bano o de la cocina. pez de aletas abiertas y escamas tejidas. para la repisa del bano o de la cocina. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pez-tejido.webp" alt="Pez tejido" loading="lazy">
         
@@ -2404,7 +1833,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2716169" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pinguino-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pinguino-tejido" data-buscar="pinguino tejido pinguino tejido · llavero animalito tejido con argollita para las llaves normal llavero de pie, con las aletas pegadas al cuerpo. un pinguino tejido, serio y formal. de pie, con las aletas pegadas al cuerpo. un pinguino tejido, serio y formal. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pinguino-tejido.webp" alt="Pingüino tejido" loading="lazy">
         
@@ -2424,7 +1853,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2954733" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tiburon-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tiburon-articulado-tejido" data-buscar="tiburon articulado tejido tiburon articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero tiburon articulado que se dobla como si nadara. y aun asi da ternura. tiburon articulado que se dobla como si nadara. y aun asi da ternura. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-tiburon-articulado-tejido.webp" alt="Tiburón articulado tejido" loading="lazy">
         
@@ -2444,7 +1873,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1631784" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad" data-buscar="pinguino tejido con gorro de papa noel - navidad pinguino tejido con gorro de papa noel - navidad · llavero animalito tejido con argollita para las llaves normal llavero pinguino con gorro rojo. ya estaba vestido de etiqueta; ahora va completo. pinguino con gorro rojo. ya estaba vestido de etiqueta; ahora va completo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad.webp" alt="Pingüino tejido con gorro de Papá Noel - Navidad" loading="lazy">
         
@@ -2464,7 +1893,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2130493" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pinguino-tejido-para-el-dia-de-san-valentin" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pinguino-tejido-para-el-dia-de-san-valentin" data-buscar="pinguino tejido para el dia de san valentin pinguino tejido para el dia de san valentin · llavero animalito tejido con argollita para las llaves normal llavero pinguino enamorado: los de verdad eligen pareja para toda la vida. pinguino enamorado: los de verdad eligen pareja para toda la vida. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pinguino-tejido-para-el-dia-de-san-valentin.webp" alt="Pingüino tejido para el día de San Valentín" loading="lazy">
         
@@ -2484,7 +1913,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1013106" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pollito-de-pascua-tejido-pascua" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pollito-de-pascua-tejido-pascua" data-buscar="pollito de pascua tejido - pascua pollito de pascua tejido - pascua · llavero animalito tejido con argollita para las llaves normal llavero un pollito recien salido del cascaron, amarillo y redondo. un pollito recien salido del cascaron, amarillo y redondo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pollito-de-pascua-tejido-pascua.webp" alt="Pollito de Pascua Tejido - Pascua" loading="lazy">
         
@@ -2504,7 +1933,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2531281" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pollito-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pollito-tejido" data-buscar="pollito tejido pollito tejido · llavero animalito tejido con argollita para las llaves normal llavero pollito de dos centimetros de actitud. cabe en cualquier rincon. pollito de dos centimetros de actitud. cabe en cualquier rincon. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pollito-tejido.webp" alt="Pollito tejido" loading="lazy">
         
@@ -2524,7 +1953,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1216053" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pulpo-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-pulpo-tejido" data-buscar="pulpo tejido pulpo tejido · llavero animalito tejido con argollita para las llaves normal llavero ocho brazos tejidos y una cabeza enorme. queda bien hasta boca abajo. ocho brazos tejidos y una cabeza enorme. queda bien hasta boca abajo. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-pulpo-tejido.webp" alt="Pulpo tejido" loading="lazy">
         
@@ -2544,7 +1973,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1100449" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-rana-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-rana-tejida" data-buscar="rana tejida rana tejida · llavero animalito tejido con argollita para las llaves normal llavero rana sentada, ojos saltones, patas listas. en verde es un clasico. rana sentada, ojos saltones, patas listas. en verde es un clasico. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-rana-tejida-2.webp" alt="Rana tejida" loading="lazy">
         <div class="mas">2 fotos</div>
@@ -2564,7 +1993,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2688316" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-rana-tejida-2" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-rana-tejida-2" data-buscar="rana tejida rana tejida · llavero animalito tejido con argollita para las llaves normal llavero otra rana, esta con su propio caracter. nunca sobra una rana. otra rana, esta con su propio caracter. nunca sobra una rana. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-rana-tejida-2.webp" alt="Rana tejida" loading="lazy">
         
@@ -2584,7 +2013,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1044735" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-raton-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-raton-tejido" data-buscar="raton tejido raton tejido · llavero animalito tejido con argollita para las llaves normal llavero orejas redondas y cola fina. un raton chiquito y tejido, de los que no asustan a nadie. orejas redondas y cola fina. un raton chiquito y tejido, de los que no asustan a nadie. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-raton-tejido.webp" alt="Ratón tejido" loading="lazy">
         
@@ -2604,7 +2033,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1313029" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-reno-tejido-navidad" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-reno-tejido-navidad" data-buscar="reno tejido - navidad reno tejido - navidad · llavero animalito tejido con argollita para las llaves normal llavero reno con la cornamenta tejida entera. el clasico de diciembre. reno con la cornamenta tejida entera. el clasico de diciembre. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-reno-tejido-navidad.webp" alt="Reno tejido - Navidad" loading="lazy">
         
@@ -2624,7 +2053,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1968949" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-rinoceronte-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-rinoceronte-tejido" data-buscar="rinoceronte tejido rinoceronte tejido · llavero animalito tejido con argollita para las llaves normal llavero un rinoceronte acorazado, pero en lana. contradiccion perfecta. un rinoceronte acorazado, pero en lana. contradiccion perfecta. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-rinoceronte-tejido.webp" alt="Rinoceronte tejido" loading="lazy">
         
@@ -2644,7 +2073,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1048481" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tejido-de-buho" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tejido-de-buho" data-buscar="tejido de buho tejido de buho · llavero animalito tejido con argollita para las llaves normal llavero ojos enormes y plumas tejidas. el buho mira fijo y no parpadea. ojos enormes y plumas tejidas. el buho mira fijo y no parpadea. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-tejido-de-buho.webp" alt="Tejido de búho" loading="lazy">
         
@@ -2664,7 +2093,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1364635" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tigre-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tigre-tejido" data-buscar="tigre tejido tigre tejido · llavero animalito tejido con argollita para las llaves normal llavero rayas tejidas una por una. un tigre sentado, del tamano de la mano. rayas tejidas una por una. un tigre sentado, del tamano de la mano. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-tigre-tejido.webp" alt="Tigre Tejido" loading="lazy">
         
@@ -2684,7 +2113,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2633911" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tortuga-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tortuga-tejida" data-buscar="tortuga tejida tortuga tejida · llavero animalito tejido con argollita para las llaves normal llavero el caparazon tejido en hexagonos es lo mejor que tiene. tortuga lenta y feliz. el caparazon tejido en hexagonos es lo mejor que tiene. tortuga lenta y feliz. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-tortuga-tejida.webp" alt="Tortuga tejida" loading="lazy">
         
@@ -2704,7 +2133,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1244410" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-unicornio-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-unicornio-tejido" data-buscar="unicornio tejido unicornio tejido · llavero animalito tejido con argollita para las llaves normal llavero cuerno, crin y toda la fantasia. un unicornio tejido para una repisa de nino. cuerno, crin y toda la fantasia. un unicornio tejido para una repisa de nino. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-unicornio-tejido.webp" alt="Unicornio tejido" loading="lazy">
         
@@ -2724,7 +2153,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1205637" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-vaca-de-las-tierras-altas-tejida" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-vaca-de-las-tierras-altas-tejida" data-buscar="vaca de las tierras altas tejida vaca de las tierras altas tejida · llavero animalito tejido con argollita para las llaves normal llavero la vaca escocesa peluda, con el flequillo tapandole los ojos. es imposible que no caiga bien. la vaca escocesa peluda, con el flequillo tapandole los ojos. es imposible que no caiga bien. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-vaca-de-las-tierras-altas-tejida.webp" alt="Vaca de las Tierras Altas Tejida" loading="lazy">
         
@@ -2744,7 +2173,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2401028" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-vaca-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-vaca-tejido" data-buscar="vaca tejido vaca tejido · llavero animalito tejido con argollita para las llaves normal llavero vaca de manchas, tranquila y solida. de las de toda la vida. vaca de manchas, tranquila y solida. de las de toda la vida. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-vaca-tejido.webp" alt="Vaca tejido" loading="lazy">
         
@@ -2764,7 +2193,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1287315" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tiburon-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-tiburon-tejido" data-buscar="tiburon tejido tiburon tejido · llavero animalito tejido con argollita para las llaves normal llavero aleta arriba y sonrisa de tiburon. en crochet no asusta ni un poco. aleta arriba y sonrisa de tiburon. en crochet no asusta ni un poco. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-tiburon-tejido.webp" alt="Tiburón tejido" loading="lazy">
         
@@ -2784,7 +2213,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1333059" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-zorro-articulado-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-zorro-articulado-tejido" data-buscar="zorro articulado tejido zorro articulado tejido · llavero animalito tejido con argollita para las llaves normal llavero zorro articulado, de cola larga y pose cambiante. zorro articulado, de cola larga y pose cambiante. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-zorro-articulado-tejido.webp" alt="Zorro articulado tejido" loading="lazy">
         
@@ -2804,7 +2233,7 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1535514" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-zorro-tejido" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-zorro-tejido" data-buscar="zorro tejido zorro tejido · llavero animalito tejido con argollita para las llaves normal llavero orejas puntudas y cola enorme. un zorro sentado, listo para la foto. orejas puntudas y cola enorme. un zorro sentado, listo para la foto. lleva la argollita en la cabeza, lista para las llaves: aguanta el tiron y no se suelta. animalitos tejidos smoggy3d" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-zorro-tejido.webp" alt="Zorro tejido" loading="lazy">
         
@@ -2823,28 +2252,230 @@
         </div>
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1184375" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
-    </article>
-    <article class="pieza" data-cat="Otros" data-id="decoracion-flores-1" tabindex="0">
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Entrada" data-abierto="no" data-total="6" id="cat-entrada">
+      <div class="cat-cabeza">
+        <h2>Entrada <span class="cuantos">6</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Entrada">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Entrada">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Entrada" data-id="cadena-llavero" data-buscar="eslabon cadena para las llaves  una cadena impresa de una sola pieza, sin uniones ni soldadura. sale de la maquina ya armada y moviendose. entrada m3x" tabindex="0">
       <div class="foto">
-        <img src="fotos/decoracion-flores-1.png" alt="DecoracióN Flores 1" loading="lazy">
+        <img src="fotos/cadena-llavero.png" alt="Eslabon" loading="lazy">
         <div class="mas">3 fotos</div>
       </div>
       <div class="cuerpo">
-        <div class="cat">Otros</div>
-        <h3>DecoracióN Flores 1</h3>
+        <div class="cat">Entrada</div>
+        <h3>Eslabon</h3>
+        <div class="subt">Cadena para las llaves</div>
         
-        
-        
-        <div class="precio">$8.000</div>
+        <p class="desc">Una cadena impresa de una sola pieza, sin uniones ni soldadura. Sale de la maquina ya armada y moviendose.</p>
+        <div class="precio">$3.500</div>
         
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
         </div>
-        <div class="autor">Diseño de CityCustoms3D</div>
+        <div class="autor">Diseño de M3x</div>
       </div>
     </article>
-    <article class="pieza" data-cat="Cocina" data-id="reposa-cuchara-y-tapa" tabindex="0">
+    <article class="pieza" data-cat="Entrada" data-id="colgador-bloqueo-automatico" data-buscar="muelle colgador que se traba solo  se cuelga la bufanda o el bolso y el gancho se cierra con el peso. entre mas cargado, mas firme queda. entrada " tabindex="0">
+      <div class="foto">
+        <img src="fotos/colgador-bloqueo-automatico.png" alt="Muelle" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Entrada</div>
+        <h3>Muelle</h3>
+        <div class="subt">Colgador que se traba solo</div>
+        
+        <p class="desc">Se cuelga la bufanda o el bolso y el gancho se cierra con el peso. Entre mas cargado, mas firme queda.</p>
+        <div class="precio">$7.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Entrada" data-id="colgador-con-tornillo" data-buscar="firme colgador de pared atornillado  el mismo colgador, pero sujeto con tornillo para lo que pesa de verdad: abrigos, toallas, el morral lleno. entrada " tabindex="0">
+      <div class="foto">
+        <img src="fotos/colgador-con-tornillo.png" alt="Firme" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Entrada</div>
+        <h3>Firme</h3>
+        <div class="subt">Colgador de pared atornillado</div>
+        
+        <p class="desc">El mismo colgador, pero sujeto con tornillo para lo que pesa de verdad: abrigos, toallas, el morral lleno.</p>
+        <div class="precio">$7.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Entrada" data-id="llavero-3-en-1" data-buscar="trio llavero que ademas sostiene y abre  va en las llaves, se abre y sostiene el celular, y de paso destapa latas. tres cosas en algo del tamano de una llave. entrada " tabindex="0">
+      <div class="foto">
+        <img src="fotos/llavero-3-en-1.png" alt="Trio" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Entrada</div>
+        <h3>Trio</h3>
+        <div class="subt">Llavero que ademas sostiene y abre</div>
+        
+        <p class="desc">Va en las llaves, se abre y sostiene el celular, y de paso destapa latas. Tres cosas en algo del tamaño de una llave.</p>
+        <div class="precio">$6.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Entrada" data-id="holder-tarjetero" data-buscar="cartera tarjetero de bolsillo  las tarjetas salen en abanico con el pulgar, una a una. ocupa menos que una billetera y no se desarma en el bolsillo. entrada morething" tabindex="0">
+      <div class="foto">
+        <img src="fotos/holder-tarjetero.png" alt="Cartera" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Entrada</div>
+        <h3>Cartera</h3>
+        <div class="subt">Tarjetero de bolsillo</div>
+        
+        <p class="desc">Las tarjetas salen en abanico con el pulgar, una a una. Ocupa menos que una billetera y no se desarma en el bolsillo.</p>
+        <div class="precio">$8.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de morething</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Entrada" data-id="llavero-soporte" data-buscar="bolsillo llavero que es atril  va en las llaves y, cuando hace falta, se abre y sostiene el celular. sale de la maquina ya armado, y de paso abre latas. entrada mgm86 (soporte) · m3x (cadena)" tabindex="0">
+      <div class="foto">
+        <img src="fotos/llavero-soporte-2.webp" alt="Bolsillo" loading="lazy">
+        <div class="mas">2 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Entrada</div>
+        <h3>Bolsillo</h3>
+        <div class="subt">Llavero que es atril</div>
+        
+        <p class="desc">Va en las llaves y, cuando hace falta, se abre y sostiene el celular. Sale de la maquina ya armado, y de paso abre latas.</p>
+        <div class="precio">$24.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com" target="_blank" rel="noopener">mgm86 (soporte) · M3x (cadena)</a></div>
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Cocina" data-abierto="no" data-total="5" id="cat-cocina">
+      <div class="cat-cabeza">
+        <h2>Cocina <span class="cuantos">5</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Cocina">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Cocina">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Cocina" data-id="organizador-tapas" data-buscar="abanico organizador de tapas de olla  las tapas paradas en fila dentro del gabinete. se ve cual es cual y no hay que sacar tres para llegar a la de abajo. cocina nanostrata" tabindex="0">
+      <div class="foto">
+        <img src="fotos/organizador-tapas.png" alt="Abanico" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cocina</div>
+        <h3>Abanico</h3>
+        <div class="subt">Organizador de tapas de olla</div>
+        
+        <p class="desc">Las tapas paradas en fila dentro del gabinete. Se ve cual es cual y no hay que sacar tres para llegar a la de abajo.</p>
+        <div class="precio">$27.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de NanoStrata</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cocina" data-id="auto-lavador" data-buscar="remolino lavador de frutas y verduras  el chorro del grifo lo hace girar y la fruta se lava dando vueltas sola. despues escurre en el mismo recipiente. cocina " tabindex="0">
+      <div class="foto">
+        <img src="fotos/auto-lavador.png" alt="Remolino" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cocina</div>
+        <h3>Remolino</h3>
+        <div class="subt">Lavador de frutas y verduras</div>
+        
+        <p class="desc">El chorro del grifo lo hace girar y la fruta se lava dando vueltas sola. Despues escurre en el mismo recipiente.</p>
+        <div class="precio">$28.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cocina" data-id="dispensador-huevos" data-buscar="rodadero dispensador de huevos  trece huevos en la encimera, siempre a la mano. se cargan por arriba y bajan rodando solos, asi siempre sale primero el mas viejo. cocina harry (@imlostau)" tabindex="0">
+      <div class="foto">
+        <img src="fotos/dispensador-huevos-2.webp" alt="Rodadero" loading="lazy">
+        <div class="mas">2 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cocina</div>
+        <h3>Rodadero</h3>
+        <div class="subt">Dispensador de huevos</div>
+        
+        <p class="desc">Trece huevos en la encimera, siempre a la mano. Se cargan por arriba y bajan rodando solos, asi siempre sale primero el mas viejo.</p>
+        <div class="precio">$53.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1454966" target="_blank" rel="noopener">Harry (@imlostau)</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cocina" data-id="soporte-toallas-cocina" data-buscar="rollo portarrollos de cocina  el rollo de toallas queda de pie y se corta con una mano: la base pesa lo suficiente para no irse detras del papel. cocina kien designs" tabindex="0">
+      <div class="foto">
+        <img src="fotos/soporte-toallas-cocina.png" alt="Rollo" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cocina</div>
+        <h3>Rollo</h3>
+        <div class="subt">Portarrollos de cocina</div>
+        
+        <p class="desc">El rollo de toallas queda de pie y se corta con una mano: la base pesa lo suficiente para no irse detras del papel.</p>
+        <div class="precio">$80.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de Kien Designs</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cocina" data-id="reposa-cuchara-y-tapa" data-buscar="reposa cuchara y tapa    cocina " tabindex="0">
       <div class="foto">
         <img src="fotos/reposa-cuchara-y-tapa.png" alt="Reposa Cuchara Y Tapa" loading="lazy">
         <div class="mas">3 fotos</div>
@@ -2863,8 +2494,536 @@
         </div>
         
       </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Escritorio" data-abierto="no" data-total="5" id="cat-escritorio">
+      <div class="cat-cabeza">
+        <h2>Escritorio <span class="cuantos">5</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Escritorio">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Escritorio">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Escritorio" data-id="soporte-celular-ondulado" data-buscar="onda soporte para el celular  deja el celular de pie y a la altura de los ojos. sirve de lado para ver video y de frente para las videollamadas. escritorio " tabindex="0">
+      <div class="foto">
+        <img src="fotos/soporte-celular-ondulado.png" alt="Onda" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Escritorio</div>
+        <h3>Onda</h3>
+        <div class="subt">Soporte para el celular</div>
+        
+        <p class="desc">Deja el celular de pie y a la altura de los ojos. Sirve de lado para ver video y de frente para las videollamadas.</p>
+        <div class="precio">$6.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
     </article>
-    <article class="pieza" data-cat="Organización" data-id="estante-de-pared-y-llavero" tabindex="0">
+    <article class="pieza" data-cat="Escritorio" data-id="portacable-oreo" data-buscar="galleta soporte de cables para el escritorio  tres galletas sostienen las puntas de los cables al borde de la mesa. cuando sueltas el cargador, no se cae detras del escritorio. escritorio " tabindex="0">
+      <div class="foto">
+        <img src="fotos/portacable-oreo.png" alt="Galleta" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Escritorio</div>
+        <h3>Galleta</h3>
+        <div class="subt">Soporte de cables para el escritorio</div>
+        
+        <p class="desc">Tres galletas sostienen las puntas de los cables al borde de la mesa. Cuando sueltas el cargador, no se cae detras del escritorio.</p>
+        <div class="precio">$15.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Escritorio" data-id="soporte-portatil" data-buscar="ola soporte para el portatil  dos olas donde el portatil se queda de pie, de canto, y deja de comerse el escritorio. en los valles tambien caben la tablet, el celular o un cuaderno. escritorio jorm" tabindex="0">
+      <div class="foto">
+        <img src="fotos/soporte-portatil-2.png" alt="Ola" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Escritorio</div>
+        <h3>Ola</h3>
+        <div class="subt">Soporte para el portatil</div>
+        
+        <p class="desc">Dos olas donde el portatil se queda de pie, de canto, y deja de comerse el escritorio. En los valles tambien caben la tablet, el celular o un cuaderno.</p>
+        <div class="precio">$37.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/en/models/3057744-wave-parametric-device-stand-1-4-slots" target="_blank" rel="noopener">jorm</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Escritorio" data-id="organizador-libros" data-buscar="lomo sujetalibros ondulado  una onda que sujeta los libros por los dos lados. tres alturas: para libretas, para libros y para los grandes. escritorio merilno3d" tabindex="0">
+      <div class="foto">
+        <img src="fotos/organizador-libros.png" alt="Lomo" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Escritorio</div>
+        <h3>Lomo</h3>
+        <div class="subt">Sujetalibros ondulado</div>
+        
+        <p class="desc">Una onda que sujeta los libros por los dos lados. Tres alturas: para libretas, para libros y para los grandes.</p>
+        <div class="precio">$38.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de Merilno3D</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Escritorio" data-id="caja-organizadora" data-buscar="casillero organizador de escritorio  compartimentos de varios tamanos para marcadores, lapices y todo lo que no cabe en el portalapices. se apoyan unos con otros. escritorio windko 3d" tabindex="0">
+      <div class="foto">
+        <img src="fotos/caja-organizadora.png" alt="Casillero" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Escritorio</div>
+        <h3>Casillero</h3>
+        <div class="subt">Organizador de escritorio</div>
+        
+        <p class="desc">Compartimentos de varios tamaños para marcadores, lapices y todo lo que no cabe en el portalapices. Se apoyan unos con otros.</p>
+        <div class="precio">$42.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de windko 3D</div>
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Cables" data-abierto="no" data-total="4" id="cat-cables">
+      <div class="cat-cabeza">
+        <h2>Cables <span class="cuantos">4</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Cables">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Cables">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Cables" data-id="portector-cable-ondulado" data-buscar="rizo protector para el cable del celular  el cable del cargador se parte siempre por el mismo sitio: justo donde entra al conector. rizo lo abraza ahi y reparte el doblez, asi que deja de quebrarse. cables hhw" tabindex="0">
+      <div class="foto">
+        <img src="fotos/portector-cable-ondulado.png" alt="Rizo" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cables</div>
+        <h3>Rizo</h3>
+        <div class="subt">Protector para el cable del celular</div>
+        
+        <p class="desc">El cable del cargador se parte siempre por el mismo sitio: justo donde entra al conector. Rizo lo abraza ahi y reparte el doblez, asi que deja de quebrarse.</p>
+        <div class="precio">$3.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de HHW</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cables" data-id="protector-cable-estrella" data-buscar="estrella protector de cable con forma  lo mismo que rizo, pero con una estrella en la punta. sirve para cuidar el cable y, de paso, para saber cual de todos es el tuyo. cables marieta" tabindex="0">
+      <div class="foto">
+        <img src="fotos/protector-cable-estrella.png" alt="Estrella" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cables</div>
+        <h3>Estrella</h3>
+        <div class="subt">Protector de cable con forma</div>
+        
+        <p class="desc">Lo mismo que Rizo, pero con una estrella en la punta. Sirve para cuidar el cable y, de paso, para saber cual de todos es el tuyo.</p>
+        <div class="precio">$7.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de Marieta</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cables" data-id="protector-cable-nube" data-buscar="nube protector de cable con forma  protege la parte del cable que siempre se rompe y le pone cara. cada quien reconoce el suyo de lejos. cables marieta" tabindex="0">
+      <div class="foto">
+        <img src="fotos/protector-cable-nube.png" alt="Nube" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cables</div>
+        <h3>Nube</h3>
+        <div class="subt">Protector de cable con forma</div>
+        
+        <p class="desc">Protege la parte del cable que siempre se rompe y le pone cara. Cada quien reconoce el suyo de lejos.</p>
+        <div class="precio">$4.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de Marieta</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Cables" data-id="organizador-cable-usb" data-buscar="carrete organizador de cables  cada cable enrollado en su aro y la punta a la vista. se acabo sacar un nudo de tres cables para usar uno. cables fauframes" tabindex="0">
+      <div class="foto">
+        <img src="fotos/organizador-cable-usb.png" alt="Carrete" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cables</div>
+        <h3>Carrete</h3>
+        <div class="subt">Organizador de cables</div>
+        
+        <p class="desc">Cada cable enrollado en su aro y la punta a la vista. Se acabo sacar un nudo de tres cables para usar uno.</p>
+        <div class="precio">$9.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de FauFrames</div>
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Decoracion" data-abierto="no" data-total="4" id="cat-decoracion">
+      <div class="cat-cabeza">
+        <h2>Decoracion <span class="cuantos">4</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Decoracion">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Decoracion">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Decoracion" data-id="plato-burbujeante" data-buscar="burbujas bandejita para lo pequeno  para los aretes, los anillos y el reloj cuando te los quitas. borde de burbujas para que nada se ruede. decoracion lextzip" tabindex="0">
+      <div class="foto">
+        <img src="fotos/plato-burbujeante.png" alt="Burbujas" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Decoracion</div>
+        <h3>Burbujas</h3>
+        <div class="subt">Bandejita para lo pequeño</div>
+        
+        <p class="desc">Para los aretes, los anillos y el reloj cuando te los quitas. Borde de burbujas para que nada se ruede.</p>
+        <div class="precio">$9.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de LextZip</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Decoracion" data-id="bandeja-ovalada" data-buscar="ovalo bandeja acanalada  lo que llevas en los bolsillos acaba siempre regado por la casa. en una bandeja esta todo junto y se ve ordenado. decoracion the simple haus" tabindex="0">
+      <div class="foto">
+        <img src="fotos/bandeja-ovalada.png" alt="Ovalo" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Decoracion</div>
+        <h3>Ovalo</h3>
+        <div class="subt">Bandeja acanalada</div>
+        
+        <p class="desc">Lo que llevas en los bolsillos acaba siempre regado por la casa. En una bandeja esta todo junto y se ve ordenado.</p>
+        <div class="precio">$13.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de The Simple Haus</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Decoracion" data-id="reno-crochet" data-buscar="reno reno tejido, impreso  parece tejido a crochet, pero sale entero de la impresora. para la mesa de diciembre o para regalar. decoracion lethimprint" tabindex="0">
+      <div class="foto">
+        <img src="fotos/reno-crochet.png" alt="Reno" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Decoracion</div>
+        <h3>Reno</h3>
+        <div class="subt">Reno tejido, impreso</div>
+        
+        <p class="desc">Parece tejido a crochet, pero sale entero de la impresora. Para la mesa de diciembre o para regalar.</p>
+        <div class="precio">$21.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de LetHimPrint</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Decoracion" data-id="bandeja-japandi" data-buscar="calma bandeja de lineas finas  bandeja de estilo japandi: lineas rectas, nada de adornos. queda bien con llaves encima o con una vela sola. decoracion sabredesign" tabindex="0">
+      <div class="foto">
+        <img src="fotos/bandeja-japandi.png" alt="Calma" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Decoracion</div>
+        <h3>Calma</h3>
+        <div class="subt">Bandeja de lineas finas</div>
+        
+        <p class="desc">Bandeja de estilo japandi: lineas rectas, nada de adornos. Queda bien con llaves encima o con una vela sola.</p>
+        <div class="precio">$18.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de SabreDesign</div>
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Baño" data-abierto="no" data-total="3" id="cat-bano">
+      <div class="cat-cabeza">
+        <h2>Baño <span class="cuantos">3</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Baño">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Baño">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Baño" data-id="exprimidor-de-crema" data-buscar="rodillo exprimidor de tubos  enrolla el tubo de crema dental o de crema de manos y lo deja apretado. sale hasta lo ultimo, que es justo lo que siempre se bota. bano " tabindex="0">
+      <div class="foto">
+        <img src="fotos/exprimidor-de-crema.png" alt="Rodillo" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Baño</div>
+        <h3>Rodillo</h3>
+        <div class="subt">Exprimidor de tubos</div>
+        
+        <p class="desc">Enrolla el tubo de crema dental o de crema de manos y lo deja apretado. Sale hasta lo ultimo, que es justo lo que siempre se bota.</p>
+        <div class="precio">$5.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Baño" data-id="porta-esponja" data-buscar="escurre jabonera con desague  el jabon y la esponja escurren por las ranuras y el agua sale por un canal. nada de esa pasta blanda del fondo. bano kong 3d" tabindex="0">
+      <div class="foto">
+        <img src="fotos/porta-esponja.png" alt="Escurre" loading="lazy">
+        <div class="mas">2 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Baño</div>
+        <h3>Escurre</h3>
+        <div class="subt">Jabonera con desague</div>
+        
+        <p class="desc">El jabon y la esponja escurren por las ranuras y el agua sale por un canal. Nada de esa pasta blanda del fondo.</p>
+        <div class="precio">$14.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de Kong 3D</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Baño" data-id="dsipensador-toallas" data-buscar="dispensa dispensadores de pared  para las bolsas del mercado, los panuelos y los copitos. van pegados a la pared o dentro del mueble, y se saca de a uno. bano " tabindex="0">
+      <div class="foto">
+        <img src="fotos/dsipensador-toallas.png" alt="Dispensa" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Baño</div>
+        <h3>Dispensa</h3>
+        <div class="subt">Dispensadores de pared</div>
+        
+        <p class="desc">Para las bolsas del mercado, los pañuelos y los copitos. Van pegados a la pared o dentro del mueble, y se saca de a uno.</p>
+        <div class="precio">$62.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Orden en casa" data-abierto="no" data-total="3" id="cat-orden-en-casa">
+      <div class="cat-cabeza">
+        <h2>Orden en casa <span class="cuantos">3</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Orden en casa">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Orden en casa">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Orden en casa" data-id="carreta-cinta-metrica" data-buscar="vuelta cinta metrica de costura, enrollable  la cinta de medir que se enreda en el cajon, aqui entra sola a su carrete. hay de 150 y de 300 cm. orden en casa " tabindex="0">
+      <div class="foto">
+        <img src="fotos/carreta-cinta-metrica.png" alt="Vuelta" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Orden en casa</div>
+        <h3>Vuelta</h3>
+        <div class="subt">Cinta metrica de costura, enrollable</div>
+        
+        <p class="desc">La cinta de medir que se enreda en el cajon, aqui entra sola a su carrete. Hay de 150 y de 300 cm.</p>
+        <div class="precio">$6.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article>
+    <article class="pieza" data-cat="Orden en casa" data-id="trampa-moscas" data-buscar="trampa trampa para moscas y zancudos  se le pone fruta o vinagre dentro, entran y no encuentran la salida. tres tamanos segun el bicho. orden en casa kramplauzis" tabindex="0">
+      <div class="foto">
+        <img src="fotos/trampa-moscas.png" alt="Trampa" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Orden en casa</div>
+        <h3>Trampa</h3>
+        <div class="subt">Trampa para moscas y zancudos</div>
+        
+        <p class="desc">Se le pone fruta o vinagre dentro, entran y no encuentran la salida. Tres tamaños segun el bicho.</p>
+        <div class="precio">$19.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de KRAMPLAUZIS</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Orden en casa" data-id="caja-pilas-aa" data-buscar="reserva caja para pilas aa y aaa  las pilas sueltas en el cajon nunca se sabe si sirven. aqui van paradas, se ven todas y la caja cierra. orden en casa thecadking" tabindex="0">
+      <div class="foto">
+        <img src="fotos/caja-pilas-aa.png" alt="Reserva" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Orden en casa</div>
+        <h3>Reserva</h3>
+        <div class="subt">Caja para pilas AA y AAA</div>
+        
+        <p class="desc">Las pilas sueltas en el cajon nunca se sabe si sirven. Aqui van paradas, se ven todas y la caja cierra.</p>
+        <div class="precio">$22.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de TheCADKing</div>
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Plantas" data-abierto="no" data-total="2" id="cat-plantas">
+      <div class="cat-cabeza">
+        <h2>Plantas <span class="cuantos">2</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Plantas">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Plantas">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Plantas" data-id="florero-escandinavo" data-buscar="tallo florero acanalado  las lineas verticales lo hacen ver mas alto de lo que es. aguanta flores secas sin agua y flores frescas con un frasco dentro. plantas oskaremde" tabindex="0">
+      <div class="foto">
+        <img src="fotos/florero-escandinavo.png" alt="Tallo" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Plantas</div>
+        <h3>Tallo</h3>
+        <div class="subt">Florero acanalado</div>
+        
+        <p class="desc">Las lineas verticales lo hacen ver mas alto de lo que es. Aguanta flores secas sin agua y flores frescas con un frasco dentro.</p>
+        <div class="precio">$40.500</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de OskarEmde</div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Plantas" data-id="maceta-mini-8-6" data-buscar="brote macetas pequenas  del tamano justo para las suculentas y los esquejes que estan echando raiz. con plato para que no moje el mueble. plantas dekora.3d" tabindex="0">
+      <div class="foto">
+        <img src="fotos/maceta-mini-8-6.png" alt="Brote" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Plantas</div>
+        <h3>Brote</h3>
+        <div class="subt">Macetas pequeñas</div>
+        
+        <p class="desc">Del tamaño justo para las suculentas y los esquejes que estan echando raiz. Con plato para que no moje el mueble.</p>
+        <div class="precio">$41.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de Dekora.3D</div>
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Cuadros de pared" data-abierto="no" data-total="1" id="cat-cuadros-de-pared">
+      <div class="cat-cabeza">
+        <h2>Cuadros de pared <span class="cuantos">1</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Cuadros de pared">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Cuadros de pared">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Cuadros de pared" data-id="pieza-cuadros-flores-1-juego" data-buscar="cuadros flores · juego de 4 cuadros flores · diseno 1 cuadros flores · diseno 2 cuadros flores · diseno 3 cuadros flores · diseno 4 para colgar en la pared para colgar en la pared para colgar en la pared para colgar en la pared para colgar en la pared juego de 4 diseno 1 diseno 2 diseno 3 diseno 4 los 4 cuadros, uno de cada diseno. colgados en fila llenan una pared entera y se nota que son del mismo juego. un cuadro calado para colgar en la pared. son cuatro disenos distintos y cada uno se vende por separado: eliges el que te guste, o los cuatro juntos, que se ven muy bien en fila. un cuadro calado para colgar en la pared. son cuatro disenos distintos y cada uno se vende por separado: eliges el que te guste, o los cuatro juntos, que se ven muy bien en fila. un cuadro calado para colgar en la pared. son cuatro disenos distintos y cada uno se vende por separado: eliges el que te guste, o los cuatro juntos, que se ven muy bien en fila. un cuadro calado para colgar en la pared. son cuatro disenos distintos y cada uno se vende por separado: eliges el que te guste, o los cuatro juntos, que se ven muy bien en fila. cuadros de pared " tabindex="0">
+      <div class="foto">
+        <img src="fotos/pieza-cuadros-flores-1-juego.webp" alt="Cuadros Flores · juego de 4" loading="lazy">
+        
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Cuadros de pared</div>
+        <h3>Cuadros Flores · juego de 4</h3>
+        <div class="subt">Para colgar en la pared</div>
+        <div class="medidas">los 4 diseños</div>
+        <p class="desc">Los 4 cuadros, uno de cada diseño. Colgados en fila llenan una pared entera y se nota que son del mismo juego.</p>
+        <div class="precio">$35.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="pieza-cuadros-flores-1-juego" data-precio="$35.000">Juego de 4</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-1" data-precio="$11.000">Diseño 1</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-2" data-precio="$9.500">Diseño 2</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-3" data-precio="$12.000">Diseño 3</button><button type="button" class="ver" data-id="pieza-cuadros-flores-1-4" data-precio="$10.500">Diseño 4</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        
+      </div>
+    </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Organización" data-abierto="no" data-total="1" id="cat-organizacion">
+      <div class="cat-cabeza">
+        <h2>Organización <span class="cuantos">1</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Organización">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Organización">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Organización" data-id="estante-de-pared-y-llavero" data-buscar="estante de pared y llavero    organizacion " tabindex="0">
       <div class="foto">
         <img src="fotos/estante-de-pared-y-llavero.png" alt="Estante De Pared Y Llavero" loading="lazy">
         <div class="mas">3 fotos</div>
@@ -2884,6 +3043,38 @@
         
       </div>
     </article></div>
+    </section>
+    <section class="grupo-cat" data-cat="Otros" data-abierto="no" data-total="1" id="cat-otros">
+      <div class="cat-cabeza">
+        <h2>Otros <span class="cuantos">1</span></h2>
+        <div class="cat-botones">
+          <button type="button" class="flecha" data-ir="-1" aria-label="Ver los anteriores de Otros">&#8249;</button>
+          <button type="button" class="flecha" data-ir="1" aria-label="Ver los siguientes de Otros">&#8250;</button>
+          <button type="button" class="ver-todo" aria-pressed="false">Ver todo</button>
+        </div>
+      </div>
+      <div class="tira" data-modo="carrusel">
+    <article class="pieza" data-cat="Otros" data-id="decoracion-flores-1" data-buscar="decoracion flores 1    otros citycustoms3d" tabindex="0">
+      <div class="foto">
+        <img src="fotos/decoracion-flores-1.png" alt="DecoracióN Flores 1" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Otros</div>
+        <h3>DecoracióN Flores 1</h3>
+        
+        
+        
+        <div class="precio">$8.000</div>
+        
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de CityCustoms3D</div>
+      </div>
+    </article></div>
+    </section></div>
 </main>
 
 <!-- La ficha: galeria de fotos, eleccion de color y pedido. Se abre al tocar
@@ -3024,7 +3215,7 @@
   }
   function cerrar() { caja.hidden = true; actual = null; document.body.style.overflow = ''; }
 
-  document.getElementById('rejilla').addEventListener('click', (e) => {
+  document.getElementById('catalogo').addEventListener('click', (e) => {
     const b = e.target.closest('.ver');
     if (b) {
       const art = b.closest('.pieza');
@@ -3038,7 +3229,7 @@
   $('#f-versiones').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ver]'); if (b) abrir(b.dataset.ver);
   });
-  document.getElementById('rejilla').addEventListener('keydown', (e) => {
+  document.getElementById('catalogo').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const p = e.target.closest('.pieza'); if (p) { e.preventDefault(); abrir(p.dataset.id); }
   });
@@ -3066,12 +3257,105 @@
     const oscuro = getComputedStyle(r).getPropertyValue('--fondo').trim().startsWith('#14');
     r.dataset.tema = oscuro ? 'claro' : 'oscuro';
   };
-  document.getElementById('filtros').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    for (const o of document.querySelectorAll('#filtros button')) o.setAttribute('aria-pressed', String(o === b));
-    const f = b.dataset.f;
-    for (const p of document.querySelectorAll('.pieza'))
-      p.style.display = (f === '*' || p.dataset.cat === f) ? '' : 'none';
+  // --- DESLIZAR, VER TODO Y BUSCAR (2026-11-30) -----------------------------
+  // Lo pidio el usuario: 242 piezas en una sola rejilla era bajar sin parar.
+  // Cada categoria es una tira que se desliza; «Ver todo» la abre en rejilla; y
+  // el buscador filtra por palabra dentro de todas las categorias a la vez.
+  const catalogo = document.getElementById("catalogo");
+  const secciones = Array.from(catalogo.querySelectorAll(".grupo-cat"));
+  const avisoNada = document.getElementById("nada");
+  const cajaQ = document.getElementById("q");
+  const borrarQ = document.getElementById("q-borrar");
+
+  // Sin tildes y en minusculas, igual que el texto guardado en data-buscar, para
+  // que «arana» encuentre «araña». El rango se arma con codigos y no escrito a
+  // mano: las tildes sueltas se rompen al pasar este archivo por una consola.
+  const ACENTOS = new RegExp("[" + String.fromCharCode(768) + "-" + String.fromCharCode(879) + "]", "g");
+  const sinTildes = (s) => s.toLowerCase().normalize("NFD").replace(ACENTOS, "");
+
+  const buscando = () => cajaQ.value.trim().length > 0;
+  const modoDe = (sec) => (buscando() || sec.dataset.abierto === "si") ? "rejilla" : "carrusel";
+
+  // Las flechas se apagan en los extremos y desaparecen si no hay nada que
+  // deslizar: una categoria de 3 piezas no necesita flechas.
+  function flechas(sec) {
+    const tira = sec.querySelector(".tira");
+    const esCarrusel = tira.dataset.modo === "carrusel";
+    const sobra = tira.scrollWidth - tira.clientWidth;
+    for (const f of sec.querySelectorAll(".flecha")) {
+      f.hidden = !esCarrusel || sobra < 12;
+      if (f.hidden) continue;
+      f.disabled = f.dataset.ir === "-1" ? tira.scrollLeft < 12 : tira.scrollLeft > sobra - 12;
+    }
+    // «Ver todo» solo tiene sentido si hay algo escondido: en Cables o Baño, que
+    // caben enteras en la fila, el boton no hacia nada. Se esconde SOLO si la
+    // tira esta en modo carrusel; si ya esta abierta hay que poder cerrarla.
+    const vt = sec.querySelector(".ver-todo");
+    if (vt && !buscando()) vt.hidden = esCarrusel && sobra < 12;
+  }
+
+  function buscar() {
+    const q = sinTildes(cajaQ.value.trim());
+    borrarQ.hidden = !q;
+    let hay = 0;
+    for (const sec of secciones) {
+      let cuantas = 0;
+      for (const art of sec.querySelectorAll(".pieza")) {
+        const cabe = !q || art.dataset.buscar.indexOf(q) >= 0;
+        art.style.display = cabe ? "" : "none";
+        if (cabe) cuantas++;
+      }
+      hay += cuantas;
+      sec.hidden = !!q && cuantas === 0;
+      sec.querySelector(".tira").dataset.modo = modoDe(sec);
+      sec.querySelector(".ver-todo").hidden = !!q;
+      sec.querySelector(".cat-cabeza .cuantos").textContent = q ? cuantas : sec.dataset.total;
+      flechas(sec);
+    }
+    if (q && !hay) {
+      avisoNada.textContent = "No encontre nada con «" + cajaQ.value.trim() + "». Prueba con otra palabra.";
+      avisoNada.hidden = false;
+    } else { avisoNada.hidden = true; }
+  }
+
+  catalogo.addEventListener("click", (e) => {
+    const vt = e.target.closest(".ver-todo");
+    if (vt) {
+      const sec = vt.closest(".grupo-cat");
+      const abierto = sec.dataset.abierto === "si";
+      sec.dataset.abierto = abierto ? "no" : "si";
+      vt.setAttribute("aria-pressed", String(!abierto));
+      vt.textContent = abierto ? "Ver todo" : "Ver menos";
+      sec.querySelector(".tira").dataset.modo = modoDe(sec);
+      flechas(sec);
+      return;
+    }
+    const fl = e.target.closest(".flecha");
+    if (fl) {
+      const tira = fl.closest(".grupo-cat").querySelector(".tira");
+      const paso = Math.max(240, Math.round(tira.clientWidth * 0.8));
+      tira.scrollBy({ left: Number(fl.dataset.ir) * paso, behavior: "smooth" });
+    }
   });
+
+  for (const sec of secciones) {
+    const tira = sec.querySelector(".tira");
+    tira.addEventListener("scroll", () => flechas(sec), { passive: true });
+  }
+  addEventListener("resize", () => { for (const sec of secciones) flechas(sec); });
+
+  // Los chips LLEVAN a su categoria en vez de esconder las demas: con una fila
+  // por categoria, esconderlas era dar dos veces el mismo servicio.
+  document.getElementById("filtros").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const o of document.querySelectorAll("#filtros button")) o.setAttribute("aria-pressed", String(o === b));
+    if (b.dataset.f === "*") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const sec = secciones.find(s => s.dataset.cat === b.dataset.f);
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  cajaQ.addEventListener("input", buscar);
+  borrarQ.addEventListener("click", () => { cajaQ.value = ""; buscar(); cajaQ.focus(); });
+  buscar();
 </script>
 </body></html>
