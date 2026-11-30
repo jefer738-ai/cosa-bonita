@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T05:39:28.798Z",
+  "generado": "2026-11-30T11:33:48.170Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -215,7 +215,7 @@
     {
       "id": "animalito-ardilla-tejido-llavero",
       "nombre": "Ardilla tejido · llavero",
-      "precio": 12000,
+      "precio": 8000,
       "licencia": "por-confirmar"
     },
     {
@@ -366,6 +366,12 @@
       "id": "animalito-caracol-de-san-valentin-tejido-a-ganchillo",
       "nombre": "Caracol de San Valentín tejido a ganchillo",
       "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cerdo-tejido-llavero",
+      "nombre": "Cerdo tejido · llavero",
+      "precio": 8000,
       "licencia": "por-confirmar"
     },
     {
@@ -533,13 +539,19 @@
     {
       "id": "animalito-delfin-tejido-llavero",
       "nombre": "Delfín tejido · llavero",
-      "precio": 9000,
+      "precio": 5000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-conejo-tejido-pascua",
+      "nombre": "Conejo tejido - Pascua",
+      "precio": 12000,
       "licencia": "por-confirmar"
     },
     {
       "id": "animalito-delfin-tejido",
       "nombre": "Delfín tejido",
-      "precio": 9000,
+      "precio": 10500,
       "licencia": "por-confirmar"
     },
     {
@@ -705,12 +717,6 @@
       "licencia": "por-confirmar"
     },
     {
-      "id": "animalito-gato-tejido-con-corazon-dia-de-san-valentin",
-      "nombre": "Gato tejido con Corazón - Día de San Valentín",
-      "precio": 11000,
-      "licencia": "por-confirmar"
-    },
-    {
       "id": "animalito-gato-tejido-con-gorro-de-papa-noel-navidad-llavero",
       "nombre": "Gato tejido con Gorro de Papá Noel - Navidad · llavero",
       "precio": 12500,
@@ -849,18 +855,6 @@
       "licencia": "por-confirmar"
     },
     {
-      "id": "animalito-loro-tejido-llavero",
-      "nombre": "Loro tejido · llavero",
-      "precio": 11500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-loro-tejido",
-      "nombre": "Loro tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
-    },
-    {
       "id": "animalito-mapache-tejido",
       "nombre": "Mapache tejido",
       "precio": 17500,
@@ -903,21 +897,465 @@
       "licencia": "por-confirmar"
     },
     {
-      "id": "animalito-narval-tejido-llavero",
-      "nombre": "Narval tejido · llavero",
-      "precio": 9500,
+      "id": "animalito-nutria-articulada-tejida-con-corazon-llavero",
+      "nombre": "Nutria articulada tejida con corazón · llavero",
+      "precio": 7500,
       "licencia": "por-confirmar"
     },
     {
-      "id": "animalito-narval-tejido",
-      "nombre": "Narval tejido",
-      "precio": 9500,
+      "id": "animalito-nutria-tejido-llavero",
+      "nombre": "Nutria tejido · llavero",
+      "precio": 10500,
       "licencia": "por-confirmar"
     },
     {
       "id": "animalito-nutria-articulada-tejida-con-corazon",
       "nombre": "Nutria articulada tejida con corazón",
       "precio": 7500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-nutria-tejido",
+      "nombre": "Nutria tejido",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-ornitorrinco-tejido-llavero",
+      "nombre": "Ornitorrinco tejido · llavero",
+      "precio": 12000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-ornitorrinco-tejido",
+      "nombre": "Ornitorrinco tejido",
+      "precio": 12000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-osito-tejido-para-el-dia-de-san-valentin-llavero",
+      "nombre": "Osito tejido para el día de San Valentín · llavero",
+      "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-osito-tejido-para-el-dia-de-san-valentin",
+      "nombre": "Osito tejido para el día de San Valentín",
+      "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oso-polar-bebe-tejido-llavero",
+      "nombre": "Oso Polar Bebé tejido · llavero",
+      "precio": 9500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oso-polar-bebe-tejido",
+      "nombre": "Oso Polar Bebé tejido",
+      "precio": 9500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oso-polar-tejido-llavero",
+      "nombre": "Oso polar tejido · llavero",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oso-polar-tejido",
+      "nombre": "Oso polar tejido",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad-llavero",
+      "nombre": "Oso polar tejido con gorro de Papá Noel - Navidad · llavero",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad",
+      "nombre": "Oso polar tejido con gorro de Papá Noel - Navidad",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oveja-tejida-llavero",
+      "nombre": "Oveja Tejida · llavero",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-oveja-tejida",
+      "nombre": "Oveja Tejida",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pajaro-cardenal-tejido-llavero",
+      "nombre": "Pájaro Cardenal Tejido · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pajaro-cardenal-tejido",
+      "nombre": "Pájaro Cardenal Tejido",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-panda-tejido-llavero",
+      "nombre": "Panda tejido · llavero",
+      "precio": 16000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pato-tejido-llavero",
+      "nombre": "Pato tejido · llavero",
+      "precio": 14500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pato-tejido",
+      "nombre": "Pato tejido",
+      "precio": 14500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pavo-de-ganchillo-tejido-llavero",
+      "nombre": "Pavo de Ganchillo · llavero",
+      "precio": 17000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pavo-de-ganchillo-tejido",
+      "nombre": "Pavo de Ganchillo",
+      "precio": 17000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-articulado-de-tejido-llavero",
+      "nombre": "Perro Articulado de Tejido · llavero",
+      "precio": 8500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-articulado-de-tejido",
+      "nombre": "Perro Articulado de Tejido",
+      "precio": 8500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-bichon-frise-tejido-llavero",
+      "nombre": "Perro Bichón Frisé Tejido · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-bichon-frise-tejido",
+      "nombre": "Perro Bichón Frisé Tejido",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-bulldog-frances-tejido-llavero",
+      "nombre": "Perro Bulldog Francés Tejido · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-bulldog-frances-tejido",
+      "nombre": "Perro Bulldog Francés Tejido",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-corgi-tejido-llavero",
+      "nombre": "Perro Corgi Tejido · llavero",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-corgi-tejido",
+      "nombre": "Perro Corgi Tejido",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-fantasma-de-halloween-tejido-llavero",
+      "nombre": "Perro Fantasma de Halloween Tejido · llavero",
+      "precio": 12500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-fantasma-de-halloween-tejido",
+      "nombre": "Perro Fantasma de Halloween Tejido",
+      "precio": 12500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-tejido-llavero",
+      "nombre": "Perro tejido · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-tejido",
+      "nombre": "Perro tejido",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-tejido-con-corazon-dia-de-san-valentin-llavero",
+      "nombre": "Perro tejido con Corazón - Día de San Valentín · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-tejido-con-corazon-dia-de-san-valentin",
+      "nombre": "Perro tejido con Corazón - Día de San Valentín",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-tejido-con-gorro-de-papa-noel-navidad-llavero",
+      "nombre": "Perro tejido con Gorro de Papá Noel - Navidad · llavero",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-perro-tejido-con-gorro-de-papa-noel-navidad",
+      "nombre": "Perro tejido con Gorro de Papá Noel - Navidad",
+      "precio": 12500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pez-tejido-llavero",
+      "nombre": "Pez tejido · llavero",
+      "precio": 8500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pez-tejido",
+      "nombre": "Pez tejido",
+      "precio": 8000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pinguino-tejido-llavero",
+      "nombre": "Pingüino tejido · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pinguino-tejido",
+      "nombre": "Pingüino tejido",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad-llavero",
+      "nombre": "Pingüino tejido con gorro de Papá Noel - Navidad · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad",
+      "nombre": "Pingüino tejido con gorro de Papá Noel - Navidad",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pinguino-tejido-para-el-dia-de-san-valentin-llavero",
+      "nombre": "Pingüino tejido para el día de San Valentín · llavero",
+      "precio": 17500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pinguino-tejido-para-el-dia-de-san-valentin",
+      "nombre": "Pingüino tejido para el día de San Valentín",
+      "precio": 17500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pollito-de-pascua-tejido-pascua-llavero",
+      "nombre": "Pollito de Pascua Tejido - Pascua · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pollito-de-pascua-tejido-pascua",
+      "nombre": "Pollito de Pascua Tejido - Pascua",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pollito-tejido-llavero",
+      "nombre": "Pollito tejido · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pollito-tejido",
+      "nombre": "Pollito tejido",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pulpo-tejido-llavero",
+      "nombre": "Pulpo tejido · llavero",
+      "precio": 15000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-pulpo-tejido",
+      "nombre": "Pulpo tejido",
+      "precio": 14500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-rana-tejida",
+      "nombre": "Rana tejida",
+      "precio": 8500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-rana-tejida-2-llavero",
+      "nombre": "Rana tejida · llavero",
+      "precio": 8500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-rana-tejida-2",
+      "nombre": "Rana tejida",
+      "precio": 8500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-raton-tejido-llavero",
+      "nombre": "Ratón tejido · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-raton-tejido",
+      "nombre": "Ratón tejido",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-reno-tejido-navidad-llavero",
+      "nombre": "Reno tejido - Navidad · llavero",
+      "precio": 12500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-reno-tejido-navidad",
+      "nombre": "Reno tejido - Navidad",
+      "precio": 12000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-rinoceronte-tejido-llavero",
+      "nombre": "Rinoceronte tejido · llavero",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-rinoceronte-tejido",
+      "nombre": "Rinoceronte tejido",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tejido-de-buho-llavero",
+      "nombre": "Tejido de búho · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tejido-de-buho",
+      "nombre": "Tejido de búho",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tiburon-articulado-tejido-llavero",
+      "nombre": "Tiburón articulado tejido · llavero",
+      "precio": 6500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tigre-tejido-llavero",
+      "nombre": "Tigre Tejido · llavero",
+      "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tigre-tejido",
+      "nombre": "Tigre Tejido",
+      "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tortuga-tejida-llavero",
+      "nombre": "Tortuga tejida · llavero",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tortuga-tejida",
+      "nombre": "Tortuga tejida",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-unicornio-tejido-llavero",
+      "nombre": "Unicornio tejido · llavero",
+      "precio": 38500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-unicornio-tejido",
+      "nombre": "Unicornio tejido",
+      "precio": 38500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-vaca-de-las-tierras-altas-tejida-llavero",
+      "nombre": "Vaca de las Tierras Altas Tejida · llavero",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-vaca-de-las-tierras-altas-tejida",
+      "nombre": "Vaca de las Tierras Altas Tejida",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-vaca-tejido-llavero",
+      "nombre": "Vaca tejido · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-vaca-tejido",
+      "nombre": "Vaca tejido",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-zorro-articulado-tejido-llavero",
+      "nombre": "Zorro articulado tejido · llavero",
+      "precio": 7000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-zorro-articulado-tejido",
+      "nombre": "Zorro articulado tejido",
+      "precio": 7000,
       "licencia": "por-confirmar"
     },
     {
