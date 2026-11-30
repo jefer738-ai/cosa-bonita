@@ -140,6 +140,19 @@
             border:0;border-radius:50%;background:var(--borde);color:var(--texto);font-size:19px;
             line-height:1;cursor:pointer}
 
+  /* El boton que guarda las categorias. Con 12 chips a la vista, la primera
+     foto quedaba empujada media pantalla hacia abajo. */
+  .barra-filtro{margin:0 0 14px}
+  #abrir-filtro{display:inline-flex;align-items:center;gap:9px;background:var(--sup);
+                border:1.5px solid var(--borde);color:var(--texto);border-radius:30px;
+                padding:9px 16px;font:inherit;font-size:14.5px;cursor:pointer}
+  #abrir-filtro[aria-expanded="true"]{border-color:var(--terracota)}
+  /* Tres rayas dibujadas con bordes: ni imagen que cargar ni icono que mantener. */
+  .rayas{width:15px;height:11px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;
+         position:relative;display:inline-block}
+  .rayas::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid currentColor}
+  .filtros[hidden]{display:none}
+
   .cuantos{font-family:Inter;font-size:11.5px;font-weight:500;color:var(--suave);
            border:1px solid var(--borde);border-radius:20px;padding:1px 7px}
   .filtros button[aria-pressed="true"] .cuantos{border-color:#ffffff55;color:inherit;opacity:.8}
@@ -193,9 +206,18 @@
     <button type="button" id="q-borrar" aria-label="Borrar la búsqueda" hidden>&times;</button>
   </div>
 
-  <!-- Los chips ya no esconden nada: LLEVAN a su categoria. Con una fila por
-       categoria, esconder las demas era dar dos veces el mismo servicio. -->
-  <nav class="filtros" id="filtros">
+  <!-- LAS CATEGORIAS, GUARDADAS DETRAS DE UN BOTON (2026-11-30, lo pidio el
+       usuario: «ocupan demasiado espacio... que no estorbe»). Eran dos filas de
+       chips antes de ver la primera foto. Ahora solo se ve «Filtro» y los chips
+       salen al tocarlo. No esconden nada: LLEVAN a su categoria. -->
+  <div class="barra-filtro">
+    <button type="button" id="abrir-filtro" aria-expanded="false" aria-controls="filtros">
+      <span class="rayas" aria-hidden="true"></span>Filtro
+      <span class="cuantos">12</span>
+    </button>
+  </div>
+
+  <nav class="filtros" id="filtros" hidden>
     <button data-f="*" aria-pressed="true">Todo <span class="cuantos">243</span></button>
     <button data-f="Animalitos tejidos" aria-pressed="false">Animalitos tejidos <span class="cuantos">102</span></button><button data-f="Entrada" aria-pressed="false">Entrada <span class="cuantos">6</span></button><button data-f="Cocina" aria-pressed="false">Cocina <span class="cuantos">5</span></button><button data-f="Escritorio" aria-pressed="false">Escritorio <span class="cuantos">5</span></button><button data-f="Cables" aria-pressed="false">Cables <span class="cuantos">4</span></button><button data-f="Decoracion" aria-pressed="false">Decoracion <span class="cuantos">4</span></button><button data-f="Baño" aria-pressed="false">Baño <span class="cuantos">3</span></button><button data-f="Orden en casa" aria-pressed="false">Orden en casa <span class="cuantos">3</span></button><button data-f="Plantas" aria-pressed="false">Plantas <span class="cuantos">2</span></button><button data-f="Cuadros de pared" aria-pressed="false">Cuadros de pared <span class="cuantos">1</span></button><button data-f="Organización" aria-pressed="false">Organización <span class="cuantos">1</span></button><button data-f="Otros" aria-pressed="false">Otros <span class="cuantos">1</span></button>
   </nav>
@@ -3351,8 +3373,45 @@
     for (const o of document.querySelectorAll("#filtros button")) o.setAttribute("aria-pressed", String(o === b));
     if (b.dataset.f === "*") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const sec = secciones.find(s => s.dataset.cat === b.dataset.f);
-    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Se espera un fotograma a proposito: al elegir categoria el panel de filtros
+    // se cierra, y eso ACORTA la pagina justo encima del destino. Midiendo antes,
+    // el salto se pasaba de largo y el titulo de la categoria quedaba escondido
+    // debajo de la barra de arriba. Con el fotograma, se mide ya cerrado.
+    if (sec) requestAnimationFrame(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }));
   });
+
+  // El boton «Filtro» abre y cierra la fila de categorias. Al elegir una, se
+  // cierra sola: ya cumplio su trabajo y vuelve a dejar sitio para las fotos.
+  const btnFiltro = document.getElementById("abrir-filtro");
+  const navFiltros = document.getElementById("filtros");
+  const verFiltro = (abrir) => {
+    navFiltros.hidden = !abrir;
+    btnFiltro.setAttribute("aria-expanded", String(!!abrir));
+  };
+  btnFiltro.addEventListener("click", () => verFiltro(navFiltros.hidden));
+  navFiltros.addEventListener("click", (e) => { if (e.target.closest("button")) verFiltro(false); });
+
+  // ORDEN DISTINTO EN CADA CARGA (2026-11-30, lo pidio el usuario: «que la gente
+  // cada vez que cargue vea cosas diferentes»). Se baraja en el navegador y no
+  // al generar la pagina: si se hiciera al generar, el orden solo cambiaria
+  // cuando yo publicara, y el visitante veria siempre lo mismo. Los chips se
+  // reordenan igual para que la lista y el catalogo cuenten lo mismo.
+  const alAzar = (xs) => {
+    const a = xs.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const guarda = a[i]; a[i] = a[j]; a[j] = guarda;
+    }
+    return a;
+  };
+  const barajadas = alAzar(secciones);
+  for (const sec of barajadas) catalogo.appendChild(sec);
+  const chips = new Map(Array.from(navFiltros.querySelectorAll("button[data-f]"))
+    .map(b => [b.dataset.f, b]));
+  for (const sec of barajadas) {
+    const chip = chips.get(sec.dataset.cat);
+    if (chip) navFiltros.appendChild(chip);
+  }
 
   cajaQ.addEventListener("input", buscar);
   borrarQ.addEventListener("click", () => { cajaQ.value = ""; buscar(); cajaQ.focus(); });
