@@ -3412,6 +3412,16 @@
     const chip = chips.get(sec.dataset.cat);
     if (chip) navFiltros.appendChild(chip);
   }
+  // Y LAS PIEZAS DENTRO DE CADA FILA, TAMBIEN AL AZAR (2026-11-30, lo pidio el
+  // usuario despues de ver las categorias barajadas). Importa sobre todo en
+  // Animalitos: son 102 y en la fila solo se ven cuatro, asi que sin barajar
+  // las mismas cuatro salian siempre y las otras 98 no las veia nadie que no
+  // deslizara. Se baraja el grupo entero, no la ficha: las dos versiones de un
+  // animal (normal y llavero) viven en la MISMA tarjeta y no se separan.
+  for (const sec of secciones) {
+    const tira = sec.querySelector(".tira");
+    for (const pieza of alAzar(Array.from(tira.children))) tira.appendChild(pieza);
+  }
 
   cajaQ.addEventListener("input", buscar);
   borrarQ.addEventListener("click", () => { cajaQ.value = ""; buscar(); cajaQ.focus(); });
