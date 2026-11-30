@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T16:58:57.411Z",
+  "generado": "2026-11-30T17:01:32.009Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -221,7 +221,7 @@
     {
       "id": "animalito-ardilla-tejido",
       "nombre": "Ardilla tejido",
-      "precio": 12500,
+      "precio": 15000,
       "licencia": "por-confirmar"
     },
     {
@@ -1433,7 +1433,7 @@
     {
       "id": "animalito-zorro-tejido-llavero",
       "nombre": "Zorro tejido · llavero",
-      "precio": 6500,
+      "precio": 7500,
       "licencia": "por-confirmar"
     },
     {
