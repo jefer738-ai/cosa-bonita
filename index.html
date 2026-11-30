@@ -85,6 +85,10 @@
   /* --- la ficha de la pieza --- */
   .pieza{cursor:pointer}
   .pieza:focus-visible{outline:2px solid var(--terracota);outline-offset:2px}
+  .versiones{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
+  .versiones .ver{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--texto);border:1.5px solid var(--borde)}
+  .versiones .ver.on{border-color:var(--terracota);background:color-mix(in srgb,var(--terracota) 14%,transparent)}
   .ficha-fondo{position:fixed;inset:0;background:#000b;backdrop-filter:blur(3px);
                display:grid;place-items:center;padding:16px;z-index:40;overflow-y:auto}
   .ficha-fondo[hidden]{display:none}
@@ -133,7 +137,7 @@
   </section>
 
   <nav class="filtros" id="filtros">
-    <button data-f="*" aria-pressed="true">Todo (41)</button>
+    <button data-f="*" aria-pressed="true">Todo (64)</button>
     <button data-f="Animalitos tejidos" aria-pressed="false">Animalitos tejidos</button><button data-f="Baño" aria-pressed="false">Baño</button><button data-f="Cables" aria-pressed="false">Cables</button><button data-f="Cocina" aria-pressed="false">Cocina</button><button data-f="Decoracion" aria-pressed="false">Decoracion</button><button data-f="Entrada" aria-pressed="false">Entrada</button><button data-f="Escritorio" aria-pressed="false">Escritorio</button><button data-f="Orden en casa" aria-pressed="false">Orden en casa</button><button data-f="Organización" aria-pressed="false">Organización</button><button data-f="Otros" aria-pressed="false">Otros</button><button data-f="Plantas" aria-pressed="false">Plantas</button>
   </nav>
 
@@ -149,6 +153,7 @@
         <div class="subt">Protector para el cable del celular</div>
         <p class="desc">El cable del cargador se parte siempre por el mismo sitio: justo donde entra al conector. Rizo lo abraza ahi y reparte el doblez, asi que deja de quebrarse.</p>
         <div class="precio">$3.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -167,6 +172,7 @@
         <div class="subt">Cadena para las llaves</div>
         <p class="desc">Una cadena impresa de una sola pieza, sin uniones ni soldadura. Sale de la maquina ya armada y moviendose.</p>
         <div class="precio">$3.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -185,6 +191,7 @@
         <div class="subt">Protector de cable con forma</div>
         <p class="desc">Lo mismo que Rizo, pero con una estrella en la punta. Sirve para cuidar el cable y, de paso, para saber cual de todos es el tuyo.</p>
         <div class="precio">$7.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -203,6 +210,7 @@
         <div class="subt">Colgador que se traba solo</div>
         <p class="desc">Se cuelga la bufanda o el bolso y el gancho se cierra con el peso. Entre mas cargado, mas firme queda.</p>
         <div class="precio">$7.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -221,6 +229,7 @@
         <div class="subt">Colgador de pared atornillado</div>
         <p class="desc">El mismo colgador, pero sujeto con tornillo para lo que pesa de verdad: abrigos, toallas, el morral lleno.</p>
         <div class="precio">$7.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -239,6 +248,7 @@
         <div class="subt">Protector de cable con forma</div>
         <p class="desc">Protege la parte del cable que siempre se rompe y le pone cara. Cada quien reconoce el suyo de lejos.</p>
         <div class="precio">$4.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -257,6 +267,7 @@
         <div class="subt">Exprimidor de tubos</div>
         <p class="desc">Enrolla el tubo de crema dental o de crema de manos y lo deja apretado. Sale hasta lo ultimo, que es justo lo que siempre se bota.</p>
         <div class="precio">$5.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -275,6 +286,7 @@
         <div class="subt">Soporte para el celular</div>
         <p class="desc">Deja el celular de pie y a la altura de los ojos. Sirve de lado para ver video y de frente para las videollamadas.</p>
         <div class="precio">$6.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -293,6 +305,7 @@
         <div class="subt">Cinta metrica de costura, enrollable</div>
         <p class="desc">La cinta de medir que se enreda en el cajon, aqui entra sola a su carrete. Hay de 150 y de 300 cm.</p>
         <div class="precio">$6.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -311,6 +324,7 @@
         <div class="subt">Llavero que ademas sostiene y abre</div>
         <p class="desc">Va en las llaves, se abre y sostiene el celular, y de paso destapa latas. Tres cosas en algo del tamaño de una llave.</p>
         <div class="precio">$6.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -329,6 +343,7 @@
         <div class="subt">Tarjetero de bolsillo</div>
         <p class="desc">Las tarjetas salen en abanico con el pulgar, una a una. Ocupa menos que una billetera y no se desarma en el bolsillo.</p>
         <div class="precio">$8.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -347,6 +362,7 @@
         <div class="subt">Organizador de cables</div>
         <p class="desc">Cada cable enrollado en su aro y la punta a la vista. Se acabo sacar un nudo de tres cables para usar uno.</p>
         <div class="precio">$9.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -365,6 +381,7 @@
         <div class="subt">Bandejita para lo pequeño</div>
         <p class="desc">Para los aretes, los anillos y el reloj cuando te los quitas. Borde de burbujas para que nada se ruede.</p>
         <div class="precio">$9.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -383,6 +400,7 @@
         <div class="subt">Bandeja acanalada</div>
         <p class="desc">Lo que llevas en los bolsillos acaba siempre regado por la casa. En una bandeja esta todo junto y se ve ordenado.</p>
         <div class="precio">$13.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -401,6 +419,7 @@
         <div class="subt">Jabonera con desague</div>
         <p class="desc">El jabon y la esponja escurren por las ranuras y el agua sale por un canal. Nada de esa pasta blanda del fondo.</p>
         <div class="precio">$14.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -419,6 +438,7 @@
         <div class="subt">Reno tejido, impreso</div>
         <p class="desc">Parece tejido a crochet, pero sale entero de la impresora. Para la mesa de diciembre o para regalar.</p>
         <div class="precio">$21.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -437,6 +457,7 @@
         <div class="subt">Soporte de cables para el escritorio</div>
         <p class="desc">Tres galletas sostienen las puntas de los cables al borde de la mesa. Cuando sueltas el cargador, no se cae detras del escritorio.</p>
         <div class="precio">$15.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -455,6 +476,7 @@
         <div class="subt">Bandeja de lineas finas</div>
         <p class="desc">Bandeja de estilo japandi: lineas rectas, nada de adornos. Queda bien con llaves encima o con una vela sola.</p>
         <div class="precio">$18.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -473,6 +495,7 @@
         <div class="subt">Trampa para moscas y zancudos</div>
         <p class="desc">Se le pone fruta o vinagre dentro, entran y no encuentran la salida. Tres tamaños segun el bicho.</p>
         <div class="precio">$19.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -491,6 +514,7 @@
         <div class="subt">Caja para pilas AA y AAA</div>
         <p class="desc">Las pilas sueltas en el cajon nunca se sabe si sirven. Aqui van paradas, se ven todas y la caja cierra.</p>
         <div class="precio">$22.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -500,8 +524,8 @@
     </article>
     <article class="pieza" data-cat="Entrada" data-id="llavero-soporte" tabindex="0">
       <div class="foto">
-        <img src="fotos/llavero-soporte-2.webp" alt="Bolsillo" loading="lazy">
-        <div class="mas">2 fotos</div>
+        <img src="fotos/bandeja-japandi-2.webp" alt="Bolsillo" loading="lazy">
+        <div class="mas">12 fotos</div>
       </div>
       <div class="cuerpo">
         <div class="cat">Entrada</div>
@@ -509,6 +533,7 @@
         <div class="subt">Llavero que es atril</div>
         <p class="desc">Va en las llaves y, cuando hace falta, se abre y sostiene el celular. Sale de la maquina ya armado, y de paso abre latas.</p>
         <div class="precio">$24.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -527,6 +552,7 @@
         <div class="subt">Organizador de tapas de olla</div>
         <p class="desc">Las tapas paradas en fila dentro del gabinete. Se ve cual es cual y no hay que sacar tres para llegar a la de abajo.</p>
         <div class="precio">$27.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -545,6 +571,7 @@
         <div class="subt">Lavador de frutas y verduras</div>
         <p class="desc">El chorro del grifo lo hace girar y la fruta se lava dando vueltas sola. Despues escurre en el mismo recipiente.</p>
         <div class="precio">$28.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -554,8 +581,8 @@
     </article>
     <article class="pieza" data-cat="Escritorio" data-id="soporte-portatil" tabindex="0">
       <div class="foto">
-        <img src="fotos/soporte-portatil-2.png" alt="Ola" loading="lazy">
-        <div class="mas">3 fotos</div>
+        <img src="fotos/holder-tarjetero-2.webp" alt="Ola" loading="lazy">
+        <div class="mas">6 fotos</div>
       </div>
       <div class="cuerpo">
         <div class="cat">Escritorio</div>
@@ -563,6 +590,7 @@
         <div class="subt">Soporte para el portatil</div>
         <p class="desc">Dos olas donde el portatil se queda de pie, de canto, y deja de comerse el escritorio. En los valles tambien caben la tablet, el celular o un cuaderno.</p>
         <div class="precio">$37.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -581,6 +609,7 @@
         <div class="subt">Sujetalibros ondulado</div>
         <p class="desc">Una onda que sujeta los libros por los dos lados. Tres alturas: para libretas, para libros y para los grandes.</p>
         <div class="precio">$38.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -599,6 +628,7 @@
         <div class="subt">Florero acanalado</div>
         <p class="desc">Las lineas verticales lo hacen ver mas alto de lo que es. Aguanta flores secas sin agua y flores frescas con un frasco dentro.</p>
         <div class="precio">$40.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -617,6 +647,7 @@
         <div class="subt">Macetas pequeñas</div>
         <p class="desc">Del tamaño justo para las suculentas y los esquejes que estan echando raiz. Con plato para que no moje el mueble.</p>
         <div class="precio">$41.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -635,6 +666,7 @@
         <div class="subt">Organizador de escritorio</div>
         <p class="desc">Compartimentos de varios tamaños para marcadores, lapices y todo lo que no cabe en el portalapices. Se apoyan unos con otros.</p>
         <div class="precio">$42.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -645,7 +677,7 @@
     <article class="pieza" data-cat="Cocina" data-id="dispensador-huevos" tabindex="0">
       <div class="foto">
         <img src="fotos/dispensador-huevos-2.webp" alt="Rodadero" loading="lazy">
-        <div class="mas">2 fotos</div>
+        <div class="mas">4 fotos</div>
       </div>
       <div class="cuerpo">
         <div class="cat">Cocina</div>
@@ -653,6 +685,7 @@
         <div class="subt">Dispensador de huevos</div>
         <p class="desc">Trece huevos en la encimera, siempre a la mano. Se cargan por arriba y bajan rodando solos, asi siempre sale primero el mas viejo.</p>
         <div class="precio">$53.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -671,6 +704,7 @@
         <div class="subt">Dispensadores de pared</div>
         <p class="desc">Para las bolsas del mercado, los pañuelos y los copitos. Van pegados a la pared o dentro del mueble, y se saca de a uno.</p>
         <div class="precio">$62.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -689,6 +723,7 @@
         <div class="subt">Portarrollos de cocina</div>
         <p class="desc">El rollo de toallas queda de pie y se corta con una mano: la base pesa lo suficiente para no irse detras del papel.</p>
         <div class="precio">$80.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -699,7 +734,7 @@
     <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-abeja-tejida" tabindex="0">
       <div class="foto">
         <img src="fotos/animalito-abeja-tejida.webp" alt="Abeja tejida" loading="lazy">
-        
+        <div class="mas">3 fotos</div>
       </div>
       <div class="cuerpo">
         <div class="cat">Animalitos tejidos</div>
@@ -707,6 +742,7 @@
         <div class="subt">Animalito tejido</div>
         <p class="desc">Un abeja con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 32 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
         <div class="precio">$12.500</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-abeja-tejida" data-precio="$12.500">Normal</button><button type="button" class="ver" data-id="animalito-abeja-tejida-llavero" data-precio="$12.500">Llavero</button></div>
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -714,28 +750,10 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/2216866" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-arana-articulada-tejida-llavero" tabindex="0">
-      <div class="foto">
-        <img src="fotos/animalito-arana-articulada-tejida-llavero.webp" alt="Araña articulada tejida - llavero" loading="lazy">
-        
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Animalitos tejidos</div>
-        <h3>Araña articulada tejida - llavero</h3>
-        <div class="subt">Llavero tejido</div>
-        <p class="desc">Un araña articulada con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 29 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.</p>
-        <div class="precio">$6.000</div>
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de <a href="https://makerworld.com/models/1900222" target="_blank" rel="noopener">Smoggy3D</a></div>
-      </div>
-    </article>
     <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-arana-articulada-tejida" tabindex="0">
       <div class="foto">
-        <img src="fotos/animalito-arana-articulada-tejida-llavero.webp" alt="Araña articulada tejida" loading="lazy">
-        <div class="mas">2 fotos</div>
+        <img src="fotos/animalito-arana-articulada-tejida.webp" alt="Araña articulada tejida" loading="lazy">
+        
       </div>
       <div class="cuerpo">
         <div class="cat">Animalitos tejidos</div>
@@ -743,6 +761,7 @@
         <div class="subt">Animalito tejido</div>
         <p class="desc">Un araña articulada con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 22 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
         <div class="precio">$6.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-arana-articulada-tejida" data-precio="$6.000">Normal</button><button type="button" class="ver" data-id="animalito-arana-articulada-tejida-llavero" data-precio="$6.000">Llavero</button></div>
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -750,28 +769,219 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1900222" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-tejido-llavero" tabindex="0">
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ardilla-tejido" tabindex="0">
       <div class="foto">
-        <img src="fotos/animalito-elefante-tejido-llavero.webp" alt="Elefante tejido - llavero" loading="lazy">
-        
+        <img src="fotos/animalito-ardilla-tejido.webp" alt="Ardilla tejido" loading="lazy">
+        <div class="mas">7 fotos</div>
       </div>
       <div class="cuerpo">
         <div class="cat">Animalitos tejidos</div>
-        <h3>Elefante tejido - llavero</h3>
-        <div class="subt">Llavero tejido</div>
-        <p class="desc">Un elefante con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 67 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.</p>
-        <div class="precio">$14.000</div>
+        <h3>Ardilla tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un ardilla con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 61 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$12.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-ardilla-tejido" data-precio="$12.000">Normal</button><button type="button" class="ver" data-id="animalito-ardilla-tejido-llavero" data-precio="$12.000">Llavero</button></div>
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
         </div>
-        <div class="autor">Diseño de <a href="https://makerworld.com/models/1060702" target="_blank" rel="noopener">Smoggy3D</a></div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1115047" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-axolote-articulado-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-axolote-articulado-tejido.webp" alt="Axolote Articulado Tejido" loading="lazy">
+        
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Axolote Articulado Tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un axolote articulado con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 19 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$7.500</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-axolote-articulado-tejido" data-precio="$7.500">Normal</button><button type="button" class="ver" data-id="animalito-axolote-articulado-tejido-llavero" data-precio="$7.500">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1923531" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-axolotl-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-axolotl-tejido.webp" alt="Axolotl tejido" loading="lazy">
+        <div class="mas">7 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Axolotl tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un axolotl con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 25 mm de alto y viene en 6 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$10.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-axolotl-tejido" data-precio="$10.000">Normal</button><button type="button" class="ver" data-id="animalito-axolotl-tejido-llavero" data-precio="$10.000">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1262519" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-ballena-tejida" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-ballena-tejida.webp" alt="Ballena tejida" loading="lazy">
+        <div class="mas">7 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Ballena tejida</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un ballena con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 50 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$16.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-ballena-tejida" data-precio="$16.000">Normal</button><button type="button" class="ver" data-id="animalito-ballena-tejida-llavero" data-precio="$16.500">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1374179" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-burro-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-burro-tejido.webp" alt="Burro Tejido" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Burro Tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un burro con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 71 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$11.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-burro-tejido" data-precio="$11.000">Normal</button><button type="button" class="ver" data-id="animalito-burro-tejido-llavero" data-precio="$11.000">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/2474104" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-caballo-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-caballo-tejido.webp" alt="Caballo tejido" loading="lazy">
+        <div class="mas">7 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Caballo tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un caballo con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 66 mm de alto y viene en 10 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$14.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-caballo-tejido" data-precio="$14.000">Normal</button><button type="button" class="ver" data-id="animalito-caballo-tejido-llavero" data-precio="$14.500">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1549806" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cabra-tejida" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-cabra-tejida.webp" alt="Cabra Tejida" loading="lazy">
+        <div class="mas">3 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Cabra Tejida</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un cabra con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 59 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$10.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-cabra-tejida" data-precio="$10.000">Normal</button><button type="button" class="ver" data-id="animalito-cabra-tejida-llavero" data-precio="$10.000">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1735679" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-cangrejo-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-cangrejo-tejido.webp" alt="Cangrejo tejido" loading="lazy">
+        
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Cangrejo tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un cangrejo con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 45 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$11.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-cangrejo-tejido" data-precio="$11.000">Normal</button><button type="button" class="ver" data-id="animalito-cangrejo-tejido-llavero" data-precio="$11.000">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/2880087" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-canguro-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-canguro-tejido.webp" alt="Canguro tejido" loading="lazy">
+        <div class="mas">7 fotos</div>
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Canguro tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un canguro con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 69 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$13.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-canguro-tejido" data-precio="$13.000">Normal</button><button type="button" class="ver" data-id="animalito-canguro-tejido-llavero" data-precio="$13.500">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1428851" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-capibara-articulado-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-capibara-articulado-tejido.webp" alt="Capibara Articulado Tejido" loading="lazy">
+        
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Capibara Articulado Tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un capibara articulado con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 24 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$7.000</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-capibara-articulado-tejido" data-precio="$7.000">Normal</button><button type="button" class="ver" data-id="animalito-capibara-articulado-tejido-llavero" data-precio="$7.000">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/1690296" target="_blank" rel="noopener">Smoggy3D</a></div>
+      </div>
+    </article>
+    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-capibara-tejido" tabindex="0">
+      <div class="foto">
+        <img src="fotos/animalito-capibara-tejido.webp" alt="Capibara tejido" loading="lazy">
+        
+      </div>
+      <div class="cuerpo">
+        <div class="cat">Animalitos tejidos</div>
+        <h3>Capibara tejido</h3>
+        <div class="subt">Animalito tejido</div>
+        <p class="desc">Un capibara con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 61 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
+        <div class="precio">$11.500</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-capibara-tejido" data-precio="$11.500">Normal</button><button type="button" class="ver" data-id="animalito-capibara-tejido-llavero" data-precio="$7.500">Llavero</button></div>
+        <div class="colores" title="Colores disponibles">
+          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
+          <span class="colnom">negro · blanco · gris</span>
+        </div>
+        <div class="autor">Diseño de <a href="https://makerworld.com/models/2491045" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
     <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-elefante-tejido" tabindex="0">
       <div class="foto">
-        <img src="fotos/animalito-elefante-tejido-llavero.webp" alt="Elefante tejido" loading="lazy">
-        <div class="mas">2 fotos</div>
+        <img src="fotos/animalito-elefante-tejido.webp" alt="Elefante tejido" loading="lazy">
+        
       </div>
       <div class="cuerpo">
         <div class="cat">Animalitos tejidos</div>
@@ -779,6 +989,7 @@
         <div class="subt">Animalito tejido</div>
         <p class="desc">Un elefante con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 60 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final.</p>
         <div class="precio">$13.500</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-elefante-tejido" data-precio="$13.500">Normal</button><button type="button" class="ver" data-id="animalito-elefante-tejido-llavero" data-precio="$14.000">Llavero</button></div>
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -786,28 +997,10 @@
         <div class="autor">Diseño de <a href="https://makerworld.com/models/1060702" target="_blank" rel="noopener">Smoggy3D</a></div>
       </div>
     </article>
-    <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-serpiente-tejido-llavero" tabindex="0">
-      <div class="foto">
-        <img src="fotos/animalito-serpiente-tejido-llavero.webp" alt="Serpiente tejido - llavero" loading="lazy">
-        
-      </div>
-      <div class="cuerpo">
-        <div class="cat">Animalitos tejidos</div>
-        <h3>Serpiente tejido - llavero</h3>
-        <div class="subt">Llavero tejido</div>
-        <p class="desc">Un serpiente con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 57 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.</p>
-        <div class="precio">$7.500</div>
-        <div class="colores" title="Colores disponibles">
-          <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
-          <span class="colnom">negro · blanco · gris</span>
-        </div>
-        <div class="autor">Diseño de <a href="https://makerworld.com/models/1040315" target="_blank" rel="noopener">Smoggy3D</a></div>
-      </div>
-    </article>
     <article class="pieza" data-cat="Animalitos tejidos" data-id="animalito-serpiente-tejido" tabindex="0">
       <div class="foto">
-        <img src="fotos/animalito-serpiente-tejido-llavero.webp" alt="Serpiente tejido" loading="lazy">
-        <div class="mas">2 fotos</div>
+        <img src="fotos/animalito-serpiente-tejido.webp" alt="Serpiente tejido" loading="lazy">
+        <div class="mas">3 fotos</div>
       </div>
       <div class="cuerpo">
         <div class="cat">Animalitos tejidos</div>
@@ -815,6 +1008,7 @@
         <div class="subt">Animalito tejido</div>
         <p class="desc">Un serpiente con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 50 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.</p>
         <div class="precio">$7.500</div>
+        <div class="versiones"><button type="button" class="ver on" data-id="animalito-serpiente-tejido" data-precio="$7.500">Normal</button><button type="button" class="ver" data-id="animalito-serpiente-tejido-llavero" data-precio="$7.500">Llavero</button></div>
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -833,6 +1027,7 @@
         
         
         <div class="precio">$8.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -851,6 +1046,7 @@
         
         
         <div class="precio">$33.500</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -869,6 +1065,7 @@
         
         
         <div class="precio">$39.000</div>
+        
         <div class="colores" title="Colores disponibles">
           <span class="bolita" style="background:#1C1B1A" title="Negro"></span><span class="bolita" style="background:#F5F1EA" title="Blanco"></span><span class="bolita" style="background:#8A827A" title="Gris"></span>
           <span class="colnom">negro · blanco · gris</span>
@@ -892,6 +1089,11 @@
       <h2 id="f-nombre"></h2>
       <p class="desc" id="f-desc"></p>
       <div class="precio" id="f-precio"></div>
+
+      <div class="eleccion" id="f-bloque-version" hidden>
+        <label>Versión</label>
+        <div class="opciones" id="f-versiones"></div>
+      </div>
 
       <div class="eleccion">
         <label>Color</label>
@@ -941,11 +1143,11 @@
   Tiempos y pesos leídos de los archivos de impresión reales. Precios en pesos colombianos.
 </div></footer>
 
-<script type="application/json" id="datos-tienda">{"piezas":[{"id":"portector-cable-ondulado","nombre":"Rizo","precio":3500,"fotos":["fotos/portector-cable-ondulado.png","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp"]},{"id":"cadena-llavero","nombre":"Eslabon","precio":3500,"fotos":["fotos/cadena-llavero.png","fotos/cadena-llavero-2.webp","fotos/cadena-llavero-3.webp"]},{"id":"protector-cable-estrella","nombre":"Estrella","precio":7000,"fotos":["fotos/protector-cable-estrella.png","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png"]},{"id":"colgador-bloqueo-automatico","nombre":"Muelle","precio":7000,"fotos":["fotos/colgador-bloqueo-automatico.png","fotos/colgador-bloqueo-automatico-2.png","fotos/colgador-bloqueo-automatico-3.png"]},{"id":"colgador-con-tornillo","nombre":"Firme","precio":7000,"fotos":["fotos/colgador-con-tornillo.png","fotos/colgador-con-tornillo-2.png","fotos/colgador-con-tornillo-3.png"]},{"id":"protector-cable-nube","nombre":"Nube","precio":4000,"fotos":["fotos/protector-cable-nube.png","fotos/protector-cable-nube-2.png","fotos/protector-cable-nube-3.png"]},{"id":"exprimidor-de-crema","nombre":"Rodillo","precio":5000,"fotos":["fotos/exprimidor-de-crema.png","fotos/exprimidor-de-crema-2.webp","fotos/exprimidor-de-crema-3.webp"]},{"id":"soporte-celular-ondulado","nombre":"Onda","precio":6000,"fotos":["fotos/soporte-celular-ondulado.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"carreta-cinta-metrica","nombre":"Vuelta","precio":6500,"fotos":["fotos/carreta-cinta-metrica.png","fotos/carreta-cinta-metrica-2.webp","fotos/carreta-cinta-metrica-3.png"]},{"id":"llavero-3-en-1","nombre":"Trio","precio":6500,"fotos":["fotos/llavero-3-en-1.png","fotos/llavero-3-en-1-2.webp","fotos/llavero-3-en-1-3.png"]},{"id":"holder-tarjetero","nombre":"Cartera","precio":8500,"fotos":["fotos/holder-tarjetero.png","fotos/holder-tarjetero-2.webp","fotos/holder-tarjetero-3.webp"]},{"id":"organizador-cable-usb","nombre":"Carrete","precio":9000,"fotos":["fotos/organizador-cable-usb.png","fotos/organizador-cable-usb-2.webp","fotos/organizador-cable-usb-3.webp"]},{"id":"plato-burbujeante","nombre":"Burbujas","precio":9000,"fotos":["fotos/plato-burbujeante.png","fotos/plato-burbujeante-2.webp","fotos/plato-burbujeante-3.webp"]},{"id":"bandeja-ovalada","nombre":"Ovalo","precio":13000,"fotos":["fotos/bandeja-ovalada.png","fotos/bandeja-ovalada-2.png","fotos/bandeja-ovalada-3.webp"]},{"id":"porta-esponja","nombre":"Escurre","precio":14500,"fotos":["fotos/porta-esponja.png","fotos/porta-esponja-2.webp"]},{"id":"reno-crochet","nombre":"Reno","precio":21500,"fotos":["fotos/reno-crochet.png","fotos/reno-crochet-2.webp","fotos/reno-crochet-3.webp"]},{"id":"portacable-oreo","nombre":"Galleta","precio":15000,"fotos":["fotos/portacable-oreo.png","fotos/portacable-oreo-2.webp","fotos/portacable-oreo-3.webp"]},{"id":"bandeja-japandi","nombre":"Calma","precio":18000,"fotos":["fotos/bandeja-japandi.png","fotos/bandeja-japandi-2.webp","fotos/bandeja-japandi-3.webp"]},{"id":"trampa-moscas","nombre":"Trampa","precio":19500,"fotos":["fotos/trampa-moscas.png","fotos/trampa-moscas-2.png","fotos/trampa-moscas-3.png"]},{"id":"caja-pilas-aa","nombre":"Reserva","precio":22000,"fotos":["fotos/caja-pilas-aa.png","fotos/caja-pilas-aa-2.webp","fotos/caja-pilas-aa-3.webp"]},{"id":"llavero-soporte","nombre":"Bolsillo","precio":24000,"fotos":["fotos/llavero-soporte-2.webp","fotos/llavero-soporte.webp"]},{"id":"organizador-tapas","nombre":"Abanico","precio":27000,"fotos":["fotos/organizador-tapas.png","fotos/organizador-tapas-2.webp","fotos/organizador-tapas-3.png"]},{"id":"auto-lavador","nombre":"Remolino","precio":28000,"fotos":["fotos/auto-lavador.png","fotos/auto-lavador-2.webp","fotos/auto-lavador-3.webp"]},{"id":"soporte-portatil","nombre":"Ola","precio":37000,"fotos":["fotos/soporte-portatil-2.png","fotos/soporte-portatil-3.png","fotos/soporte-portatil.png"]},{"id":"organizador-libros","nombre":"Lomo","precio":38000,"fotos":["fotos/organizador-libros.png","fotos/organizador-libros-2.webp","fotos/organizador-libros-3.png"]},{"id":"florero-escandinavo","nombre":"Tallo","precio":40500,"fotos":["fotos/florero-escandinavo.png","fotos/florero-escandinavo-2.webp","fotos/florero-escandinavo-3.webp"]},{"id":"maceta-mini-8-6","nombre":"Brote","precio":41000,"fotos":["fotos/maceta-mini-8-6.png","fotos/maceta-mini-8-6-2.webp","fotos/maceta-mini-8-6-3.webp"]},{"id":"caja-organizadora","nombre":"Casillero","precio":42000,"fotos":["fotos/caja-organizadora.png","fotos/caja-organizadora-2.png","fotos/caja-organizadora-3.png"]},{"id":"dispensador-huevos","nombre":"Rodadero","precio":53500,"fotos":["fotos/dispensador-huevos-2.webp","fotos/dispensador-huevos.webp"]},{"id":"dsipensador-toallas","nombre":"Dispensa","precio":62500,"fotos":["fotos/dsipensador-toallas.png","fotos/dsipensador-toallas-2.webp","fotos/dsipensador-toallas-3.png"]},{"id":"soporte-toallas-cocina","nombre":"Rollo","precio":80000,"fotos":["fotos/soporte-toallas-cocina.png","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"]},{"id":"animalito-abeja-tejida","nombre":"Abeja tejida","precio":12500,"fotos":["fotos/animalito-abeja-tejida.webp"]},{"id":"animalito-arana-articulada-tejida-llavero","nombre":"Araña articulada tejida - llavero","precio":6000,"fotos":["fotos/animalito-arana-articulada-tejida-llavero.webp"]},{"id":"animalito-arana-articulada-tejida","nombre":"Araña articulada tejida","precio":6000,"fotos":["fotos/animalito-arana-articulada-tejida-llavero.webp","fotos/animalito-arana-articulada-tejida.webp"]},{"id":"animalito-elefante-tejido-llavero","nombre":"Elefante tejido - llavero","precio":14000,"fotos":["fotos/animalito-elefante-tejido-llavero.webp"]},{"id":"animalito-elefante-tejido","nombre":"Elefante tejido","precio":13500,"fotos":["fotos/animalito-elefante-tejido-llavero.webp","fotos/animalito-elefante-tejido.webp"]},{"id":"animalito-serpiente-tejido-llavero","nombre":"Serpiente tejido - llavero","precio":7500,"fotos":["fotos/animalito-serpiente-tejido-llavero.webp"]},{"id":"animalito-serpiente-tejido","nombre":"Serpiente tejido","precio":7500,"fotos":["fotos/animalito-serpiente-tejido-llavero.webp","fotos/animalito-serpiente-tejido.webp"]},{"id":"decoracion-flores-1","nombre":"DecoracióN Flores 1","precio":8000,"fotos":["fotos/decoracion-flores-1.png","fotos/decoracion-flores-1-2.webp","fotos/decoracion-flores-1-3.webp"]},{"id":"reposa-cuchara-y-tapa","nombre":"Reposa Cuchara Y Tapa","precio":33500,"fotos":["fotos/reposa-cuchara-y-tapa.png","fotos/reposa-cuchara-y-tapa-2.webp","fotos/reposa-cuchara-y-tapa-3.png"]},{"id":"estante-de-pared-y-llavero","nombre":"Estante De Pared Y Llavero","precio":39000,"fotos":["fotos/estante-de-pared-y-llavero.png","fotos/estante-de-pared-y-llavero-2.webp","fotos/estante-de-pared-y-llavero-3.webp"]}],"pagos":{"moneda":"COP","envio":{"nota":"El envío se cotiza aparte según la ciudad. Te lo confirmo antes de cobrar.","costo":0},"whatsapp":"573000034449","endpoint":"/api/pagar"}}</script>
+<script type="application/json" id="datos-tienda">{"piezas":[{"id":"portector-cable-ondulado","nombre":"Rizo","precio":3500,"fotos":["fotos/portector-cable-ondulado.png","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp"]},{"id":"cadena-llavero","nombre":"Eslabon","precio":3500,"fotos":["fotos/cadena-llavero.png","fotos/cadena-llavero-2.webp","fotos/cadena-llavero-3.webp"]},{"id":"protector-cable-estrella","nombre":"Estrella","precio":7000,"fotos":["fotos/protector-cable-estrella.png","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png"]},{"id":"colgador-bloqueo-automatico","nombre":"Muelle","precio":7000,"fotos":["fotos/colgador-bloqueo-automatico.png","fotos/colgador-bloqueo-automatico-2.png","fotos/colgador-bloqueo-automatico-3.png"]},{"id":"colgador-con-tornillo","nombre":"Firme","precio":7000,"fotos":["fotos/colgador-con-tornillo.png","fotos/colgador-con-tornillo-2.png","fotos/colgador-con-tornillo-3.png"]},{"id":"protector-cable-nube","nombre":"Nube","precio":4000,"fotos":["fotos/protector-cable-nube.png","fotos/protector-cable-nube-2.png","fotos/protector-cable-nube-3.png"]},{"id":"exprimidor-de-crema","nombre":"Rodillo","precio":5000,"fotos":["fotos/exprimidor-de-crema.png","fotos/exprimidor-de-crema-2.webp","fotos/exprimidor-de-crema-3.webp"]},{"id":"soporte-celular-ondulado","nombre":"Onda","precio":6000,"fotos":["fotos/soporte-celular-ondulado.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"carreta-cinta-metrica","nombre":"Vuelta","precio":6500,"fotos":["fotos/carreta-cinta-metrica.png","fotos/carreta-cinta-metrica-2.webp","fotos/carreta-cinta-metrica-3.png"]},{"id":"llavero-3-en-1","nombre":"Trio","precio":6500,"fotos":["fotos/llavero-3-en-1.png","fotos/llavero-3-en-1-2.webp","fotos/llavero-3-en-1-3.png"]},{"id":"holder-tarjetero","nombre":"Cartera","precio":8500,"fotos":["fotos/holder-tarjetero.png","fotos/holder-tarjetero-2.webp","fotos/holder-tarjetero-3.webp"]},{"id":"organizador-cable-usb","nombre":"Carrete","precio":9000,"fotos":["fotos/organizador-cable-usb.png","fotos/organizador-cable-usb-2.webp","fotos/organizador-cable-usb-3.webp"]},{"id":"plato-burbujeante","nombre":"Burbujas","precio":9000,"fotos":["fotos/plato-burbujeante.png","fotos/plato-burbujeante-2.webp","fotos/plato-burbujeante-3.webp"]},{"id":"bandeja-ovalada","nombre":"Ovalo","precio":13000,"fotos":["fotos/bandeja-ovalada.png","fotos/bandeja-ovalada-2.png","fotos/bandeja-ovalada-3.webp"]},{"id":"porta-esponja","nombre":"Escurre","precio":14500,"fotos":["fotos/porta-esponja.png","fotos/porta-esponja-2.webp"]},{"id":"reno-crochet","nombre":"Reno","precio":21500,"fotos":["fotos/reno-crochet.png","fotos/reno-crochet-2.webp","fotos/reno-crochet-3.webp"]},{"id":"portacable-oreo","nombre":"Galleta","precio":15000,"fotos":["fotos/portacable-oreo.png","fotos/portacable-oreo-2.webp","fotos/portacable-oreo-3.webp"]},{"id":"bandeja-japandi","nombre":"Calma","precio":18000,"fotos":["fotos/bandeja-japandi.png","fotos/bandeja-japandi-2.webp","fotos/bandeja-japandi-3.webp"]},{"id":"trampa-moscas","nombre":"Trampa","precio":19500,"fotos":["fotos/trampa-moscas.png","fotos/trampa-moscas-2.png","fotos/trampa-moscas-3.png"]},{"id":"caja-pilas-aa","nombre":"Reserva","precio":22000,"fotos":["fotos/caja-pilas-aa.png","fotos/caja-pilas-aa-2.webp","fotos/caja-pilas-aa-3.webp"]},{"id":"llavero-soporte","nombre":"Bolsillo","precio":24000,"fotos":["fotos/bandeja-japandi-2.webp","fotos/bandeja-japandi-3.webp","fotos/bandeja-ovalada-2.png","fotos/bandeja-ovalada-3.webp","fotos/llavero-soporte-2.webp","fotos/llavero-soporte.webp","fotos/maceta-mini-8-6-2.webp","fotos/maceta-mini-8-6-3.webp","fotos/portacable-oreo-2.webp","fotos/portacable-oreo-3.webp","fotos/soporte-celular-2.png","fotos/soporte-celular-3.png"]},{"id":"organizador-tapas","nombre":"Abanico","precio":27000,"fotos":["fotos/organizador-tapas.png","fotos/organizador-tapas-2.webp","fotos/organizador-tapas-3.png"]},{"id":"auto-lavador","nombre":"Remolino","precio":28000,"fotos":["fotos/auto-lavador.png","fotos/auto-lavador-2.webp","fotos/auto-lavador-3.webp"]},{"id":"soporte-portatil","nombre":"Ola","precio":37000,"fotos":["fotos/holder-tarjetero-2.webp","fotos/holder-tarjetero-3.webp","fotos/recolector-purga-2.png","fotos/soporte-portatil-2.png","fotos/soporte-portatil-3.png","fotos/soporte-portatil.png"]},{"id":"organizador-libros","nombre":"Lomo","precio":38000,"fotos":["fotos/organizador-libros.png","fotos/organizador-libros-2.webp","fotos/organizador-libros-3.png"]},{"id":"florero-escandinavo","nombre":"Tallo","precio":40500,"fotos":["fotos/florero-escandinavo.png","fotos/florero-escandinavo-2.webp","fotos/florero-escandinavo-3.webp"]},{"id":"maceta-mini-8-6","nombre":"Brote","precio":41000,"fotos":["fotos/maceta-mini-8-6.png","fotos/maceta-mini-8-6-2.webp","fotos/maceta-mini-8-6-3.webp"]},{"id":"caja-organizadora","nombre":"Casillero","precio":42000,"fotos":["fotos/caja-organizadora.png","fotos/caja-organizadora-2.png","fotos/caja-organizadora-3.png"]},{"id":"dispensador-huevos","nombre":"Rodadero","precio":53500,"fotos":["fotos/dispensador-huevos-2.webp","fotos/dispensador-huevos.webp","fotos/organizador-libros-2.webp","fotos/organizador-libros-3.png"]},{"id":"dsipensador-toallas","nombre":"Dispensa","precio":62500,"fotos":["fotos/dsipensador-toallas.png","fotos/dsipensador-toallas-2.webp","fotos/dsipensador-toallas-3.png"]},{"id":"soporte-toallas-cocina","nombre":"Rollo","precio":80000,"fotos":["fotos/soporte-toallas-cocina.png","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"]},{"id":"animalito-abeja-tejida-llavero","nombre":"Abeja tejida · llavero","precio":12500,"fotos":["fotos/animalito-abeja-tejida-llavero.webp"]},{"id":"animalito-abeja-tejida","nombre":"Abeja tejida","precio":12500,"fotos":["fotos/animalito-abeja-tejida.webp","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"]},{"id":"animalito-arana-articulada-tejida-llavero","nombre":"Araña articulada tejida · llavero","precio":6000,"fotos":["fotos/animalito-arana-articulada-tejida-llavero.webp"]},{"id":"animalito-arana-articulada-tejida","nombre":"Araña articulada tejida","precio":6000,"fotos":["fotos/animalito-arana-articulada-tejida.webp"]},{"id":"animalito-ardilla-tejido-llavero","nombre":"Ardilla tejido · llavero","precio":12000,"fotos":["fotos/animalito-ardilla-tejido-llavero.webp"]},{"id":"animalito-ardilla-tejido","nombre":"Ardilla tejido","precio":12000,"fotos":["fotos/animalito-ardilla-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"animalito-axolote-articulado-tejido-llavero","nombre":"Axolote Articulado Tejido · llavero","precio":7500,"fotos":["fotos/animalito-axolote-articulado-tejido-llavero.webp"]},{"id":"animalito-axolote-articulado-tejido","nombre":"Axolote Articulado Tejido","precio":7500,"fotos":["fotos/animalito-axolote-articulado-tejido.webp"]},{"id":"animalito-axolotl-tejido-llavero","nombre":"Axolotl tejido · llavero","precio":10000,"fotos":["fotos/animalito-axolotl-tejido-llavero.webp"]},{"id":"animalito-axolotl-tejido","nombre":"Axolotl tejido","precio":10000,"fotos":["fotos/animalito-axolotl-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"animalito-ballena-tejida-llavero","nombre":"Ballena tejida · llavero","precio":16500,"fotos":["fotos/animalito-ballena-tejida-llavero.webp"]},{"id":"animalito-ballena-tejida","nombre":"Ballena tejida","precio":16000,"fotos":["fotos/animalito-ballena-tejida.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"animalito-burro-tejido-llavero","nombre":"Burro Tejido · llavero","precio":11000,"fotos":["fotos/animalito-burro-tejido-llavero.webp"]},{"id":"animalito-burro-tejido","nombre":"Burro Tejido","precio":11000,"fotos":["fotos/animalito-burro-tejido.webp","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"]},{"id":"animalito-caballo-tejido-llavero","nombre":"Caballo tejido · llavero","precio":14500,"fotos":["fotos/animalito-caballo-tejido-llavero.webp"]},{"id":"animalito-caballo-tejido","nombre":"Caballo tejido","precio":14000,"fotos":["fotos/animalito-caballo-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"animalito-cabra-tejida-llavero","nombre":"Cabra Tejida · llavero","precio":10000,"fotos":["fotos/animalito-cabra-tejida-llavero.webp"]},{"id":"animalito-cabra-tejida","nombre":"Cabra Tejida","precio":10000,"fotos":["fotos/animalito-cabra-tejida.webp","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"]},{"id":"animalito-cangrejo-tejido-llavero","nombre":"Cangrejo tejido · llavero","precio":11000,"fotos":["fotos/animalito-cangrejo-tejido-llavero.webp"]},{"id":"animalito-cangrejo-tejido","nombre":"Cangrejo tejido","precio":11000,"fotos":["fotos/animalito-cangrejo-tejido.webp"]},{"id":"animalito-canguro-tejido-llavero","nombre":"Canguro tejido · llavero","precio":13500,"fotos":["fotos/animalito-canguro-tejido-llavero.webp"]},{"id":"animalito-canguro-tejido","nombre":"Canguro tejido","precio":13000,"fotos":["fotos/animalito-canguro-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"]},{"id":"animalito-capibara-articulado-tejido-llavero","nombre":"Capibara Articulado Tejido · llavero","precio":7000,"fotos":["fotos/animalito-capibara-articulado-tejido-llavero.webp"]},{"id":"animalito-capibara-articulado-tejido","nombre":"Capibara Articulado Tejido","precio":7000,"fotos":["fotos/animalito-capibara-articulado-tejido.webp"]},{"id":"animalito-capibara-tejido-llavero","nombre":"Capibara tejido · llavero","precio":7500,"fotos":["fotos/animalito-capibara-tejido-llavero.webp"]},{"id":"animalito-capibara-tejido","nombre":"Capibara tejido","precio":11500,"fotos":["fotos/animalito-capibara-tejido.webp"]},{"id":"animalito-elefante-tejido-llavero","nombre":"Elefante tejido · llavero","precio":14000,"fotos":["fotos/animalito-elefante-tejido-llavero.webp"]},{"id":"animalito-elefante-tejido","nombre":"Elefante tejido","precio":13500,"fotos":["fotos/animalito-elefante-tejido.webp"]},{"id":"animalito-serpiente-tejido-llavero","nombre":"Serpiente tejido · llavero","precio":7500,"fotos":["fotos/animalito-serpiente-tejido-llavero.webp"]},{"id":"animalito-serpiente-tejido","nombre":"Serpiente tejido","precio":7500,"fotos":["fotos/animalito-serpiente-tejido.webp","fotos/estante-de-pared-y-llavero-2.webp","fotos/estante-de-pared-y-llavero-3.webp"]},{"id":"decoracion-flores-1","nombre":"DecoracióN Flores 1","precio":8000,"fotos":["fotos/decoracion-flores-1.png","fotos/decoracion-flores-1-2.webp","fotos/decoracion-flores-1-3.webp"]},{"id":"reposa-cuchara-y-tapa","nombre":"Reposa Cuchara Y Tapa","precio":33500,"fotos":["fotos/reposa-cuchara-y-tapa.png","fotos/reposa-cuchara-y-tapa-2.webp","fotos/reposa-cuchara-y-tapa-3.png"]},{"id":"estante-de-pared-y-llavero","nombre":"Estante De Pared Y Llavero","precio":39000,"fotos":["fotos/estante-de-pared-y-llavero.png","fotos/estante-de-pared-y-llavero-2.webp","fotos/estante-de-pared-y-llavero-3.webp"]}],"pagos":{"moneda":"COP","envio":{"nota":"El envío se cotiza aparte según la ciudad. Te lo confirmo antes de cobrar.","costo":0},"whatsapp":"573000034449","endpoint":"/api/pagar"}}</script>
 <script src="carrito.js" defer></script>
 
 <script>
-  const PIEZAS = [{"id":"portector-cable-ondulado","nombre":"Rizo","sub":"Protector para el cable del celular","cat":"Cables","desc":"El cable del cargador se parte siempre por el mismo sitio: justo donde entra al conector. Rizo lo abraza ahi y reparte el doblez, asi que deja de quebrarse.","precio":3500,"precioTxt":"$3.500","fotos":["fotos/portector-cable-ondulado.png","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp"],"autor":"HHW","autorUrl":null},{"id":"cadena-llavero","nombre":"Eslabon","sub":"Cadena para las llaves","cat":"Entrada","desc":"Una cadena impresa de una sola pieza, sin uniones ni soldadura. Sale de la maquina ya armada y moviendose.","precio":3500,"precioTxt":"$3.500","fotos":["fotos/cadena-llavero.png","fotos/cadena-llavero-2.webp","fotos/cadena-llavero-3.webp"],"autor":"M3x","autorUrl":null},{"id":"protector-cable-estrella","nombre":"Estrella","sub":"Protector de cable con forma","cat":"Cables","desc":"Lo mismo que Rizo, pero con una estrella en la punta. Sirve para cuidar el cable y, de paso, para saber cual de todos es el tuyo.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/protector-cable-estrella.png","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png"],"autor":"Marieta","autorUrl":null},{"id":"colgador-bloqueo-automatico","nombre":"Muelle","sub":"Colgador que se traba solo","cat":"Entrada","desc":"Se cuelga la bufanda o el bolso y el gancho se cierra con el peso. Entre mas cargado, mas firme queda.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/colgador-bloqueo-automatico.png","fotos/colgador-bloqueo-automatico-2.png","fotos/colgador-bloqueo-automatico-3.png"],"autor":null,"autorUrl":null},{"id":"colgador-con-tornillo","nombre":"Firme","sub":"Colgador de pared atornillado","cat":"Entrada","desc":"El mismo colgador, pero sujeto con tornillo para lo que pesa de verdad: abrigos, toallas, el morral lleno.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/colgador-con-tornillo.png","fotos/colgador-con-tornillo-2.png","fotos/colgador-con-tornillo-3.png"],"autor":null,"autorUrl":null},{"id":"protector-cable-nube","nombre":"Nube","sub":"Protector de cable con forma","cat":"Cables","desc":"Protege la parte del cable que siempre se rompe y le pone cara. Cada quien reconoce el suyo de lejos.","precio":4000,"precioTxt":"$4.000","fotos":["fotos/protector-cable-nube.png","fotos/protector-cable-nube-2.png","fotos/protector-cable-nube-3.png"],"autor":"Marieta","autorUrl":null},{"id":"exprimidor-de-crema","nombre":"Rodillo","sub":"Exprimidor de tubos","cat":"Baño","desc":"Enrolla el tubo de crema dental o de crema de manos y lo deja apretado. Sale hasta lo ultimo, que es justo lo que siempre se bota.","precio":5000,"precioTxt":"$5.000","fotos":["fotos/exprimidor-de-crema.png","fotos/exprimidor-de-crema-2.webp","fotos/exprimidor-de-crema-3.webp"],"autor":null,"autorUrl":null},{"id":"soporte-celular-ondulado","nombre":"Onda","sub":"Soporte para el celular","cat":"Escritorio","desc":"Deja el celular de pie y a la altura de los ojos. Sirve de lado para ver video y de frente para las videollamadas.","precio":6000,"precioTxt":"$6.000","fotos":["fotos/soporte-celular-ondulado.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":null,"autorUrl":null},{"id":"carreta-cinta-metrica","nombre":"Vuelta","sub":"Cinta metrica de costura, enrollable","cat":"Orden en casa","desc":"La cinta de medir que se enreda en el cajon, aqui entra sola a su carrete. Hay de 150 y de 300 cm.","precio":6500,"precioTxt":"$6.500","fotos":["fotos/carreta-cinta-metrica.png","fotos/carreta-cinta-metrica-2.webp","fotos/carreta-cinta-metrica-3.png"],"autor":null,"autorUrl":null},{"id":"llavero-3-en-1","nombre":"Trio","sub":"Llavero que ademas sostiene y abre","cat":"Entrada","desc":"Va en las llaves, se abre y sostiene el celular, y de paso destapa latas. Tres cosas en algo del tamaño de una llave.","precio":6500,"precioTxt":"$6.500","fotos":["fotos/llavero-3-en-1.png","fotos/llavero-3-en-1-2.webp","fotos/llavero-3-en-1-3.png"],"autor":null,"autorUrl":null},{"id":"holder-tarjetero","nombre":"Cartera","sub":"Tarjetero de bolsillo","cat":"Entrada","desc":"Las tarjetas salen en abanico con el pulgar, una a una. Ocupa menos que una billetera y no se desarma en el bolsillo.","precio":8500,"precioTxt":"$8.500","fotos":["fotos/holder-tarjetero.png","fotos/holder-tarjetero-2.webp","fotos/holder-tarjetero-3.webp"],"autor":"morething","autorUrl":null},{"id":"organizador-cable-usb","nombre":"Carrete","sub":"Organizador de cables","cat":"Cables","desc":"Cada cable enrollado en su aro y la punta a la vista. Se acabo sacar un nudo de tres cables para usar uno.","precio":9000,"precioTxt":"$9.000","fotos":["fotos/organizador-cable-usb.png","fotos/organizador-cable-usb-2.webp","fotos/organizador-cable-usb-3.webp"],"autor":"FauFrames","autorUrl":null},{"id":"plato-burbujeante","nombre":"Burbujas","sub":"Bandejita para lo pequeño","cat":"Decoracion","desc":"Para los aretes, los anillos y el reloj cuando te los quitas. Borde de burbujas para que nada se ruede.","precio":9000,"precioTxt":"$9.000","fotos":["fotos/plato-burbujeante.png","fotos/plato-burbujeante-2.webp","fotos/plato-burbujeante-3.webp"],"autor":"LextZip","autorUrl":null},{"id":"bandeja-ovalada","nombre":"Ovalo","sub":"Bandeja acanalada","cat":"Decoracion","desc":"Lo que llevas en los bolsillos acaba siempre regado por la casa. En una bandeja esta todo junto y se ve ordenado.","precio":13000,"precioTxt":"$13.000","fotos":["fotos/bandeja-ovalada.png","fotos/bandeja-ovalada-2.png","fotos/bandeja-ovalada-3.webp"],"autor":"The Simple Haus","autorUrl":null},{"id":"porta-esponja","nombre":"Escurre","sub":"Jabonera con desague","cat":"Baño","desc":"El jabon y la esponja escurren por las ranuras y el agua sale por un canal. Nada de esa pasta blanda del fondo.","precio":14500,"precioTxt":"$14.500","fotos":["fotos/porta-esponja.png","fotos/porta-esponja-2.webp"],"autor":"Kong 3D","autorUrl":null},{"id":"reno-crochet","nombre":"Reno","sub":"Reno tejido, impreso","cat":"Decoracion","desc":"Parece tejido a crochet, pero sale entero de la impresora. Para la mesa de diciembre o para regalar.","precio":21500,"precioTxt":"$21.500","fotos":["fotos/reno-crochet.png","fotos/reno-crochet-2.webp","fotos/reno-crochet-3.webp"],"autor":"LetHimPrint","autorUrl":null},{"id":"portacable-oreo","nombre":"Galleta","sub":"Soporte de cables para el escritorio","cat":"Escritorio","desc":"Tres galletas sostienen las puntas de los cables al borde de la mesa. Cuando sueltas el cargador, no se cae detras del escritorio.","precio":15000,"precioTxt":"$15.000","fotos":["fotos/portacable-oreo.png","fotos/portacable-oreo-2.webp","fotos/portacable-oreo-3.webp"],"autor":null,"autorUrl":null},{"id":"bandeja-japandi","nombre":"Calma","sub":"Bandeja de lineas finas","cat":"Decoracion","desc":"Bandeja de estilo japandi: lineas rectas, nada de adornos. Queda bien con llaves encima o con una vela sola.","precio":18000,"precioTxt":"$18.000","fotos":["fotos/bandeja-japandi.png","fotos/bandeja-japandi-2.webp","fotos/bandeja-japandi-3.webp"],"autor":"SabreDesign","autorUrl":null},{"id":"trampa-moscas","nombre":"Trampa","sub":"Trampa para moscas y zancudos","cat":"Orden en casa","desc":"Se le pone fruta o vinagre dentro, entran y no encuentran la salida. Tres tamaños segun el bicho.","precio":19500,"precioTxt":"$19.500","fotos":["fotos/trampa-moscas.png","fotos/trampa-moscas-2.png","fotos/trampa-moscas-3.png"],"autor":"KRAMPLAUZIS","autorUrl":null},{"id":"caja-pilas-aa","nombre":"Reserva","sub":"Caja para pilas AA y AAA","cat":"Orden en casa","desc":"Las pilas sueltas en el cajon nunca se sabe si sirven. Aqui van paradas, se ven todas y la caja cierra.","precio":22000,"precioTxt":"$22.000","fotos":["fotos/caja-pilas-aa.png","fotos/caja-pilas-aa-2.webp","fotos/caja-pilas-aa-3.webp"],"autor":"TheCADKing","autorUrl":null},{"id":"llavero-soporte","nombre":"Bolsillo","sub":"Llavero que es atril","cat":"Entrada","desc":"Va en las llaves y, cuando hace falta, se abre y sostiene el celular. Sale de la maquina ya armado, y de paso abre latas.","precio":24000,"precioTxt":"$24.000","fotos":["fotos/llavero-soporte-2.webp","fotos/llavero-soporte.webp"],"autor":"mgm86 (soporte) · M3x (cadena)","autorUrl":"https://makerworld.com"},{"id":"organizador-tapas","nombre":"Abanico","sub":"Organizador de tapas de olla","cat":"Cocina","desc":"Las tapas paradas en fila dentro del gabinete. Se ve cual es cual y no hay que sacar tres para llegar a la de abajo.","precio":27000,"precioTxt":"$27.000","fotos":["fotos/organizador-tapas.png","fotos/organizador-tapas-2.webp","fotos/organizador-tapas-3.png"],"autor":"NanoStrata","autorUrl":null},{"id":"auto-lavador","nombre":"Remolino","sub":"Lavador de frutas y verduras","cat":"Cocina","desc":"El chorro del grifo lo hace girar y la fruta se lava dando vueltas sola. Despues escurre en el mismo recipiente.","precio":28000,"precioTxt":"$28.000","fotos":["fotos/auto-lavador.png","fotos/auto-lavador-2.webp","fotos/auto-lavador-3.webp"],"autor":null,"autorUrl":null},{"id":"soporte-portatil","nombre":"Ola","sub":"Soporte para el portatil","cat":"Escritorio","desc":"Dos olas donde el portatil se queda de pie, de canto, y deja de comerse el escritorio. En los valles tambien caben la tablet, el celular o un cuaderno.","precio":37000,"precioTxt":"$37.000","fotos":["fotos/soporte-portatil-2.png","fotos/soporte-portatil-3.png","fotos/soporte-portatil.png"],"autor":"jorm","autorUrl":"https://makerworld.com/en/models/3057744-wave-parametric-device-stand-1-4-slots"},{"id":"organizador-libros","nombre":"Lomo","sub":"Sujetalibros ondulado","cat":"Escritorio","desc":"Una onda que sujeta los libros por los dos lados. Tres alturas: para libretas, para libros y para los grandes.","precio":38000,"precioTxt":"$38.000","fotos":["fotos/organizador-libros.png","fotos/organizador-libros-2.webp","fotos/organizador-libros-3.png"],"autor":"Merilno3D","autorUrl":null},{"id":"florero-escandinavo","nombre":"Tallo","sub":"Florero acanalado","cat":"Plantas","desc":"Las lineas verticales lo hacen ver mas alto de lo que es. Aguanta flores secas sin agua y flores frescas con un frasco dentro.","precio":40500,"precioTxt":"$40.500","fotos":["fotos/florero-escandinavo.png","fotos/florero-escandinavo-2.webp","fotos/florero-escandinavo-3.webp"],"autor":"OskarEmde","autorUrl":null},{"id":"maceta-mini-8-6","nombre":"Brote","sub":"Macetas pequeñas","cat":"Plantas","desc":"Del tamaño justo para las suculentas y los esquejes que estan echando raiz. Con plato para que no moje el mueble.","precio":41000,"precioTxt":"$41.000","fotos":["fotos/maceta-mini-8-6.png","fotos/maceta-mini-8-6-2.webp","fotos/maceta-mini-8-6-3.webp"],"autor":"Dekora.3D","autorUrl":null},{"id":"caja-organizadora","nombre":"Casillero","sub":"Organizador de escritorio","cat":"Escritorio","desc":"Compartimentos de varios tamaños para marcadores, lapices y todo lo que no cabe en el portalapices. Se apoyan unos con otros.","precio":42000,"precioTxt":"$42.000","fotos":["fotos/caja-organizadora.png","fotos/caja-organizadora-2.png","fotos/caja-organizadora-3.png"],"autor":"windko 3D","autorUrl":null},{"id":"dispensador-huevos","nombre":"Rodadero","sub":"Dispensador de huevos","cat":"Cocina","desc":"Trece huevos en la encimera, siempre a la mano. Se cargan por arriba y bajan rodando solos, asi siempre sale primero el mas viejo.","precio":53500,"precioTxt":"$53.500","fotos":["fotos/dispensador-huevos-2.webp","fotos/dispensador-huevos.webp"],"autor":"Harry (@imlostau)","autorUrl":"https://makerworld.com/models/1454966"},{"id":"dsipensador-toallas","nombre":"Dispensa","sub":"Dispensadores de pared","cat":"Baño","desc":"Para las bolsas del mercado, los pañuelos y los copitos. Van pegados a la pared o dentro del mueble, y se saca de a uno.","precio":62500,"precioTxt":"$62.500","fotos":["fotos/dsipensador-toallas.png","fotos/dsipensador-toallas-2.webp","fotos/dsipensador-toallas-3.png"],"autor":null,"autorUrl":null},{"id":"soporte-toallas-cocina","nombre":"Rollo","sub":"Portarrollos de cocina","cat":"Cocina","desc":"El rollo de toallas queda de pie y se corta con una mano: la base pesa lo suficiente para no irse detras del papel.","precio":80000,"precioTxt":"$80.000","fotos":["fotos/soporte-toallas-cocina.png","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"],"autor":"Kien Designs","autorUrl":null},{"id":"animalito-abeja-tejida","nombre":"Abeja tejida","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un abeja con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 32 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":12500,"precioTxt":"$12.500","fotos":["fotos/animalito-abeja-tejida.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2216866"},{"id":"animalito-arana-articulada-tejida-llavero","nombre":"Araña articulada tejida - llavero","sub":"Llavero tejido","cat":"Animalitos tejidos","desc":"Un araña articulada con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 29 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":6000,"precioTxt":"$6.000","fotos":["fotos/animalito-arana-articulada-tejida-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1900222"},{"id":"animalito-arana-articulada-tejida","nombre":"Araña articulada tejida","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un araña articulada con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 22 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":6000,"precioTxt":"$6.000","fotos":["fotos/animalito-arana-articulada-tejida-llavero.webp","fotos/animalito-arana-articulada-tejida.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1900222"},{"id":"animalito-elefante-tejido-llavero","nombre":"Elefante tejido - llavero","sub":"Llavero tejido","cat":"Animalitos tejidos","desc":"Un elefante con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 67 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":14000,"precioTxt":"$14.000","fotos":["fotos/animalito-elefante-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1060702"},{"id":"animalito-elefante-tejido","nombre":"Elefante tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un elefante con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 60 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final.","precio":13500,"precioTxt":"$13.500","fotos":["fotos/animalito-elefante-tejido-llavero.webp","fotos/animalito-elefante-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1060702"},{"id":"animalito-serpiente-tejido-llavero","nombre":"Serpiente tejido - llavero","sub":"Llavero tejido","cat":"Animalitos tejidos","desc":"Un serpiente con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 57 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-serpiente-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1040315"},{"id":"animalito-serpiente-tejido","nombre":"Serpiente tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un serpiente con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 50 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-serpiente-tejido-llavero.webp","fotos/animalito-serpiente-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1040315"},{"id":"decoracion-flores-1","nombre":"DecoracióN Flores 1","sub":"","cat":"Otros","desc":"","precio":8000,"precioTxt":"$8.000","fotos":["fotos/decoracion-flores-1.png","fotos/decoracion-flores-1-2.webp","fotos/decoracion-flores-1-3.webp"],"autor":"CityCustoms3D","autorUrl":null},{"id":"reposa-cuchara-y-tapa","nombre":"Reposa Cuchara Y Tapa","sub":"","cat":"Cocina","desc":"","precio":33500,"precioTxt":"$33.500","fotos":["fotos/reposa-cuchara-y-tapa.png","fotos/reposa-cuchara-y-tapa-2.webp","fotos/reposa-cuchara-y-tapa-3.png"],"autor":null,"autorUrl":null},{"id":"estante-de-pared-y-llavero","nombre":"Estante De Pared Y Llavero","sub":"","cat":"Organización","desc":"","precio":39000,"precioTxt":"$39.000","fotos":["fotos/estante-de-pared-y-llavero.png","fotos/estante-de-pared-y-llavero-2.webp","fotos/estante-de-pared-y-llavero-3.webp"],"autor":null,"autorUrl":null}];
+  const PIEZAS = [{"id":"portector-cable-ondulado","nombre":"Rizo","sub":"Protector para el cable del celular","cat":"Cables","desc":"El cable del cargador se parte siempre por el mismo sitio: justo donde entra al conector. Rizo lo abraza ahi y reparte el doblez, asi que deja de quebrarse.","precio":3500,"precioTxt":"$3.500","fotos":["fotos/portector-cable-ondulado.png","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp"],"autor":"HHW","autorUrl":null,"grupo":null,"version":null},{"id":"cadena-llavero","nombre":"Eslabon","sub":"Cadena para las llaves","cat":"Entrada","desc":"Una cadena impresa de una sola pieza, sin uniones ni soldadura. Sale de la maquina ya armada y moviendose.","precio":3500,"precioTxt":"$3.500","fotos":["fotos/cadena-llavero.png","fotos/cadena-llavero-2.webp","fotos/cadena-llavero-3.webp"],"autor":"M3x","autorUrl":null,"grupo":null,"version":null},{"id":"protector-cable-estrella","nombre":"Estrella","sub":"Protector de cable con forma","cat":"Cables","desc":"Lo mismo que Rizo, pero con una estrella en la punta. Sirve para cuidar el cable y, de paso, para saber cual de todos es el tuyo.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/protector-cable-estrella.png","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png"],"autor":"Marieta","autorUrl":null,"grupo":null,"version":null},{"id":"colgador-bloqueo-automatico","nombre":"Muelle","sub":"Colgador que se traba solo","cat":"Entrada","desc":"Se cuelga la bufanda o el bolso y el gancho se cierra con el peso. Entre mas cargado, mas firme queda.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/colgador-bloqueo-automatico.png","fotos/colgador-bloqueo-automatico-2.png","fotos/colgador-bloqueo-automatico-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"colgador-con-tornillo","nombre":"Firme","sub":"Colgador de pared atornillado","cat":"Entrada","desc":"El mismo colgador, pero sujeto con tornillo para lo que pesa de verdad: abrigos, toallas, el morral lleno.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/colgador-con-tornillo.png","fotos/colgador-con-tornillo-2.png","fotos/colgador-con-tornillo-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"protector-cable-nube","nombre":"Nube","sub":"Protector de cable con forma","cat":"Cables","desc":"Protege la parte del cable que siempre se rompe y le pone cara. Cada quien reconoce el suyo de lejos.","precio":4000,"precioTxt":"$4.000","fotos":["fotos/protector-cable-nube.png","fotos/protector-cable-nube-2.png","fotos/protector-cable-nube-3.png"],"autor":"Marieta","autorUrl":null,"grupo":null,"version":null},{"id":"exprimidor-de-crema","nombre":"Rodillo","sub":"Exprimidor de tubos","cat":"Baño","desc":"Enrolla el tubo de crema dental o de crema de manos y lo deja apretado. Sale hasta lo ultimo, que es justo lo que siempre se bota.","precio":5000,"precioTxt":"$5.000","fotos":["fotos/exprimidor-de-crema.png","fotos/exprimidor-de-crema-2.webp","fotos/exprimidor-de-crema-3.webp"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"soporte-celular-ondulado","nombre":"Onda","sub":"Soporte para el celular","cat":"Escritorio","desc":"Deja el celular de pie y a la altura de los ojos. Sirve de lado para ver video y de frente para las videollamadas.","precio":6000,"precioTxt":"$6.000","fotos":["fotos/soporte-celular-ondulado.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"carreta-cinta-metrica","nombre":"Vuelta","sub":"Cinta metrica de costura, enrollable","cat":"Orden en casa","desc":"La cinta de medir que se enreda en el cajon, aqui entra sola a su carrete. Hay de 150 y de 300 cm.","precio":6500,"precioTxt":"$6.500","fotos":["fotos/carreta-cinta-metrica.png","fotos/carreta-cinta-metrica-2.webp","fotos/carreta-cinta-metrica-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"llavero-3-en-1","nombre":"Trio","sub":"Llavero que ademas sostiene y abre","cat":"Entrada","desc":"Va en las llaves, se abre y sostiene el celular, y de paso destapa latas. Tres cosas en algo del tamaño de una llave.","precio":6500,"precioTxt":"$6.500","fotos":["fotos/llavero-3-en-1.png","fotos/llavero-3-en-1-2.webp","fotos/llavero-3-en-1-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"holder-tarjetero","nombre":"Cartera","sub":"Tarjetero de bolsillo","cat":"Entrada","desc":"Las tarjetas salen en abanico con el pulgar, una a una. Ocupa menos que una billetera y no se desarma en el bolsillo.","precio":8500,"precioTxt":"$8.500","fotos":["fotos/holder-tarjetero.png","fotos/holder-tarjetero-2.webp","fotos/holder-tarjetero-3.webp"],"autor":"morething","autorUrl":null,"grupo":null,"version":null},{"id":"organizador-cable-usb","nombre":"Carrete","sub":"Organizador de cables","cat":"Cables","desc":"Cada cable enrollado en su aro y la punta a la vista. Se acabo sacar un nudo de tres cables para usar uno.","precio":9000,"precioTxt":"$9.000","fotos":["fotos/organizador-cable-usb.png","fotos/organizador-cable-usb-2.webp","fotos/organizador-cable-usb-3.webp"],"autor":"FauFrames","autorUrl":null,"grupo":null,"version":null},{"id":"plato-burbujeante","nombre":"Burbujas","sub":"Bandejita para lo pequeño","cat":"Decoracion","desc":"Para los aretes, los anillos y el reloj cuando te los quitas. Borde de burbujas para que nada se ruede.","precio":9000,"precioTxt":"$9.000","fotos":["fotos/plato-burbujeante.png","fotos/plato-burbujeante-2.webp","fotos/plato-burbujeante-3.webp"],"autor":"LextZip","autorUrl":null,"grupo":null,"version":null},{"id":"bandeja-ovalada","nombre":"Ovalo","sub":"Bandeja acanalada","cat":"Decoracion","desc":"Lo que llevas en los bolsillos acaba siempre regado por la casa. En una bandeja esta todo junto y se ve ordenado.","precio":13000,"precioTxt":"$13.000","fotos":["fotos/bandeja-ovalada.png","fotos/bandeja-ovalada-2.png","fotos/bandeja-ovalada-3.webp"],"autor":"The Simple Haus","autorUrl":null,"grupo":null,"version":null},{"id":"porta-esponja","nombre":"Escurre","sub":"Jabonera con desague","cat":"Baño","desc":"El jabon y la esponja escurren por las ranuras y el agua sale por un canal. Nada de esa pasta blanda del fondo.","precio":14500,"precioTxt":"$14.500","fotos":["fotos/porta-esponja.png","fotos/porta-esponja-2.webp"],"autor":"Kong 3D","autorUrl":null,"grupo":null,"version":null},{"id":"reno-crochet","nombre":"Reno","sub":"Reno tejido, impreso","cat":"Decoracion","desc":"Parece tejido a crochet, pero sale entero de la impresora. Para la mesa de diciembre o para regalar.","precio":21500,"precioTxt":"$21.500","fotos":["fotos/reno-crochet.png","fotos/reno-crochet-2.webp","fotos/reno-crochet-3.webp"],"autor":"LetHimPrint","autorUrl":null,"grupo":null,"version":null},{"id":"portacable-oreo","nombre":"Galleta","sub":"Soporte de cables para el escritorio","cat":"Escritorio","desc":"Tres galletas sostienen las puntas de los cables al borde de la mesa. Cuando sueltas el cargador, no se cae detras del escritorio.","precio":15000,"precioTxt":"$15.000","fotos":["fotos/portacable-oreo.png","fotos/portacable-oreo-2.webp","fotos/portacable-oreo-3.webp"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"bandeja-japandi","nombre":"Calma","sub":"Bandeja de lineas finas","cat":"Decoracion","desc":"Bandeja de estilo japandi: lineas rectas, nada de adornos. Queda bien con llaves encima o con una vela sola.","precio":18000,"precioTxt":"$18.000","fotos":["fotos/bandeja-japandi.png","fotos/bandeja-japandi-2.webp","fotos/bandeja-japandi-3.webp"],"autor":"SabreDesign","autorUrl":null,"grupo":null,"version":null},{"id":"trampa-moscas","nombre":"Trampa","sub":"Trampa para moscas y zancudos","cat":"Orden en casa","desc":"Se le pone fruta o vinagre dentro, entran y no encuentran la salida. Tres tamaños segun el bicho.","precio":19500,"precioTxt":"$19.500","fotos":["fotos/trampa-moscas.png","fotos/trampa-moscas-2.png","fotos/trampa-moscas-3.png"],"autor":"KRAMPLAUZIS","autorUrl":null,"grupo":null,"version":null},{"id":"caja-pilas-aa","nombre":"Reserva","sub":"Caja para pilas AA y AAA","cat":"Orden en casa","desc":"Las pilas sueltas en el cajon nunca se sabe si sirven. Aqui van paradas, se ven todas y la caja cierra.","precio":22000,"precioTxt":"$22.000","fotos":["fotos/caja-pilas-aa.png","fotos/caja-pilas-aa-2.webp","fotos/caja-pilas-aa-3.webp"],"autor":"TheCADKing","autorUrl":null,"grupo":null,"version":null},{"id":"llavero-soporte","nombre":"Bolsillo","sub":"Llavero que es atril","cat":"Entrada","desc":"Va en las llaves y, cuando hace falta, se abre y sostiene el celular. Sale de la maquina ya armado, y de paso abre latas.","precio":24000,"precioTxt":"$24.000","fotos":["fotos/bandeja-japandi-2.webp","fotos/bandeja-japandi-3.webp","fotos/bandeja-ovalada-2.png","fotos/bandeja-ovalada-3.webp","fotos/llavero-soporte-2.webp","fotos/llavero-soporte.webp","fotos/maceta-mini-8-6-2.webp","fotos/maceta-mini-8-6-3.webp","fotos/portacable-oreo-2.webp","fotos/portacable-oreo-3.webp","fotos/soporte-celular-2.png","fotos/soporte-celular-3.png"],"autor":"mgm86 (soporte) · M3x (cadena)","autorUrl":"https://makerworld.com","grupo":null,"version":null},{"id":"organizador-tapas","nombre":"Abanico","sub":"Organizador de tapas de olla","cat":"Cocina","desc":"Las tapas paradas en fila dentro del gabinete. Se ve cual es cual y no hay que sacar tres para llegar a la de abajo.","precio":27000,"precioTxt":"$27.000","fotos":["fotos/organizador-tapas.png","fotos/organizador-tapas-2.webp","fotos/organizador-tapas-3.png"],"autor":"NanoStrata","autorUrl":null,"grupo":null,"version":null},{"id":"auto-lavador","nombre":"Remolino","sub":"Lavador de frutas y verduras","cat":"Cocina","desc":"El chorro del grifo lo hace girar y la fruta se lava dando vueltas sola. Despues escurre en el mismo recipiente.","precio":28000,"precioTxt":"$28.000","fotos":["fotos/auto-lavador.png","fotos/auto-lavador-2.webp","fotos/auto-lavador-3.webp"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"soporte-portatil","nombre":"Ola","sub":"Soporte para el portatil","cat":"Escritorio","desc":"Dos olas donde el portatil se queda de pie, de canto, y deja de comerse el escritorio. En los valles tambien caben la tablet, el celular o un cuaderno.","precio":37000,"precioTxt":"$37.000","fotos":["fotos/holder-tarjetero-2.webp","fotos/holder-tarjetero-3.webp","fotos/recolector-purga-2.png","fotos/soporte-portatil-2.png","fotos/soporte-portatil-3.png","fotos/soporte-portatil.png"],"autor":"jorm","autorUrl":"https://makerworld.com/en/models/3057744-wave-parametric-device-stand-1-4-slots","grupo":null,"version":null},{"id":"organizador-libros","nombre":"Lomo","sub":"Sujetalibros ondulado","cat":"Escritorio","desc":"Una onda que sujeta los libros por los dos lados. Tres alturas: para libretas, para libros y para los grandes.","precio":38000,"precioTxt":"$38.000","fotos":["fotos/organizador-libros.png","fotos/organizador-libros-2.webp","fotos/organizador-libros-3.png"],"autor":"Merilno3D","autorUrl":null,"grupo":null,"version":null},{"id":"florero-escandinavo","nombre":"Tallo","sub":"Florero acanalado","cat":"Plantas","desc":"Las lineas verticales lo hacen ver mas alto de lo que es. Aguanta flores secas sin agua y flores frescas con un frasco dentro.","precio":40500,"precioTxt":"$40.500","fotos":["fotos/florero-escandinavo.png","fotos/florero-escandinavo-2.webp","fotos/florero-escandinavo-3.webp"],"autor":"OskarEmde","autorUrl":null,"grupo":null,"version":null},{"id":"maceta-mini-8-6","nombre":"Brote","sub":"Macetas pequeñas","cat":"Plantas","desc":"Del tamaño justo para las suculentas y los esquejes que estan echando raiz. Con plato para que no moje el mueble.","precio":41000,"precioTxt":"$41.000","fotos":["fotos/maceta-mini-8-6.png","fotos/maceta-mini-8-6-2.webp","fotos/maceta-mini-8-6-3.webp"],"autor":"Dekora.3D","autorUrl":null,"grupo":null,"version":null},{"id":"caja-organizadora","nombre":"Casillero","sub":"Organizador de escritorio","cat":"Escritorio","desc":"Compartimentos de varios tamaños para marcadores, lapices y todo lo que no cabe en el portalapices. Se apoyan unos con otros.","precio":42000,"precioTxt":"$42.000","fotos":["fotos/caja-organizadora.png","fotos/caja-organizadora-2.png","fotos/caja-organizadora-3.png"],"autor":"windko 3D","autorUrl":null,"grupo":null,"version":null},{"id":"dispensador-huevos","nombre":"Rodadero","sub":"Dispensador de huevos","cat":"Cocina","desc":"Trece huevos en la encimera, siempre a la mano. Se cargan por arriba y bajan rodando solos, asi siempre sale primero el mas viejo.","precio":53500,"precioTxt":"$53.500","fotos":["fotos/dispensador-huevos-2.webp","fotos/dispensador-huevos.webp","fotos/organizador-libros-2.webp","fotos/organizador-libros-3.png"],"autor":"Harry (@imlostau)","autorUrl":"https://makerworld.com/models/1454966","grupo":null,"version":null},{"id":"dsipensador-toallas","nombre":"Dispensa","sub":"Dispensadores de pared","cat":"Baño","desc":"Para las bolsas del mercado, los pañuelos y los copitos. Van pegados a la pared o dentro del mueble, y se saca de a uno.","precio":62500,"precioTxt":"$62.500","fotos":["fotos/dsipensador-toallas.png","fotos/dsipensador-toallas-2.webp","fotos/dsipensador-toallas-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"soporte-toallas-cocina","nombre":"Rollo","sub":"Portarrollos de cocina","cat":"Cocina","desc":"El rollo de toallas queda de pie y se corta con una mano: la base pesa lo suficiente para no irse detras del papel.","precio":80000,"precioTxt":"$80.000","fotos":["fotos/soporte-toallas-cocina.png","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"],"autor":"Kien Designs","autorUrl":null,"grupo":null,"version":null},{"id":"animalito-abeja-tejida-llavero","nombre":"Abeja tejida · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un abeja con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 39 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":12500,"precioTxt":"$12.500","fotos":["fotos/animalito-abeja-tejida-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2216866","grupo":"animalito-abeja-tejida","version":"Llavero"},{"id":"animalito-abeja-tejida","nombre":"Abeja tejida","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un abeja con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 32 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":12500,"precioTxt":"$12.500","fotos":["fotos/animalito-abeja-tejida.webp","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2216866","grupo":"animalito-abeja-tejida","version":"Normal"},{"id":"animalito-arana-articulada-tejida-llavero","nombre":"Araña articulada tejida · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un araña articulada con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 29 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":6000,"precioTxt":"$6.000","fotos":["fotos/animalito-arana-articulada-tejida-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1900222","grupo":"animalito-arana-articulada-tejida","version":"Llavero"},{"id":"animalito-arana-articulada-tejida","nombre":"Araña articulada tejida","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un araña articulada con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 22 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":6000,"precioTxt":"$6.000","fotos":["fotos/animalito-arana-articulada-tejida.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1900222","grupo":"animalito-arana-articulada-tejida","version":"Normal"},{"id":"animalito-ardilla-tejido-llavero","nombre":"Ardilla tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un ardilla con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 68 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":12000,"precioTxt":"$12.000","fotos":["fotos/animalito-ardilla-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1115047","grupo":"animalito-ardilla-tejido","version":"Llavero"},{"id":"animalito-ardilla-tejido","nombre":"Ardilla tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un ardilla con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 61 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":12000,"precioTxt":"$12.000","fotos":["fotos/animalito-ardilla-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1115047","grupo":"animalito-ardilla-tejido","version":"Normal"},{"id":"animalito-axolote-articulado-tejido-llavero","nombre":"Axolote Articulado Tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un axolote articulado con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 26 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-axolote-articulado-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1923531","grupo":"animalito-axolote-articulado-tejido","version":"Llavero"},{"id":"animalito-axolote-articulado-tejido","nombre":"Axolote Articulado Tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un axolote articulado con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 19 mm de alto y viene en 5 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-axolote-articulado-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1923531","grupo":"animalito-axolote-articulado-tejido","version":"Normal"},{"id":"animalito-axolotl-tejido-llavero","nombre":"Axolotl tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un axolotl con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 32 mm de alto y viene en 6 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":10000,"precioTxt":"$10.000","fotos":["fotos/animalito-axolotl-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1262519","grupo":"animalito-axolotl-tejido","version":"Llavero"},{"id":"animalito-axolotl-tejido","nombre":"Axolotl tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un axolotl con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 25 mm de alto y viene en 6 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":10000,"precioTxt":"$10.000","fotos":["fotos/animalito-axolotl-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1262519","grupo":"animalito-axolotl-tejido","version":"Normal"},{"id":"animalito-ballena-tejida-llavero","nombre":"Ballena tejida · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un ballena con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 57 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":16500,"precioTxt":"$16.500","fotos":["fotos/animalito-ballena-tejida-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1374179","grupo":"animalito-ballena-tejida","version":"Llavero"},{"id":"animalito-ballena-tejida","nombre":"Ballena tejida","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un ballena con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 50 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":16000,"precioTxt":"$16.000","fotos":["fotos/animalito-ballena-tejida.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1374179","grupo":"animalito-ballena-tejida","version":"Normal"},{"id":"animalito-burro-tejido-llavero","nombre":"Burro Tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un burro con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 78 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":11000,"precioTxt":"$11.000","fotos":["fotos/animalito-burro-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2474104","grupo":"animalito-burro-tejido","version":"Llavero"},{"id":"animalito-burro-tejido","nombre":"Burro Tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un burro con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 71 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":11000,"precioTxt":"$11.000","fotos":["fotos/animalito-burro-tejido.webp","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2474104","grupo":"animalito-burro-tejido","version":"Normal"},{"id":"animalito-caballo-tejido-llavero","nombre":"Caballo tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un caballo con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 73 mm de alto y viene en 10 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":14500,"precioTxt":"$14.500","fotos":["fotos/animalito-caballo-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1549806","grupo":"animalito-caballo-tejido","version":"Llavero"},{"id":"animalito-caballo-tejido","nombre":"Caballo tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un caballo con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 66 mm de alto y viene en 10 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":14000,"precioTxt":"$14.000","fotos":["fotos/animalito-caballo-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1549806","grupo":"animalito-caballo-tejido","version":"Normal"},{"id":"animalito-cabra-tejida-llavero","nombre":"Cabra Tejida · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un cabra con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 66 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":10000,"precioTxt":"$10.000","fotos":["fotos/animalito-cabra-tejida-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1735679","grupo":"animalito-cabra-tejida","version":"Llavero"},{"id":"animalito-cabra-tejida","nombre":"Cabra Tejida","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un cabra con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 59 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":10000,"precioTxt":"$10.000","fotos":["fotos/animalito-cabra-tejida.webp","fotos/soporte-toallas-cocina-2.png","fotos/soporte-toallas-cocina-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1735679","grupo":"animalito-cabra-tejida","version":"Normal"},{"id":"animalito-cangrejo-tejido-llavero","nombre":"Cangrejo tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un cangrejo con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 52 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":11000,"precioTxt":"$11.000","fotos":["fotos/animalito-cangrejo-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2880087","grupo":"animalito-cangrejo-tejido","version":"Llavero"},{"id":"animalito-cangrejo-tejido","nombre":"Cangrejo tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un cangrejo con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 45 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final.","precio":11000,"precioTxt":"$11.000","fotos":["fotos/animalito-cangrejo-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2880087","grupo":"animalito-cangrejo-tejido","version":"Normal"},{"id":"animalito-canguro-tejido-llavero","nombre":"Canguro tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un canguro con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 76 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":13500,"precioTxt":"$13.500","fotos":["fotos/animalito-canguro-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1428851","grupo":"animalito-canguro-tejido","version":"Llavero"},{"id":"animalito-canguro-tejido","nombre":"Canguro tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un canguro con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 69 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":13000,"precioTxt":"$13.000","fotos":["fotos/animalito-canguro-tejido.webp","fotos/portector-cable-ondulado-2.webp","fotos/portector-cable-ondulado-3.webp","fotos/protector-cable-estrella-2.png","fotos/protector-cable-estrella-3.png","fotos/soporte-celular-ondulado-2.png","fotos/soporte-celular-ondulado-3.png"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1428851","grupo":"animalito-canguro-tejido","version":"Normal"},{"id":"animalito-capibara-articulado-tejido-llavero","nombre":"Capibara Articulado Tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un capibara articulado con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 31 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/animalito-capibara-articulado-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1690296","grupo":"animalito-capibara-articulado-tejido","version":"Llavero"},{"id":"animalito-capibara-articulado-tejido","nombre":"Capibara Articulado Tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un capibara articulado con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 24 mm de alto y viene en 4 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":7000,"precioTxt":"$7.000","fotos":["fotos/animalito-capibara-articulado-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1690296","grupo":"animalito-capibara-articulado-tejido","version":"Normal"},{"id":"animalito-capibara-tejido-llavero","nombre":"Capibara tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un capibara con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 68 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-capibara-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2491045","grupo":"animalito-capibara-tejido","version":"Llavero"},{"id":"animalito-capibara-tejido","nombre":"Capibara tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un capibara con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 61 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":11500,"precioTxt":"$11.500","fotos":["fotos/animalito-capibara-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/2491045","grupo":"animalito-capibara-tejido","version":"Normal"},{"id":"animalito-elefante-tejido-llavero","nombre":"Elefante tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un elefante con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 67 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":14000,"precioTxt":"$14.000","fotos":["fotos/animalito-elefante-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1060702","grupo":"animalito-elefante-tejido","version":"Llavero"},{"id":"animalito-elefante-tejido","nombre":"Elefante tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un elefante con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 60 mm de alto y viene en 2 piezas (cuerpo y detalles), cada una en su color; los detalles se pegan al final.","precio":13500,"precioTxt":"$13.500","fotos":["fotos/animalito-elefante-tejido.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1060702","grupo":"animalito-elefante-tejido","version":"Normal"},{"id":"animalito-serpiente-tejido-llavero","nombre":"Serpiente tejido · llavero","sub":"Con argollita para las llaves","cat":"Animalitos tejidos","desc":"Un serpiente con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 57 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final. Lleva una argollita impresa en la cabeza, de una sola pieza con el cuerpo: no es un gancho pegado, no se suelta.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-serpiente-tejido-llavero.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1040315","grupo":"animalito-serpiente-tejido","version":"Llavero"},{"id":"animalito-serpiente-tejido","nombre":"Serpiente tejido","sub":"Animalito tejido","cat":"Animalitos tejidos","desc":"Un serpiente con textura de punto, impreso en 3D capa a capa: no lleva hilo ni costuras. Mide unos 50 mm de alto y viene en 3 piezas (cuerpo, ojos y detalles), cada una en su color; los detalles se pegan al final.","precio":7500,"precioTxt":"$7.500","fotos":["fotos/animalito-serpiente-tejido.webp","fotos/estante-de-pared-y-llavero-2.webp","fotos/estante-de-pared-y-llavero-3.webp"],"autor":"Smoggy3D","autorUrl":"https://makerworld.com/models/1040315","grupo":"animalito-serpiente-tejido","version":"Normal"},{"id":"decoracion-flores-1","nombre":"DecoracióN Flores 1","sub":"","cat":"Otros","desc":"","precio":8000,"precioTxt":"$8.000","fotos":["fotos/decoracion-flores-1.png","fotos/decoracion-flores-1-2.webp","fotos/decoracion-flores-1-3.webp"],"autor":"CityCustoms3D","autorUrl":null,"grupo":null,"version":null},{"id":"reposa-cuchara-y-tapa","nombre":"Reposa Cuchara Y Tapa","sub":"","cat":"Cocina","desc":"","precio":33500,"precioTxt":"$33.500","fotos":["fotos/reposa-cuchara-y-tapa.png","fotos/reposa-cuchara-y-tapa-2.webp","fotos/reposa-cuchara-y-tapa-3.png"],"autor":null,"autorUrl":null,"grupo":null,"version":null},{"id":"estante-de-pared-y-llavero","nombre":"Estante De Pared Y Llavero","sub":"","cat":"Organización","desc":"","precio":39000,"precioTxt":"$39.000","fotos":["fotos/estante-de-pared-y-llavero.png","fotos/estante-de-pared-y-llavero-2.webp","fotos/estante-de-pared-y-llavero-3.webp"],"autor":null,"autorUrl":null,"grupo":null,"version":null}];
   const COLORES = [{"nombre":"Negro","hex":"#1C1B1A"},{"nombre":"Blanco","hex":"#F5F1EA"},{"nombre":"Gris","hex":"#8A827A"}];
   const WHATSAPP = "573000034449";
 
@@ -983,6 +1185,10 @@
     $('#f-desc').textContent = p.desc;
     $('#f-desc').style.display = p.desc ? '' : 'none';
     $('#f-precio').textContent = p.precioTxt;
+    const hermanas = p.grupo ? PIEZAS.filter(x => x.grupo === p.grupo) : [p];
+    $('#f-bloque-version').hidden = hermanas.length < 2;
+    $('#f-versiones').innerHTML = hermanas.length < 2 ? '' : hermanas.map(v =>
+      `<button class="opcion" aria-pressed="${v.id === p.id}" data-ver="${v.id}">${v.version || 'Normal'} · ${v.precioTxt}</button>`).join('');
     $('#f-cuantas').value = 1;
     $('#f-autor').innerHTML = p.autor
       ? 'Diseño de ' + (p.autorUrl ? `<a href="${p.autorUrl}" target="_blank" rel="noopener">${p.autor}</a>` : p.autor) : '';
@@ -997,7 +1203,18 @@
   function cerrar() { caja.hidden = true; actual = null; document.body.style.overflow = ''; }
 
   document.getElementById('rejilla').addEventListener('click', (e) => {
+    const b = e.target.closest('.ver');
+    if (b) {
+      const art = b.closest('.pieza');
+      art.dataset.id = b.dataset.id;
+      for (const x of art.querySelectorAll('.ver')) x.classList.toggle('on', x === b);
+      art.querySelector('.precio').textContent = b.dataset.precio;
+      return;                                   // elegir version no abre la ficha
+    }
     const p = e.target.closest('.pieza'); if (p) abrir(p.dataset.id);
+  });
+  $('#f-versiones').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ver]'); if (b) abrir(b.dataset.ver);
   });
   document.getElementById('rejilla').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;

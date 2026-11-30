@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T01:39:54.764Z",
+  "generado": "2026-11-30T02:44:29.052Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -189,6 +189,12 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-abeja-tejida-llavero",
+      "nombre": "Abeja tejida · llavero",
+      "precio": 12500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-abeja-tejida",
       "nombre": "Abeja tejida",
       "precio": 12500,
@@ -196,7 +202,7 @@
     },
     {
       "id": "animalito-arana-articulada-tejida-llavero",
-      "nombre": "Araña articulada tejida - llavero",
+      "nombre": "Araña articulada tejida · llavero",
       "precio": 6000,
       "licencia": "por-confirmar"
     },
@@ -207,8 +213,140 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-ardilla-tejido-llavero",
+      "nombre": "Ardilla tejido · llavero",
+      "precio": 12000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-ardilla-tejido",
+      "nombre": "Ardilla tejido",
+      "precio": 12000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-axolote-articulado-tejido-llavero",
+      "nombre": "Axolote Articulado Tejido · llavero",
+      "precio": 7500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-axolote-articulado-tejido",
+      "nombre": "Axolote Articulado Tejido",
+      "precio": 7500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-axolotl-tejido-llavero",
+      "nombre": "Axolotl tejido · llavero",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-axolotl-tejido",
+      "nombre": "Axolotl tejido",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-ballena-tejida-llavero",
+      "nombre": "Ballena tejida · llavero",
+      "precio": 16500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-ballena-tejida",
+      "nombre": "Ballena tejida",
+      "precio": 16000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-burro-tejido-llavero",
+      "nombre": "Burro Tejido · llavero",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-burro-tejido",
+      "nombre": "Burro Tejido",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-caballo-tejido-llavero",
+      "nombre": "Caballo tejido · llavero",
+      "precio": 14500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-caballo-tejido",
+      "nombre": "Caballo tejido",
+      "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cabra-tejida-llavero",
+      "nombre": "Cabra Tejida · llavero",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cabra-tejida",
+      "nombre": "Cabra Tejida",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cangrejo-tejido-llavero",
+      "nombre": "Cangrejo tejido · llavero",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cangrejo-tejido",
+      "nombre": "Cangrejo tejido",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-canguro-tejido-llavero",
+      "nombre": "Canguro tejido · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-canguro-tejido",
+      "nombre": "Canguro tejido",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-capibara-articulado-tejido-llavero",
+      "nombre": "Capibara Articulado Tejido · llavero",
+      "precio": 7000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-capibara-articulado-tejido",
+      "nombre": "Capibara Articulado Tejido",
+      "precio": 7000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-capibara-tejido-llavero",
+      "nombre": "Capibara tejido · llavero",
+      "precio": 7500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-capibara-tejido",
+      "nombre": "Capibara tejido",
+      "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-elefante-tejido-llavero",
-      "nombre": "Elefante tejido - llavero",
+      "nombre": "Elefante tejido · llavero",
       "precio": 14000,
       "licencia": "por-confirmar"
     },
@@ -220,7 +358,7 @@
     },
     {
       "id": "animalito-serpiente-tejido-llavero",
-      "nombre": "Serpiente tejido - llavero",
+      "nombre": "Serpiente tejido · llavero",
       "precio": 7500,
       "licencia": "por-confirmar"
     },
