@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T16:32:22.381Z",
+  "generado": "2026-11-30T16:53:13.878Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -221,7 +221,7 @@
     {
       "id": "animalito-ardilla-tejido",
       "nombre": "Ardilla tejido",
-      "precio": 12000,
+      "precio": 12500,
       "licencia": "por-confirmar"
     },
     {
@@ -927,6 +927,12 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-nutria-articulada-tejida-con-corazon-llavero",
+      "nombre": "Nutria articulada tejida con corazón · llavero",
+      "precio": 4000,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-narval-tejido-llavero",
       "nombre": "Narval tejido · llavero",
       "precio": 5000,
@@ -1433,7 +1439,7 @@
     {
       "id": "animalito-zorro-tejido",
       "nombre": "Zorro tejido",
-      "precio": 11500,
+      "precio": 14000,
       "licencia": "por-confirmar"
     },
     {
