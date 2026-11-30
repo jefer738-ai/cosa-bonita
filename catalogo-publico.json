@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T16:17:13.600Z",
+  "generado": "2026-11-30T16:32:22.381Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -1341,9 +1341,21 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-tigre-tejido-llavero",
+      "nombre": "Tigre Tejido · llavero",
+      "precio": 6500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-tigre-tejido",
       "nombre": "Tigre Tejido",
       "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-tortuga-tejida-llavero",
+      "nombre": "Tortuga tejida · llavero",
+      "precio": 5000,
       "licencia": "por-confirmar"
     },
     {
@@ -1353,15 +1365,33 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-unicornio-tejido-llavero",
+      "nombre": "Unicornio tejido · llavero",
+      "precio": 5500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-unicornio-tejido",
       "nombre": "Unicornio tejido",
       "precio": 38500,
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-vaca-de-las-tierras-altas-tejida-llavero",
+      "nombre": "Vaca de las Tierras Altas Tejida · llavero",
+      "precio": 6500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-vaca-de-las-tierras-altas-tejida",
       "nombre": "Vaca de las Tierras Altas Tejida",
       "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-vaca-tejido-llavero",
+      "nombre": "Vaca tejido · llavero",
+      "precio": 7000,
       "licencia": "por-confirmar"
     },
     {
@@ -1383,9 +1413,27 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-zorro-articulado-tejido-llavero",
+      "nombre": "Zorro articulado tejido · llavero",
+      "precio": 4000,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-zorro-articulado-tejido",
       "nombre": "Zorro articulado tejido",
       "precio": 7000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-zorro-tejido-llavero",
+      "nombre": "Zorro tejido · llavero",
+      "precio": 6500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-zorro-tejido",
+      "nombre": "Zorro tejido",
+      "precio": 11500,
       "licencia": "por-confirmar"
     },
     {
