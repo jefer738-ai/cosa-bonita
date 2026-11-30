@@ -85,6 +85,9 @@
   /* --- la ficha de la pieza --- */
   .pieza{cursor:pointer}
   .pieza:focus-visible{outline:2px solid var(--terracota);outline-offset:2px}
+  .carrito-como{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}
+  .carrito-como label{font-size:12.5px;color:var(--suave)}
+  .carrito-detalle{font-size:12.5px;color:var(--suave);margin:2px 0 0;line-height:1.45}
   .medidas{font-size:12.5px;color:var(--suave);margin:2px 0 6px;letter-spacing:.2px}
   .versiones{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
   .versiones .ver{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;
@@ -1342,6 +1345,11 @@
       <div class="carrito-total" id="carrito-total"></div>
       <p class="carrito-envio">El envío se cotiza aparte según la ciudad. Te lo confirmo antes de cobrar.</p>
       <p class="carrito-aviso" id="carrito-aviso"></p>
+      <div class="carrito-como">
+        <label>¿Cómo prefieres pagar?</label>
+        <div class="opciones" id="carrito-metodos"><button type="button" class="opcion" aria-pressed="true" data-metodo="Tarjeta, PSE o Nequi">Tarjeta, PSE o Nequi</button><button type="button" class="opcion" aria-pressed="false" data-metodo="Acordarlo por el chat">Acordarlo por el chat</button></div>
+        <p class="carrito-detalle" id="carrito-detalle"></p>
+      </div>
       
       <a id="carrito-whatsapp" target="_blank" rel="noopener">Acordarlo por WhatsApp</a>
       

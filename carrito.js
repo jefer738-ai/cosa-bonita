@@ -44,7 +44,35 @@
   var boton = $('#carrito-boton'), fondo = $('#carrito'), lista = $('#carrito-lista');
   var elTotal = $('#carrito-total'), elAviso = $('#carrito-aviso');
   var elPagar = $('#carrito-pagar'), elWa = $('#carrito-whatsapp');
+  var elMetodos = $('#carrito-metodos'), elDetalle = $('#carrito-detalle');
   if (!boton || !fondo) return;
+
+  // Como quiere pagar el cliente. Va en el mensaje de WhatsApp para que el
+  // pedido llegue ya con esa decision tomada.
+  var MANUALES = PAGOS.manuales || [];
+  var metodo = MANUALES.length ? MANUALES[0].titulo : '';
+  function pintarMetodo() {
+    if (!elMetodos) return;
+    var botones = elMetodos.querySelectorAll('[data-metodo]');
+    for (var i = 0; i < botones.length; i++) {
+      botones[i].setAttribute('aria-pressed', botones[i].dataset.metodo === metodo);
+    }
+    var m = null;
+    for (var j = 0; j < MANUALES.length; j++) if (MANUALES[j].titulo === metodo) m = MANUALES[j];
+    if (elDetalle) {
+      elDetalle.textContent = m ? [m.detalle, m.datos].filter(Boolean).join(' ') : '';
+      elDetalle.style.display = elDetalle.textContent ? '' : 'none';
+    }
+  }
+  if (elMetodos) {
+    elMetodos.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-metodo]');
+      if (!b) return;
+      metodo = b.dataset.metodo;
+      pintarMetodo();
+      pintar();
+    });
+  }
 
   function pintar() {
     var n = totalPiezas();
@@ -92,6 +120,11 @@
     });
     L.push('');
     L.push('Total: ' + pesos(totalPesos()));
+    // COMO QUIERE PAGAR (2026-11-30, idea del usuario): el pedido llega por
+    // WhatsApp y, si eligio tarjeta, el le manda despues el link de pago de
+    // Wompi. Asi no hace falta servidor ninguno, y el cliente ya dice en el
+    // primer mensaje que espera recibir.
+    if (metodo) L.push('Pagar con: ' + metodo);
     if (PAGOS.envio && PAGOS.envio.nota) L.push('(' + PAGOS.envio.nota + ')');
     return L.join('\n');
   }
@@ -170,5 +203,6 @@
   if (elPagar) elPagar.addEventListener('click', pagar);
 
   window.Carrito = { agregar: agregar, abrir: abrir, cerrar: cerrar, pintar: pintar };
+  pintarMetodo();
   pintar();
 })();
