@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T02:51:50.644Z",
+  "generado": "2026-11-30T03:01:16.807Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -375,6 +375,12 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-cocodrilo-articulado-de-tejido-llavero",
+      "nombre": "Cocodrilo Articulado de Tejido · llavero",
+      "precio": 6500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-cocodrilo-articulado-de-tejido",
       "nombre": "Cocodrilo Articulado de Tejido",
       "precio": 6500,
@@ -387,9 +393,21 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-cocodrilo-tejido-llavero",
+      "nombre": "Cocodrilo tejido · llavero",
+      "precio": 14000,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-elefante-tejido",
       "nombre": "Elefante tejido",
       "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cocodrilo-tejido",
+      "nombre": "Cocodrilo tejido",
+      "precio": 14000,
       "licencia": "por-confirmar"
     },
     {
@@ -399,9 +417,63 @@
       "licencia": "por-confirmar"
     },
     {
+      "id": "animalito-conejillo-de-indias-tejido-llavero",
+      "nombre": "Conejillo de Indias tejido · llavero",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
       "id": "animalito-serpiente-tejido",
       "nombre": "Serpiente tejido",
       "precio": 7500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-conejillo-de-indias-tejido",
+      "nombre": "Conejillo de Indias tejido",
+      "precio": 13500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-conejo-articulado-tejido-llavero",
+      "nombre": "Conejo Articulado Tejido · llavero",
+      "precio": 7000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-conejo-articulado-tejido",
+      "nombre": "Conejo Articulado Tejido",
+      "precio": 7000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "pieza-cuadros-flores-1-1",
+      "nombre": "Cuadros Flores · diseño 1",
+      "precio": 11000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "pieza-cuadros-flores-1-2",
+      "nombre": "Cuadros Flores · diseño 2",
+      "precio": 9500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "pieza-cuadros-flores-1-3",
+      "nombre": "Cuadros Flores · diseño 3",
+      "precio": 12000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "pieza-cuadros-flores-1-4",
+      "nombre": "Cuadros Flores · diseño 4",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "pieza-cuadros-flores-1-juego",
+      "nombre": "Cuadros Flores · juego de 4",
+      "precio": 35000,
       "licencia": "por-confirmar"
     },
     {
