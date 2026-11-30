@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T02:44:29.052Z",
+  "generado": "2026-11-30T02:51:50.644Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -335,13 +335,49 @@
     {
       "id": "animalito-capibara-tejido-llavero",
       "nombre": "Capibara tejido · llavero",
-      "precio": 7500,
+      "precio": 11500,
       "licencia": "por-confirmar"
     },
     {
       "id": "animalito-capibara-tejido",
       "nombre": "Capibara tejido",
       "precio": 11500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-caracol-calabaza-de-halloween-tejido-llavero",
+      "nombre": "Caracol Calabaza de Halloween Tejido · llavero",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-caracol-calabaza-de-halloween-tejido",
+      "nombre": "Caracol Calabaza de Halloween Tejido",
+      "precio": 13000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-caracol-de-san-valentin-tejido-a-ganchillo-llavero",
+      "nombre": "Caracol de San Valentín tejido a ganchillo · llavero",
+      "precio": 10500,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-caracol-de-san-valentin-tejido-a-ganchillo",
+      "nombre": "Caracol de San Valentín tejido a ganchillo",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cerdo-tejido",
+      "nombre": "Cerdo tejido",
+      "precio": 10000,
+      "licencia": "por-confirmar"
+    },
+    {
+      "id": "animalito-cocodrilo-articulado-de-tejido",
+      "nombre": "Cocodrilo Articulado de Tejido",
+      "precio": 6500,
       "licencia": "por-confirmar"
     },
     {

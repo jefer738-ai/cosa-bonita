@@ -131,8 +131,17 @@
         }),
       }),
     }).then(function (r) {
-      return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      // Si no hay funcion de pago detras, la respuesta NO es JSON: es la pagina
+      // 404 en HTML del hosting, y `r.json()` reventaba con «Unexpected token
+      // '<'» delante del cliente (2026-11-30). El cliente no tiene por que leer
+      // eso: se le dice en cristiano y se le deja el camino del chat.
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (err) { j = null; }
+        return { ok: r.ok, j: j, sinServidor: j === null };
+      });
     }).then(function (r) {
+      if (r.sinServidor) throw new Error('El pago con tarjeta todavía no está activo.');
       if (!r.ok || !r.j || !r.j.url) throw new Error((r.j && r.j.mensaje) || 'No se pudo abrir el pago.');
       location.href = r.j.url;
     }).catch(function (e) {
