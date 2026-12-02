@@ -1,1464 +1,1866 @@
 {
-  "generado": "2026-11-30T19:33:29.369Z",
+  "generado": "2026-12-02T07:39:52.700Z",
   "moneda": "COP",
   "piezas": [
     {
       "id": "portector-cable-ondulado",
       "nombre": "Rizo",
       "precio": 3500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "cadena-llavero",
-      "nombre": "Eslabon",
-      "precio": 3500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "protector-cable-estrella",
       "nombre": "Estrella",
       "precio": 7000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "colgador-bloqueo-automatico",
       "nombre": "Muelle",
       "precio": 7000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "colgador-con-tornillo",
       "nombre": "Firme",
       "precio": 7000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "protector-cable-nube",
       "nombre": "Nube",
       "precio": 4000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "exprimidor-de-crema",
       "nombre": "Rodillo",
       "precio": 5000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "soporte-celular-ondulado",
       "nombre": "Onda",
       "precio": 6000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "carreta-cinta-metrica",
       "nombre": "Vuelta",
       "precio": 6500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "llavero-3-en-1",
       "nombre": "Trio",
       "precio": 6500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "holder-tarjetero",
       "nombre": "Cartera",
       "precio": 8500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "organizador-cable-usb",
       "nombre": "Carrete",
       "precio": 9000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "plato-burbujeante",
       "nombre": "Burbujas",
       "precio": 9000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "bandeja-ovalada",
       "nombre": "Ovalo",
       "precio": 13000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "porta-esponja",
-      "nombre": "Escurre",
-      "precio": 14500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "reno-crochet",
       "nombre": "Reno",
       "precio": 21500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "portacable-oreo",
-      "nombre": "Galleta",
-      "precio": 15000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "bandeja-japandi",
       "nombre": "Calma",
       "precio": 18000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "trampa-moscas",
-      "nombre": "Trampa",
-      "precio": 19500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "caja-pilas-aa",
       "nombre": "Reserva",
       "precio": 22000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "llavero-soporte",
-      "nombre": "Bolsillo",
-      "precio": 24000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "organizador-tapas",
-      "nombre": "Abanico",
-      "precio": 27000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "auto-lavador",
-      "nombre": "Remolino",
-      "precio": 28000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "soporte-portatil",
       "nombre": "Ola",
       "precio": 37000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "organizador-libros",
       "nombre": "Lomo",
       "precio": 38000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "florero-escandinavo",
       "nombre": "Tallo",
       "precio": 40500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "maceta-mini-8-6",
       "nombre": "Brote",
       "precio": 41000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "caja-organizadora",
-      "nombre": "Casillero",
-      "precio": 42000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "dispensador-huevos",
-      "nombre": "Rodadero",
-      "precio": 53500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "dsipensador-toallas",
-      "nombre": "Dispensa",
-      "precio": 62500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "soporte-toallas-cocina",
-      "nombre": "Rollo",
-      "precio": 80000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-abeja-tejida-llavero",
-      "nombre": "Abeja tejida · llavero",
-      "precio": 4500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "animalito-abeja-tejida",
       "nombre": "Abeja tejida",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-arana-articulada-tejida-llavero",
-      "nombre": "Araña articulada tejida · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-abeja-tejida-ojal",
+      "nombre": "Abeja tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-aguila-tejida",
+      "nombre": "Águila Tejida",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-aguila-tejida-ojal",
+      "nombre": "Águila Tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-arana-articulada-tejida",
       "nombre": "Araña articulada tejida",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-ardilla-tejido-llavero",
-      "nombre": "Ardilla tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-alce-tejido",
+      "nombre": "Alce tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-alce-tejido-ojal",
+      "nombre": "Alce tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-ardilla-tejido",
       "nombre": "Ardilla tejido",
-      "precio": 15000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-axolote-articulado-tejido-llavero",
-      "nombre": "Axolote Articulado Tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-arana-articulada-tejida-ojal",
+      "nombre": "Araña articulada tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-axolote-articulado-tejido",
       "nombre": "Axolote Articulado Tejido",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-axolotl-tejido-llavero",
-      "nombre": "Axolotl tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-ardilla-tejido-ojal",
+      "nombre": "Ardilla tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-axolotl-tejido",
       "nombre": "Axolotl tejido",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-ballena-tejida-llavero",
-      "nombre": "Ballena tejida · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-axolote-articulado-tejido-ojal",
+      "nombre": "Axolote Articulado Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-ballena-tejida",
       "nombre": "Ballena tejida",
-      "precio": 16000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-burro-tejido-llavero",
-      "nombre": "Burro Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-axolotl-tejido-ojal",
+      "nombre": "Axolotl tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-burro-tejido",
       "nombre": "Burro Tejido",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-caballo-tejido-llavero",
-      "nombre": "Caballo tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-ballena-tejida-ojal",
+      "nombre": "Ballena tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-caballo-tejido",
       "nombre": "Caballo tejido",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-cabra-tejida-llavero",
-      "nombre": "Cabra Tejida · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-burro-tejido-ojal",
+      "nombre": "Burro Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-cabra-tejida",
       "nombre": "Cabra Tejida",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-cangrejo-tejido-llavero",
-      "nombre": "Cangrejo tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-caballito-de-mar-tejido",
+      "nombre": "Caballito de mar tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-caballito-de-mar-tejido-ojal",
+      "nombre": "Caballito de mar tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-cangrejo-tejido",
       "nombre": "Cangrejo tejido",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-canguro-tejido-llavero",
-      "nombre": "Canguro tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-caballo-tejido-ojal",
+      "nombre": "Caballo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-canguro-tejido",
       "nombre": "Canguro tejido",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-capibara-articulado-tejido-llavero",
-      "nombre": "Capibara Articulado Tejido · llavero",
-      "precio": 4500,
-      "licencia": "por-confirmar"
+      "id": "animalito-cabra-tejida-ojal",
+      "nombre": "Cabra Tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-capibara-articulado-tejido",
       "nombre": "Capibara Articulado Tejido",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-capibara-tejido-llavero",
-      "nombre": "Capibara tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-calabaza-jack-o-lantern-de-gato-tejida-halloween",
+      "nombre": "Calabaza Jack-O-Lantern de gato tejida - Halloween",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-calabaza-jack-o-lantern-de-gato-tejida-halloween-ojal",
+      "nombre": "Calabaza Jack-O-Lantern de gato tejida - Halloween · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-capibara-tejido",
       "nombre": "Capibara tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-caracol-calabaza-de-halloween-tejido-llavero",
-      "nombre": "Caracol Calabaza de Halloween Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-camaleon-tejido",
+      "nombre": "Camaleón tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-camaleon-tejido-ojal",
+      "nombre": "Camaleón tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-caracol-calabaza-de-halloween-tejido",
       "nombre": "Caracol Calabaza de Halloween Tejido",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-caracol-de-san-valentin-tejido-a-ganchillo-llavero",
-      "nombre": "Caracol de San Valentín tejido a ganchillo · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-camello-tejido",
+      "nombre": "Camello Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-camello-tejido-ojal",
+      "nombre": "Camello Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-caracol-de-san-valentin-tejido-a-ganchillo",
       "nombre": "Caracol de San Valentín tejido a ganchillo",
-      "precio": 10000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-cerdo-tejido-llavero",
-      "nombre": "Cerdo tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-cerdo-tejido",
       "nombre": "Cerdo tejido",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-cocodrilo-articulado-de-tejido-llavero",
-      "nombre": "Cocodrilo Articulado de Tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-cangrejo-tejido-ojal",
+      "nombre": "Cangrejo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-cocodrilo-articulado-de-tejido",
       "nombre": "Cocodrilo Articulado de Tejido",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-elefante-tejido-llavero",
-      "nombre": "Elefante tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-cocodrilo-tejido-llavero",
-      "nombre": "Cocodrilo tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-canguro-tejido-ojal",
+      "nombre": "Canguro tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-elefante-tejido",
       "nombre": "Elefante tejido",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-cocodrilo-tejido",
       "nombre": "Cocodrilo tejido",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-serpiente-tejido-llavero",
-      "nombre": "Serpiente tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-conejillo-de-indias-tejido-llavero",
-      "nombre": "Conejillo de Indias tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-capibara-articulado-tejido-ojal",
+      "nombre": "Capibara Articulado Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-serpiente-tejido",
       "nombre": "Serpiente tejido",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejillo-de-indias-tejido",
       "nombre": "Conejillo de Indias tejido",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-conejo-articulado-tejido-llavero",
-      "nombre": "Conejo Articulado Tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-capibara-tejido-ojal",
+      "nombre": "Capibara tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejo-articulado-tejido",
       "nombre": "Conejo Articulado Tejido",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-conejo-de-pascua-tejido-llavero",
-      "nombre": "Conejo de Pascua tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-caracol-calabaza-de-halloween-tejido-ojal",
+      "nombre": "Caracol Calabaza de Halloween Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejo-de-pascua-tejido",
       "nombre": "Conejo de Pascua tejido",
-      "precio": 9500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-conejo-tejido-con-corazon-pascua-llavero",
-      "nombre": "Conejo tejido con corazón - Pascua · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-caracol-de-san-valentin-tejido-a-ganchillo-ojal",
+      "nombre": "Caracol de San Valentín tejido a ganchillo · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-castor-tejido",
+      "nombre": "Castor tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejo-tejido-con-corazon-pascua",
       "nombre": "Conejo tejido con corazón - Pascua",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-conejo-tejido-con-huevo-de-pascua-llavero",
-      "nombre": "Conejo Tejido con Huevo de Pascua · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "pieza-cuadros-flores-1-1",
-      "nombre": "Cuadros Flores · diseño 1",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "id": "animalito-castor-tejido-ojal",
+      "nombre": "Castor tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejo-tejido-con-huevo-de-pascua",
       "nombre": "Conejo Tejido con Huevo de Pascua",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "pieza-cuadros-flores-1-2",
-      "nombre": "Cuadros Flores · diseño 2",
-      "precio": 9500,
-      "licencia": "por-confirmar"
+      "id": "animalito-cerdo-tejido-ojal",
+      "nombre": "Cerdo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-conejo-tejido-con-zanahoria-pascua-llavero",
-      "nombre": "Conejo tejido con zanahoria - Pascua · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "pieza-cuadros-flores-1-3",
-      "nombre": "Cuadros Flores · diseño 3",
-      "precio": 12000,
-      "licencia": "por-confirmar"
+      "id": "animalito-cisne-tejido",
+      "nombre": "Cisne tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejo-tejido-con-zanahoria-pascua",
       "nombre": "Conejo tejido con zanahoria - Pascua",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "pieza-cuadros-flores-1-4",
-      "nombre": "Cuadros Flores · diseño 4",
-      "precio": 10500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-conejo-tejido-pascua-llavero",
-      "nombre": "Conejo tejido - Pascua · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-cisne-tejido-ojal",
+      "nombre": "Cisne tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "pieza-cuadros-flores-1-juego",
       "nombre": "Cuadros Flores · juego de 4",
       "precio": 35000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-delfin-tejido-llavero",
-      "nombre": "Delfín tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-cocodrilo-articulado-de-tejido-ojal",
+      "nombre": "Cocodrilo Articulado de Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-conejo-tejido-pascua",
       "nombre": "Conejo tejido - Pascua",
-      "precio": 12000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-delfin-tejido",
       "nombre": "Delfín tejido",
-      "precio": 10500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-dinosaurio-estegosaurio-tejido-llavero",
-      "nombre": "Dinosaurio Estegosaurio Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-cocodrilo-tejido-ojal",
+      "nombre": "Cocodrilo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-dinosaurio-estegosaurio-tejido",
       "nombre": "Dinosaurio Estegosaurio Tejido",
-      "precio": 9500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-dinosaurio-t-rex-tejido-llavero",
-      "nombre": "Dinosaurio T-Rex tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-conejillo-de-indias-tejido-ojal",
+      "nombre": "Conejillo de Indias tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-dinosaurio-t-rex-tejido",
       "nombre": "Dinosaurio T-Rex tejido",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-dinosaurio-triceratops-tejido-llavero",
-      "nombre": "Dinosaurio Triceratops Tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-conejo-articulado-tejido-ojal",
+      "nombre": "Conejo Articulado Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-dinosaurio-triceratops-tejido",
       "nombre": "Dinosaurio Triceratops Tejido",
-      "precio": 12000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-dragon-tejido-llavero",
-      "nombre": "Dragón tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-conejo-de-pascua-tejido-ojal",
+      "nombre": "Conejo de Pascua tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-dragon-tejido",
       "nombre": "Dragón tejido",
-      "precio": 15000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-elefante-articulado-tejido-flexible-para-llavero-llavero",
-      "nombre": "Elefante articulado tejido flexible para llavero · llavero",
-      "precio": 4500,
-      "licencia": "por-confirmar"
+      "id": "animalito-conejo-tejido-con-corazon-pascua-ojal",
+      "nombre": "Conejo tejido con corazón - Pascua · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-elefante-articulado-tejido-flexible-para-llavero",
       "nombre": "Elefante articulado tejido flexible para llavero",
-      "precio": 8000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-elefante-tejido-soplando-corazon-dia-de-san-valentin-llavero",
-      "nombre": "Elefante tejido soplando corazón - Día de San Valentín · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "id": "animalito-conejo-tejido-con-huevo-de-pascua-ojal",
+      "nombre": "Conejo Tejido con Huevo de Pascua · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-conejo-tejido-con-zanahoria-pascua-ojal",
+      "nombre": "Conejo tejido con zanahoria - Pascua · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-elefante-tejido-soplando-corazon-dia-de-san-valentin",
       "nombre": "Elefante tejido soplando corazón - Día de San Valentín",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-erizo-tejido-llavero",
-      "nombre": "Erizo Tejido · llavero",
-      "precio": 8000,
-      "licencia": "por-confirmar"
+      "id": "animalito-conejo-tejido-pascua-ojal",
+      "nombre": "Conejo tejido - Pascua · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-erizo-tejido",
       "nombre": "Erizo Tejido",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-fantasma-de-gato-tejido-de-halloween-llavero",
-      "nombre": "Fantasma de gato tejido de Halloween · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-cuervo-tejido",
+      "nombre": "Cuervo Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-cuervo-tejido-ojal",
+      "nombre": "Cuervo Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-fantasma-de-gato-tejido-de-halloween",
       "nombre": "Fantasma de gato tejido de Halloween",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-flamenco-tejido-llavero",
-      "nombre": "Flamenco Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-delfin-articulado-tejido",
+      "nombre": "Delfín Articulado Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-delfin-articulado-tejido-ojal",
+      "nombre": "Delfín Articulado Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-flamenco-tejido",
       "nombre": "Flamenco Tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-foca-tejido-llavero",
-      "nombre": "Foca tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-delfin-tejido-ojal",
+      "nombre": "Delfín tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-foca-tejido",
       "nombre": "Foca tejido",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-ganso-tejido-llavero",
-      "nombre": "Ganso Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-dinosaurio-estegosaurio-tejido-ojal",
+      "nombre": "Dinosaurio Estegosaurio Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-ganso-tejido",
       "nombre": "Ganso Tejido",
-      "precio": 9500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-gato-articulado-tejido-llavero",
-      "nombre": "Gato articulado tejido · llavero",
-      "precio": 4500,
-      "licencia": "por-confirmar"
+      "id": "animalito-dinosaurio-t-rex-tejido-ojal",
+      "nombre": "Dinosaurio T-Rex tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-gato-articulado-tejido",
       "nombre": "Gato articulado tejido",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-gato-tejido-llavero",
-      "nombre": "Gato tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-dinosaurio-triceratops-tejido-ojal",
+      "nombre": "Dinosaurio Triceratops Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-gato-tejido",
       "nombre": "Gato tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-gato-tejido-con-corazon-dia-de-san-valentin-llavero",
-      "nombre": "Gato tejido con Corazón - Día de San Valentín · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-dragon-tejido-ojal",
+      "nombre": "Dragón tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-gato-tejido-con-corazon-dia-de-san-valentin",
       "nombre": "Gato tejido con Corazón - Día de San Valentín",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-gato-tejido-con-gorro-de-papa-noel-navidad-llavero",
-      "nombre": "Gato tejido con Gorro de Papá Noel - Navidad · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-elefante-articulado-tejido-flexible-para-llavero-ojal",
+      "nombre": "Elefante articulado tejido flexible para llavero · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-gato-tejido-con-gorro-de-papa-noel-navidad",
       "nombre": "Gato tejido con Gorro de Papá Noel - Navidad",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-gato-tejido-en-calabaza-halloween-llavero",
-      "nombre": "Gato Tejido en Calabaza - Halloween · llavero",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "id": "animalito-elefante-tejido-ojal",
+      "nombre": "Elefante tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-gato-tejido-en-calabaza-halloween",
       "nombre": "Gato Tejido en Calabaza - Halloween",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-hamster-tejido-llavero",
-      "nombre": "Hámster tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-elefante-tejido-soplando-corazon-dia-de-san-valentin-ojal",
+      "nombre": "Elefante tejido soplando corazón - Día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-hamster-tejido",
       "nombre": "Hámster tejido",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-hipopotamo-articulado-tejido-llavero",
-      "nombre": "Hipopótamo articulado tejido · llavero",
-      "precio": 4500,
-      "licencia": "por-confirmar"
+      "id": "animalito-erizo-tejido-ojal",
+      "nombre": "Erizo Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-hipopotamo-articulado-tejido",
       "nombre": "Hipopótamo articulado tejido",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-hipopotamo-tejido-llavero",
-      "nombre": "Hipopótamo tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-fantasma-de-gato-tejido-de-halloween-ojal",
+      "nombre": "Fantasma de gato tejido de Halloween · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-hipopotamo-tejido",
       "nombre": "Hipopótamo tejido",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-jirafa-tejida-llavero",
-      "nombre": "Jirafa tejida · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-flamenco-tejido-ojal",
+      "nombre": "Flamenco Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-jirafa-tejida",
       "nombre": "Jirafa tejida",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-koala-tejido-llavero",
-      "nombre": "Koala tejido · llavero",
-      "precio": 8500,
-      "licencia": "por-confirmar"
+      "id": "animalito-foca-flexi-tejida",
+      "nombre": "Foca Flexi Tejida",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-foca-flexi-tejida-ojal",
+      "nombre": "Foca Flexi Tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-koala-tejido",
       "nombre": "Koala tejido",
-      "precio": 15000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-leon-tejido-llavero",
-      "nombre": "León tejido · llavero",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "id": "animalito-foca-tejido-ojal",
+      "nombre": "Foca tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-leon-tejido",
       "nombre": "León tejido",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-llama-tejida-llavero",
-      "nombre": "Llama tejida · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-ganso-tejido-ojal",
+      "nombre": "Ganso Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-llama-tejida",
       "nombre": "Llama tejida",
-      "precio": 14500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-llavero-flexible-de-cerdo-articulado-tejido-llavero",
-      "nombre": "Llavero flexible de cerdo articulado tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gato-articulado-tejido-ojal",
+      "nombre": "Gato articulado tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-llavero-flexible-de-cerdo-articulado-tejido",
       "nombre": "Llavero flexible de cerdo articulado tejido",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-lobo-tejido-llavero",
-      "nombre": "Lobo tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-gato-negro-tejido-halloween",
+      "nombre": "Gato Negro Tejido - Halloween",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-loro-guacamayo-escarlata-tejido-llavero",
-      "nombre": "Loro Guacamayo Escarlata Tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gato-negro-tejido-halloween-ojal",
+      "nombre": "Gato Negro Tejido - Halloween · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-loro-guacamayo-escarlata-tejido",
       "nombre": "Loro Guacamayo Escarlata Tejido",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-gato-tejido-ojal",
+      "nombre": "Gato tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-lobo-tejido",
       "nombre": "Lobo tejido",
-      "precio": 12000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-loro-tejido-llavero",
-      "nombre": "Loro tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-loro-tejido",
       "nombre": "Loro tejido",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-gato-tejido-con-corazon-dia-de-san-valentin-ojal",
+      "nombre": "Gato tejido con Corazón - Día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-mapache-tejido",
       "nombre": "Mapache tejido",
-      "precio": 17500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-mariquita-tejida-llavero",
-      "nombre": "Mariquita tejida · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gato-tejido-con-globo-de-corazon-dia-de-san-valentin",
+      "nombre": "Gato tejido con globo de corazón - Día de San Valentín",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-gato-tejido-con-globo-de-corazon-dia-de-san-valentin-ojal",
+      "nombre": "Gato tejido con globo de corazón - Día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-mariquita-tejida",
       "nombre": "Mariquita tejida",
-      "precio": 9000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-mapache-tejido-llavero",
-      "nombre": "Mapache tejido · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-mono-tejido-llavero",
-      "nombre": "Mono tejido · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gato-tejido-con-gorro-de-papa-noel-navidad-ojal",
+      "nombre": "Gato tejido con Gorro de Papá Noel - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-mono-tejido",
       "nombre": "Mono tejido",
-      "precio": 15000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-murcielago-de-halloween-tejido-llavero",
-      "nombre": "Murciélago de Halloween tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gato-tejido-en-calabaza-halloween-ojal",
+      "nombre": "Gato Tejido en Calabaza - Halloween · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-murcielago-de-halloween-tejido",
       "nombre": "Murciélago de Halloween tejido",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-nutria-articulada-tejida-con-corazon-llavero",
-      "nombre": "Nutria articulada tejida con corazón · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gorila-tejido",
+      "nombre": "Gorila tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-narval-tejido-llavero",
-      "nombre": "Narval tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-gorila-tejido-ojal",
+      "nombre": "Gorila tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-narval-tejido",
       "nombre": "Narval tejido",
-      "precio": 12000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-nutria-tejido-llavero",
-      "nombre": "Nutria tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-nutria-articulada-tejida-con-corazon",
       "nombre": "Nutria articulada tejida con corazón",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-nutria-tejido",
       "nombre": "Nutria tejido",
-      "precio": 10500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-ornitorrinco-tejido-llavero",
-      "nombre": "Ornitorrinco tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-hamster-tejido-ojal",
+      "nombre": "Hámster tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-ornitorrinco-tejido",
       "nombre": "Ornitorrinco tejido",
-      "precio": 12000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-osito-tejido-para-el-dia-de-san-valentin-llavero",
-      "nombre": "Osito tejido para el día de San Valentín · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-hipopotamo-articulado-tejido-ojal",
+      "nombre": "Hipopótamo articulado tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-osito-tejido-para-el-dia-de-san-valentin",
       "nombre": "Osito tejido para el día de San Valentín",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-oso-polar-bebe-tejido-llavero",
-      "nombre": "Oso Polar Bebé tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-hipopotamo-tejido-ojal",
+      "nombre": "Hipopótamo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-hipopotamo-tejido-con-gorro-de-papa-noel-navidad",
+      "nombre": "Hipopótamo tejido con Gorro de Papá Noel - Navidad",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-oso-polar-bebe-tejido",
       "nombre": "Oso Polar Bebé tejido",
-      "precio": 9500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-oso-polar-tejido-llavero",
-      "nombre": "Oso polar tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-hipopotamo-tejido-con-gorro-de-papa-noel-navidad-ojal",
+      "nombre": "Hipopótamo tejido con Gorro de Papá Noel - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-jabali-tejido",
+      "nombre": "Jabalí tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-oso-polar-tejido",
       "nombre": "Oso polar tejido",
-      "precio": 10500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad-llavero",
-      "nombre": "Oso polar tejido con gorro de Papá Noel - Navidad · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "id": "animalito-jabali-tejido-ojal",
+      "nombre": "Jabalí tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad",
       "nombre": "Oso polar tejido con gorro de Papá Noel - Navidad",
-      "precio": 10500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-oveja-tejida-llavero",
-      "nombre": "Oveja Tejida · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-jirafa-tejida-ojal",
+      "nombre": "Jirafa tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-oveja-tejida",
       "nombre": "Oveja Tejida",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pajaro-cardenal-tejido-llavero",
-      "nombre": "Pájaro Cardenal Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-koala-tejido-ojal",
+      "nombre": "Koala tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-panda-tejido",
       "nombre": "Panda tejido",
-      "precio": 16000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pajaro-cardenal-tejido",
       "nombre": "Pájaro Cardenal Tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-panda-tejido-llavero",
-      "nombre": "Panda tejido · llavero",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "id": "animalito-leon-tejido-ojal",
+      "nombre": "León tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pato-tejido-llavero",
-      "nombre": "Pato tejido · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-llama-tejida-ojal",
+      "nombre": "Llama tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pato-tejido",
       "nombre": "Pato tejido",
-      "precio": 14500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pavo-de-ganchillo-tejido-llavero",
-      "nombre": "Pavo de Ganchillo · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "id": "animalito-llavero-flexible-de-cerdo-articulado-tejido-ojal",
+      "nombre": "Llavero flexible de cerdo articulado tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pavo-de-ganchillo-tejido",
       "nombre": "Pavo de Ganchillo",
-      "precio": 17000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-articulado-de-tejido-llavero",
-      "nombre": "Perro Articulado de Tejido · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-lobo-tejido-ojal",
+      "nombre": "Lobo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-articulado-de-tejido",
       "nombre": "Perro Articulado de Tejido",
-      "precio": 8500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-bichon-frise-tejido-llavero",
-      "nombre": "Perro Bichón Frisé Tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-loro-guacamayo-escarlata-tejido-ojal",
+      "nombre": "Loro Guacamayo Escarlata Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-bichon-frise-tejido",
       "nombre": "Perro Bichón Frisé Tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-bulldog-frances-tejido-llavero",
-      "nombre": "Perro Bulldog Francés Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-loro-tejido-ojal",
+      "nombre": "Loro tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-bulldog-frances-tejido",
       "nombre": "Perro Bulldog Francés Tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-corgi-tejido-llavero",
-      "nombre": "Perro Corgi Tejido · llavero",
-      "precio": 8000,
-      "licencia": "por-confirmar"
+      "id": "animalito-mapache-tejido-ojal",
+      "nombre": "Mapache tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-corgi-tejido",
       "nombre": "Perro Corgi Tejido",
-      "precio": 10000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-fantasma-de-halloween-tejido-llavero",
-      "nombre": "Perro Fantasma de Halloween Tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-mariposa-tejida",
+      "nombre": "Mariposa tejida",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-mariposa-tejida-ojal",
+      "nombre": "Mariposa tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-fantasma-de-halloween-tejido",
       "nombre": "Perro Fantasma de Halloween Tejido",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-tejido-llavero",
-      "nombre": "Perro tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-mariquita-tejida-ojal",
+      "nombre": "Mariquita tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-tejido",
       "nombre": "Perro tejido",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-tejido-con-corazon-dia-de-san-valentin-llavero",
-      "nombre": "Perro tejido con Corazón - Día de San Valentín · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-mono-tejido-ojal",
+      "nombre": "Mono tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-tejido-con-corazon-dia-de-san-valentin",
       "nombre": "Perro tejido con Corazón - Día de San Valentín",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-perro-tejido-con-gorro-de-papa-noel-navidad-llavero",
-      "nombre": "Perro tejido con Gorro de Papá Noel - Navidad · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "id": "animalito-murcielago-de-halloween-tejido-ojal",
+      "nombre": "Murciélago de Halloween tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-perro-tejido-con-gorro-de-papa-noel-navidad",
       "nombre": "Perro tejido con Gorro de Papá Noel - Navidad",
-      "precio": 12500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pez-tejido-llavero",
-      "nombre": "Pez tejido · llavero",
-      "precio": 4500,
-      "licencia": "por-confirmar"
+      "id": "animalito-murcielago-tejido-halloween",
+      "nombre": "Murciélago Tejido - Halloween",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-murcielago-tejido-halloween-ojal",
+      "nombre": "Murciélago Tejido - Halloween · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pez-tejido",
       "nombre": "Pez tejido",
-      "precio": 8000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-pinguino-tejido-llavero",
-      "nombre": "Pingüino tejido · llavero",
-      "precio": 8500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-tiburon-articulado-tejido",
       "nombre": "Tiburón articulado tejido",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-narval-tejido-ojal",
+      "nombre": "Narval tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pinguino-tejido",
       "nombre": "Pingüino tejido",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad-llavero",
-      "nombre": "Pingüino tejido con gorro de Papá Noel - Navidad · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-nutria-articulada-tejida-con-corazon-ojal",
+      "nombre": "Nutria articulada tejida con corazón · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad",
       "nombre": "Pingüino tejido con gorro de Papá Noel - Navidad",
-      "precio": 13500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pinguino-tejido-para-el-dia-de-san-valentin-llavero",
-      "nombre": "Pingüino tejido para el día de San Valentín · llavero",
-      "precio": 12000,
-      "licencia": "por-confirmar"
+      "id": "animalito-nutria-tejido-ojal",
+      "nombre": "Nutria tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pinguino-tejido-para-el-dia-de-san-valentin",
       "nombre": "Pingüino tejido para el día de San Valentín",
-      "precio": 17500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pollito-de-pascua-tejido-pascua-llavero",
-      "nombre": "Pollito de Pascua Tejido - Pascua · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "id": "animalito-nutria-tejido-con-corazon-dia-de-san-valentin",
+      "nombre": "Nutria tejido con corazón - Día de San Valentín",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-nutria-tejido-con-corazon-dia-de-san-valentin-ojal",
+      "nombre": "Nutria tejido con corazón - Día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pollito-de-pascua-tejido-pascua",
       "nombre": "Pollito de Pascua Tejido - Pascua",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pollito-tejido-llavero",
-      "nombre": "Pollito tejido · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-ornitorrinco-tejido-ojal",
+      "nombre": "Ornitorrinco tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pollito-tejido",
       "nombre": "Pollito tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-pulpo-tejido-llavero",
-      "nombre": "Pulpo tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-osito-tejido-para-el-dia-de-san-valentin-ojal",
+      "nombre": "Osito tejido para el día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-pulpo-tejido",
       "nombre": "Pulpo tejido",
-      "precio": 14500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-oso-flexi-tejido",
+      "nombre": "Oso Flexi Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-rana-tejida",
       "nombre": "Rana tejida",
-      "precio": 8500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-rana-tejida-2-llavero",
-      "nombre": "Rana tejida · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-oso-flexi-tejido-ojal",
+      "nombre": "Oso Flexi Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-rana-tejida-2",
       "nombre": "Rana tejida",
-      "precio": 8500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-raton-tejido-llavero",
-      "nombre": "Ratón tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-oso-polar-bebe-tejido-ojal",
+      "nombre": "Oso Polar Bebé tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-raton-tejido",
       "nombre": "Ratón tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-reno-tejido-navidad-llavero",
-      "nombre": "Reno tejido - Navidad · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-oso-polar-tejido-ojal",
+      "nombre": "Oso polar tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-reno-tejido-navidad",
       "nombre": "Reno tejido - Navidad",
-      "precio": 12000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-rana-tejida-llavero",
-      "nombre": "Rana tejida · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-rinoceronte-tejido-llavero",
-      "nombre": "Rinoceronte tejido · llavero",
-      "precio": 6000,
-      "licencia": "por-confirmar"
+      "id": "animalito-oso-polar-tejido-con-gorro-de-papa-noel-navidad-ojal",
+      "nombre": "Oso polar tejido con gorro de Papá Noel - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-rinoceronte-tejido",
       "nombre": "Rinoceronte tejido",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-tejido-de-buho-llavero",
-      "nombre": "Tejido de búho · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "id": "animalito-oveja-tejida-ojal",
+      "nombre": "Oveja Tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pajaro-cardenal-tejido-ojal",
+      "nombre": "Pájaro Cardenal Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-tejido-de-buho",
       "nombre": "Tejido de búho",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-tiburon-articulado-tejido-llavero",
-      "nombre": "Tiburón articulado tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-panda-tejido-ojal",
+      "nombre": "Panda tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-tigre-tejido-llavero",
-      "nombre": "Tigre Tejido · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-pantera-tejida",
+      "nombre": "Pantera tejida",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pantera-tejida-ojal",
+      "nombre": "Pantera tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-tigre-tejido",
       "nombre": "Tigre Tejido",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-tortuga-tejida-llavero",
-      "nombre": "Tortuga tejida · llavero",
-      "precio": 5000,
-      "licencia": "por-confirmar"
+      "id": "animalito-pato-tejido-ojal",
+      "nombre": "Pato tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-tortuga-tejida",
       "nombre": "Tortuga tejida",
-      "precio": 11000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-unicornio-tejido-llavero",
-      "nombre": "Unicornio tejido · llavero",
-      "precio": 5500,
-      "licencia": "por-confirmar"
+      "id": "animalito-pavo-de-ganchillo-tejido-ojal",
+      "nombre": "Pavo de Ganchillo · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-unicornio-tejido",
       "nombre": "Unicornio tejido",
-      "precio": 38500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-vaca-de-las-tierras-altas-tejida-llavero",
-      "nombre": "Vaca de las Tierras Altas Tejida · llavero",
-      "precio": 6500,
-      "licencia": "por-confirmar"
+      "id": "animalito-perezoso-tejido",
+      "nombre": "Perezoso Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perezoso-tejido-ojal",
+      "nombre": "Perezoso Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-vaca-de-las-tierras-altas-tejida",
       "nombre": "Vaca de las Tierras Altas Tejida",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-vaca-tejido-llavero",
-      "nombre": "Vaca tejido · llavero",
-      "precio": 7000,
-      "licencia": "por-confirmar"
-    },
-    {
-      "id": "animalito-tiburon-tejido-llavero",
-      "nombre": "Tiburón tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-perro-articulado-de-tejido-ojal",
+      "nombre": "Perro Articulado de Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-vaca-tejido",
       "nombre": "Vaca tejido",
-      "precio": 13000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-beagle-tejido",
+      "nombre": "Perro Beagle Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-tiburon-tejido",
       "nombre": "Tiburón tejido",
-      "precio": 11500,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-zorro-articulado-tejido-llavero",
-      "nombre": "Zorro articulado tejido · llavero",
-      "precio": 4000,
-      "licencia": "por-confirmar"
+      "id": "animalito-perro-beagle-tejido-ojal",
+      "nombre": "Perro Beagle Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-zorro-articulado-tejido",
       "nombre": "Zorro articulado tejido",
-      "precio": 7000,
-      "licencia": "por-confirmar"
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
-      "id": "animalito-zorro-tejido-llavero",
-      "nombre": "Zorro tejido · llavero",
-      "precio": 7500,
-      "licencia": "por-confirmar"
+      "id": "animalito-perro-bichon-frise-tejido-ojal",
+      "nombre": "Perro Bichón Frisé Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-border-collie-tejido",
+      "nombre": "Perro Border Collie Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-border-collie-tejido-ojal",
+      "nombre": "Perro Border Collie Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-bulldog-frances-tejido-ojal",
+      "nombre": "Perro Bulldog Francés Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-caniche-tejido",
+      "nombre": "Perro Caniche tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-caniche-tejido-ojal",
+      "nombre": "Perro Caniche tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-cavalier-king-charles-spaniel-tejido",
+      "nombre": "Perro Cavalier King Charles Spaniel tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-cavalier-king-charles-spaniel-tejido-ojal",
+      "nombre": "Perro Cavalier King Charles Spaniel tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-chihuahua-tejido",
+      "nombre": "Perro Chihuahua Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-chihuahua-tejido-ojal",
+      "nombre": "Perro Chihuahua Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-cocker-spaniel-tejido",
+      "nombre": "Perro Cocker Spaniel tejido",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "animalito-zorro-tejido",
       "nombre": "Zorro tejido",
       "precio": 14000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-cocker-spaniel-tejido-ojal",
+      "nombre": "Perro Cocker Spaniel tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-corgi-tejido-ojal",
+      "nombre": "Perro Corgi Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-fantasma-de-halloween-tejido-ojal",
+      "nombre": "Perro Fantasma de Halloween Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-galgo-tejido",
+      "nombre": "Perro Galgo Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-galgo-tejido-ojal",
+      "nombre": "Perro Galgo Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-golden-retriever-tejido",
+      "nombre": "Perro Golden Retriever tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-golden-retriever-tejido-ojal",
+      "nombre": "Perro Golden Retriever tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-tejido-ojal",
+      "nombre": "Perro tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-pastor-aleman-tejido",
+      "nombre": "Perro Pastor Alemán Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-pastor-aleman-tejido-ojal",
+      "nombre": "Perro Pastor Alemán Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-tejido-con-corazon-dia-de-san-valentin-ojal",
+      "nombre": "Perro tejido con Corazón - Día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-rottweiler-tejido",
+      "nombre": "Perro Rottweiler Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-rottweiler-tejido-ojal",
+      "nombre": "Perro Rottweiler Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-tejido-con-gorro-de-papa-noel-navidad-ojal",
+      "nombre": "Perro tejido con Gorro de Papá Noel - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-salchicha-tejido",
+      "nombre": "Perro Salchicha Tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-salchicha-tejido-ojal",
+      "nombre": "Perro Salchicha Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pez-tejido-ojal",
+      "nombre": "Pez tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pinguino-tejido-ojal",
+      "nombre": "Pingüino tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pinguino-tejido-con-gorro-de-papa-noel-navidad-ojal",
+      "nombre": "Pingüino tejido con gorro de Papá Noel - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pinguino-tejido-para-el-dia-de-san-valentin-ojal",
+      "nombre": "Pingüino tejido para el día de San Valentín · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-tejido-en-calabaza-halloween",
+      "nombre": "Perro tejido en calabaza - Halloween",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-tejido-en-calabaza-halloween-ojal",
+      "nombre": "Perro tejido en calabaza - Halloween · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pollito-de-pascua-tejido-pascua-ojal",
+      "nombre": "Pollito de Pascua Tejido - Pascua · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-westie-tejido",
+      "nombre": "Perro Westie tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-perro-westie-tejido-ojal",
+      "nombre": "Perro Westie tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pollito-tejido-ojal",
+      "nombre": "Pollito tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-petirrojo-tejido",
+      "nombre": "Petirrojo tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-petirrojo-tejido-ojal",
+      "nombre": "Petirrojo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-pulpo-tejido-ojal",
+      "nombre": "Pulpo tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-rana-tejida-ojal",
+      "nombre": "Rana tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-rana-tejida-2-ojal",
+      "nombre": "Rana tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-raton-tejido-ojal",
+      "nombre": "Ratón tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-reno-tejido-navidad-ojal",
+      "nombre": "Reno tejido - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-rinoceronte-tejido-ojal",
+      "nombre": "Rinoceronte tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-serpiente-tejido-ojal",
+      "nombre": "Serpiente tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tejido-de-buho-ojal",
+      "nombre": "Tejido de búho · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tiburon-articulado-tejido-ojal",
+      "nombre": "Tiburón articulado tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tiburon-tejido-ojal",
+      "nombre": "Tiburón tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-rata-tejido",
+      "nombre": "Rata tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-rata-tejido-ojal",
+      "nombre": "Rata tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tigre-tejido-ojal",
+      "nombre": "Tigre Tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tortuga-tejida-ojal",
+      "nombre": "Tortuga tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-reno-flexible-tejido-navidad",
+      "nombre": "Reno Flexible tejido - Navidad",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-reno-flexible-tejido-navidad-ojal",
+      "nombre": "Reno Flexible tejido - Navidad · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-unicornio-tejido-ojal",
+      "nombre": "Unicornio tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-vaca-de-las-tierras-altas-tejida-ojal",
+      "nombre": "Vaca de las Tierras Altas Tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-vaca-tejido-ojal",
+      "nombre": "Vaca tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-zorro-articulado-tejido-ojal",
+      "nombre": "Zorro articulado tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-suricata-tejida",
+      "nombre": "Suricata tejida",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-suricata-tejida-ojal",
+      "nombre": "Suricata tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-zorro-tejido-ojal",
+      "nombre": "Zorro tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tejon-tejido",
+      "nombre": "Tejón tejido",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-tejon-tejido-ojal",
+      "nombre": "Tejón tejido · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-zarigueya-tejida",
+      "nombre": "Zarigüeya Tejida",
+      "precio": 14000,
+      "licencia": "comercial"
+    },
+    {
+      "id": "animalito-zarigueya-tejida-ojal",
+      "nombre": "Zarigüeya Tejida · con ojal",
+      "precio": 14000,
+      "licencia": "comercial"
     },
     {
       "id": "decoracion-flores-1",
       "nombre": "DecoracióN Flores 1",
       "precio": 8000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "reposa-cuchara-y-tapa",
       "nombre": "Reposa Cuchara Y Tapa",
       "precio": 33500,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     },
     {
       "id": "estante-de-pared-y-llavero",
       "nombre": "Estante De Pared Y Llavero",
       "precio": 39000,
-      "licencia": "por-confirmar"
+      "licencia": "comercial"
     }
   ]
 }
