@@ -68,6 +68,9 @@
   .bolita{width:15px;height:15px;border-radius:50%;border:1px solid var(--borde);display:inline-block}
   /* «Como en la foto»: una bolita de varios colores, que es justo lo que dice. */
   .bolita.foto{background:conic-gradient(#C6483A,#E0A33C,#7FA86B,#4E86B8,#8A6BB0,#C6483A)}
+  /* Una variante de color no es una bolita: es LA FOTO de esa combinacion. */
+  .bolita-foto{width:22px;height:22px;border-radius:5px;border:1px solid var(--borde);object-fit:cover;display:inline-block}
+  .opcion .bolita-foto{width:26px;height:26px;margin-right:6px;vertical-align:middle}
   .colnom{font-size:12px;color:var(--suave);margin-left:3px}
   .ficha{font-size:12.5px;color:var(--suave);margin-top:auto}
   .autor{font-size:11.5px;color:var(--suave)}
@@ -3898,8 +3901,10 @@
   const caja = $('#ficha');
   let actual = null, color = COLORES[0].nombre;
 
-  function pintarFotos(p, i = 0) {
-    $('#f-grande').src = p.fotos[i];
+  // «encima» es la foto de la variante elegida: se enseña grande sin tocar la
+  // tira de miniaturas, que sigue siendo la galeria de la pieza.
+  function pintarFotos(p, i = 0, encima = null) {
+    $('#f-grande').src = encima || p.fotos[i];
     $('#f-grande').alt = p.nombre;
     $('#f-tiras').innerHTML = p.fotos.map((f, n) =>
       `<img src="${f}" alt="" aria-current="${n === i}" data-n="${n}">`).join('');
@@ -3941,10 +3946,17 @@
       `<button class="opcion" aria-pressed="${v.id === p.id}" data-ver="${v.id}">${v.version || 'Normal'}${mismoPrecio ? '' : ' · ' + v.precioTxt}</button>`).join('');
     $('#f-cuantas').value = 1;
     $('#f-autor').innerHTML = '';   // sin credito ni licencia (2026-12-02)
+    // CADA COLOR CON SU FOTO (2026-12-02). Si la pieza trae variantes, el
+    // boton de color enseña la foto de esa combinacion y al tocarlo cambia la
+    // foto grande: es la unica forma de que «gris con negro» y «blanco con
+    // negro» se entiendan sin leer.
     $('#f-colores').innerHTML = (p.colores || COLORES).map((c, i) =>
-      `<button class="opcion" aria-pressed="${i === 0}" data-color="${c.nombre}">
-         <span class="bolita${c.hex ? '' : ' foto'}"${c.hex ? ` style="background:${c.hex}"` : ''}></span>${c.nombre}</button>`).join('');
-    pintarFotos(p, 0);
+      `<button class="opcion" aria-pressed="${i === 0}" data-color="${c.nombre}"${c.foto ? ` data-foto="${c.foto}"` : ''}>
+         ${c.foto
+           ? `<img class="bolita-foto" src="${c.foto}" alt="" loading="lazy">`
+           : `<span class="bolita${c.hex ? '' : ' foto'}"${c.hex ? ` style="background:${c.hex}"` : ''}></span>`}${c.nombre}</button>`).join('');
+    const primera = (p.colores || [])[0];
+    pintarFotos(p, 0, primera && primera.foto ? primera.foto : null);
     pintarPedido();
     caja.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -3979,6 +3991,7 @@
     const b = e.target.closest('.opcion'); if (!b) return;
     color = b.dataset.color;
     for (const o of document.querySelectorAll('#f-colores .opcion')) o.setAttribute('aria-pressed', String(o === b));
+    if (actual) pintarFotos(actual, 0, b.dataset.foto || null);
     pintarPedido();
   });
   $('#f-cuantas').addEventListener('input', pintarPedido);
