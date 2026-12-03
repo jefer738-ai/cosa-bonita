@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T03:15:15.599Z",
+  "generado": "2026-12-03T03:24:20.539Z",
   "moneda": "COP",
   "piezas": [
     {
@@ -149,18 +149,6 @@
     {
       "id": "animalito-arana-articulada-tejida",
       "nombre": "Araña articulada tejida",
-      "precio": 13000,
-      "licencia": "comercial"
-    },
-    {
-      "id": "animalito-alce-tejido",
-      "nombre": "Alce tejido",
-      "precio": 13000,
-      "licencia": "comercial"
-    },
-    {
-      "id": "animalito-alce-tejido-ojal",
-      "nombre": "Alce tejido · con ojal",
       "precio": 13000,
       "licencia": "comercial"
     },
